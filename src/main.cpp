@@ -43,9 +43,6 @@ uint32_t _debugCore1 = 0;
 static const volatile bool inputSizeCheckOnly = true;
 #endif
 
-bool func1test = false;
-bool func2test = false;
-bool func3test = false;
 bool core1_separate_stack = true;
 
 // AsyncHTTPClient http;
@@ -117,69 +114,7 @@ void setup()
 #ifdef NEOPIXEL_MODULE_TEST_ENV
     //  setup_test_environment(neoPixelModule);
 #endif
-#ifdef FUNC1_BUTTON_PIN
-    openknx.func1Button.onShortClick([]() -> void {
-        func1test = !func1test;
-        logInfo("ButtonTest", "Func1 button short click");
-    #ifdef INFO1_LED_PIN
-        openknx.info1Led.on(func1test);
-    #endif
-    });
-    openknx.func1Button.onDoubleClick([]() -> void {
-        logInfo("ButtonTest", "Func1 button double click");
-    #ifdef INFO1_LED_PIN
-        openknx.info1Led.pulsing();
-    #endif
-    });
-    openknx.func1Button.onLongClick([]() -> void {
-        logInfo("ButtonTest", "Func1 button long click");
-    #ifdef INFO1_LED_PIN
-        openknx.info1Led.blinking();
-    #endif
-    });
-#endif
-#ifdef FUNC2_BUTTON_PIN
-    openknx.func2Button.onShortClick([]() -> void {
-        func2test = !func2test;
-        logInfo("ButtonTest", "Func2 button short click");
-    #ifdef INFO2_LED_PIN
-        openknx.info2Led.on(func2test);
-    #endif
-    });
-    openknx.func2Button.onDoubleClick([]() -> void {
-        logInfo("ButtonTest", "Func2 button double click");
-    #ifdef INFO2_LED_PIN
-        openknx.info2Led.pulsing();
-    #endif
-    });
-    openknx.func2Button.onLongClick([]() -> void {
-        logInfo("ButtonTest", "Func2 button long click");
-    #ifdef INFO2_LED_PIN
-        openknx.info2Led.blinking();
-    #endif
-    });
-#endif
-#ifdef FUNC3_BUTTON_PIN
-    openknx.func3Button.onShortClick([]() -> void {
-        func3test = !func3test;
-        logInfo("ButtonTest", "Func3 button short click");
-    #ifdef INFO3_LED_PIN
-        openknx.info3Led.on(func3test);
-    #endif
-    });
-    openknx.func3Button.onDoubleClick([]() -> void {
-        logInfo("ButtonTest", "Func3 button double click");
-    #ifdef INFO3_LED_PIN
-        openknx.info3Led.pulsing();
-    #endif
-    });
-    openknx.func3Button.onLongClick([]() -> void {
-        logInfo("ButtonTest", "Func3 button long click");
-    #ifdef INFO3_LED_PIN
-        openknx.info3Led.blinking();
-    #endif
-    });
-#endif
+    // function buttons: functions come from OGM-Common (page "Funktionstasten")
 
     // openknx.progLed.off();
     // openknx.progLed.on();
