@@ -238,6 +238,12 @@
     <Fix name="InfoLed1" ref="%AID%_UP-1000020_R-100002001" valueMacro="OPENKNX_INFOLED1_DEFAULT" show="assign" />
     <Fix name="InfoLed2" ref="%AID%_UP-1000021_R-100002101" valueMacro="OPENKNX_INFOLED2_DEFAULT" show="assign" />
     <Fix name="InfoLed3" ref="%AID%_UP-1000022_R-100002201" valueMacro="OPENKNX_INFOLED3_DEFAULT" show="assign" />
+    <!-- Info LED brightness (OGM-Common Info1LedBright..Info3LedBright, percent 1-100): boards whose header defines INFO<n>_LED_BRIGHTNESS
+         get this value when selected; show="editable" inside the row of the copy of InfoLed.part.xml (<PartRows><Fix name>): the value
+         stays changeable (show="assign" would lock it while it applies) -->
+    <Fix name="InfoLed1Bright" ref="%AID%_UP-%TT%00024_R-%TT%0002401" valueMacro="INFO1_LED_BRIGHTNESS" show="editable" />
+    <Fix name="InfoLed2Bright" ref="%AID%_UP-%TT%00025_R-%TT%0002501" valueMacro="INFO2_LED_BRIGHTNESS" show="editable" />
+    <Fix name="InfoLed3Bright" ref="%AID%_UP-%TT%00026_R-%TT%0002601" valueMacro="INFO3_LED_BRIGHTNESS" show="editable" />
     <!-- OpenKNX module checkbox "Netzwerk" (BASE_ModuleEnabled_NET, ModuleType 11): off on boards without the network module; on the
          others and while not selected no Assign (own value, default on). Block Fix_NetOff in the
          hardware page of the product XMLs -->
@@ -252,6 +258,9 @@
     <Row ref="%AID%_UP-%TT%00020_R-%TT%0002001" expr="defined(INFO1_LED_PIN) || defined(INFO_LED_PIN)" label="INFO1_LED_LABEL" />
     <Row ref="%AID%_UP-%TT%00021_R-%TT%0002101" expr="defined(INFO2_LED_PIN)" label="INFO2_LED_LABEL" />
     <Row ref="%AID%_UP-%TT%00022_R-%TT%0002201" expr="defined(INFO3_LED_PIN)" label="INFO3_LED_LABEL" />
+    <Fix name="InfoLed1Bright" />
+    <Fix name="InfoLed2Bright" />
+    <Fix name="InfoLed3Bright" />
   </PartRows>
   <!-- relay count per board: "Externe Relais" offers 0..Relays of the selected board (carrier NEOExternalRelayCount, read by the
        firmware; KNeoPix with 4 relays shows the carrier itself, every other list is a parameter without memory that copies its
