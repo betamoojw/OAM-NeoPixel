@@ -45,8 +45,8 @@ def notes(board):
         return ('DIY terminals', 'IO33 and IO12. Use dry contacts to GND. IO12 shares the external relay port and must stay LOW at reset; no external pull-up. The GPIO0 function button remains reserved.',
                 'https://www.gledopto.eu/mediafiles/anleitungen/7014-gl-c-309wl-gl-c-310wl-de.pdf (p.1 pin map and terminal drawing)')
     if board == 'DEVICE_GL_C_620WL':
-        return ('DIY terminal', 'IO13 is the external switch input shown with a dry contact to GND. The GPIO17 function button remains reserved.',
-                'https://www.gledopto.com/gl-c-620wl.html (DIY IO13 Port diagram)')
+        return ('none', 'No input offered: IO13 is the program button in the board header (PROG_BUTTON_PIN). Manual GPIO only.',
+                'OGM-HardwareConfig/include/HardwareConfig/Others/Gledopto/Devices.h; https://www.gledopto.com/gl-c-620wl.html (DIY IO13 Port diagram)')
     if 'QUINLED' in board:
         if 'DIG2GO' in board:
             return ('GPIO cable/header', 'Extra GPIO21/22/23/25; 3.3 V only. LED and relay connections excluded.', 'https://quinled.info/quinled-dig2go-pinout-guide/')
@@ -55,7 +55,7 @@ def notes(board):
         if 'OCTA' in board:
             return ('button/I2C header', 'Button1/GPIO34 reserved for programming; Button2/GPIO35 needs external bias. I2C may share LED8 (V1/V2) or SD (V4); unused peripherals only. QEXP/SD pins not offered until shared-device wiring is qualified.', 'https://quinled.info/quinled-dig-octa-brainboard-32-8l-pinout-guide/' if '_V4_' in board else 'https://quinled.info/quinled-dig-octa-brainboard-32-8l-v2-pinout-guide/')
         v4 = '_V4_' in board
-        return ('GPIO pin header', ('Q1-Q4, 3.3 V only. I2C GPIO1/3 unavailable (UART0 debug). Q1R/LED terminals output-only.' if v4 else 'Raw Q1-Q4 only, never Q1R/LED outputs. GPIO12 must be LOW at reset; no external pullup. Observe installed pull resistors. AE+ excludes Q4/GPIO32 (microphone).') + ' Output/input overlap is checked.', 'https://quinled.info/quinled-dig-quad-pinout-guide/' if v4 else 'https://quinled.info/quinled-dig-quad-pinout-guide-v3/')
+        return ('GPIO pin header', ('Q1-Q4, 3.3 V only. I2C GPIO1/3 unavailable (UART0 debug). Q1R/LED terminals output-only.' if v4 else 'Raw Q1-Q3 only, never Q1R/LED outputs. Q4 is not offered (QUINLED_Q4_GPIO = GPIO4, the LED4 output of the board header). GPIO12 must be LOW at reset; no external pullup. Observe installed pull resistors.') + ' Output/input overlap is checked.', 'https://quinled.info/quinled-dig-quad-pinout-guide/' if v4 else 'https://quinled.info/quinled-dig-quad-pinout-guide-v3/')
     raise ValueError('Unaudited board: ' + board)
 
 
@@ -65,9 +65,10 @@ def audit(target):
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         source, binary = Path(tmp) / 'inputs.cpp', Path(tmp) / 'inputs'
-        code = '#include <cstdio>\n#define LOW 0\n#define HIGH 1\n#include "HardwareConfig/Helpers/HardwareInputs.h"\nint main() { std::printf("%u\\n", (unsigned)DEVICE_HW_ID);\n'
+        # port list Input of the board header (HW_INPUT_<n>_GPIO / _LABEL, OGM-HardwareConfig <Ports list="Input">)
+        code = '#include <cstdio>\n#include "HardwareConfig.h"\nint main() { std::printf("%u\\n", (unsigned)DEVICE_HW_ID);\n'
         for n in range(1, 65):
-            code += f'#if HW_INPUT_COUNT >= {n}\n std::printf("%d|%s|%d|%d\\n", (int)HW_INPUT_{n}_GPIO, HW_INPUT_{n}_LABEL, (int)HW_INPUT_{n}_MODE, (int)HW_INPUT_{n}_ONLEVEL);\n#endif\n'
+            code += f'#if defined(HW_INPUT_COUNT) && HW_INPUT_COUNT >= {n}\n std::printf("%d|%s\\n", (int)HW_INPUT_{n}_GPIO, HW_INPUT_{n}_LABEL);\n#endif\n'
         source.write_text(code + '}\n')
         cache = {}
         for section, options in config:
@@ -84,10 +85,11 @@ def audit(target):
                 cache[board] = subprocess.check_output([str(binary)], text=True).splitlines()
             connector, restrictions, evidence = notes(board)
             hardware_id, *connections = cache[board]
-            for index, line in enumerate(connections or ['|||'], 1):
-                gpio, label, bias, on = line.split('|')
+            for index, line in enumerate(connections or ['|'], 1):
+                gpio, label = line.split('|')
+                # NeoPixelInputs.cpp: internal pull-up, active LOW for every input
                 rows.append(dict(environment=section[4:], board=board, hardware_id=f'0x{int(hardware_id):04X}', input_port=index if gpio else '', gpio=gpio, label=label,
-                                 bias=bias, active_high=on, access=connector, restrictions=restrictions, evidence=evidence))
+                                 bias='pullup', active_high=0, access=connector, restrictions=restrictions, evidence=evidence))
     with target.open('w', newline='') as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()

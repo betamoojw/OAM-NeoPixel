@@ -449,12 +449,9 @@ OpenKNX NeoPixel runs on a wide range of OpenKNX-compatible controllers. The **O
 
 ## Hardware-profile inputs and virtual buttons
 
-Both standard products (Dev 3.9 and Release 1.8) include
-two configurable binary-input channels and four virtual buttons on every regular
-hardware environment. Both ETS pages are under **Funktionsblöcke**. ETS hides
-the pages and module switches when the selected board has no defined inputs.
-Inputs default to inactive/unassigned and use the same shared-byte selector
-pattern as LED outputs.
+Both standard products include two configurable binary-input channels and four
+virtual buttons on every regular hardware environment. Both ETS pages are under
+**Funktionsblöcke**. Inputs default to inactive and „nicht verwendet".
 
 Run `pwsh -NoProfile -File scripts/Build-Release.ps1` (Dev), or add `-Release`,
 to generate the product and build with the checked-out dependencies.
@@ -463,15 +460,24 @@ without ETS, the build also supplies an unsigned `NeoPixel-Dev-xknx.knxprod` or
 `NeoPixel-Release-xknx.knxprod`. Generate the matching application before invoking
 PlatformIO directly for any `release_*` or debug environment. Scripts never upload.
 
-The dependency manifests record the exact build revisions. OGM-HardwareConfig
-uses the input integration on `ec/feat-hw-profiler`. The `patches/` directory
-contains the original input patches. VirtualButton is pinned at `f822931`.
+The dependency manifests record the exact build revisions. The `patches/` directory contains the original input patches. VirtualButton is pinned at `f822931`.
 
-The board schema is `HW_INPUT_COUNT`, `HW_INPUT_n_GPIO`, `HW_INPUT_n_LABEL`, with
-optional MODE (0 external bias, 1 pullup, 2 pulldown) and ONLEVEL (0 low, 1 high).
-ETS stores the stable input connection number minus one; only 255 means unused.
-Output selection values 10/15 retain their old meanings for outputs and are normal
-connection indexes for inputs. Per-board input selectors share one byte per channel.
+„Eingangsanschluss" offers the input list of the selected device: the port list `Input` of
+OGM-HardwareConfig (`<Ports list="Input">` in `HardwareManifest.xml`, `HW_INPUT_<n>_GPIO` /
+`_LABEL` of the board header; value = entry number - 1), „Manuell" (10) with „Eingang GPIO",
+and 15 = not used. The list names the terminals and pads that can read a contact, never the
+output-only LED terminals: KNeoPiX V1 TXS0108E terminals (dry contact to GND, LED
+disconnected), Mini terminals, raw module pads (RP2350 back pads, S3 V1.5 GPIO41/42/40/39,
+C5/C6 JTAG pads), QuinLED raw Q/Extra/button/I2C pins, Gledopto DIY IO33 / IO12 / IO13, UP1 Rx.
+GL-C-620WL offers none (IO13 is its program button), QuinLED V3 offers Q1-Q3 (Q4 = GPIO4 =
+LED4 in the board header). The entries carry the connector name only (ConfigTransfer maps
+them by name). IO12 shares the external relay port and must stay low during ESP32 reset;
+QuinLED Dig-Next 2 QEXP 1 is GPIO0, a contact closed at power-up starts the ESP32 download mode. Per-board selectors share one byte per channel (`Channel<n>Port`); the firmware
+reads it through `HardwareProfile::signalInputGpio()` and configures every input with the
+internal pull-up, active LOW (contact to GND). The GPIO conflict check of
+`HardwareManifest.xml` covers inputs, strips and relays; `<Conflicts moduleType="40">` lets
+the input page (module BI) show its conflict. ConfigTransfer moves an input by its label to
+another device (`Transfer = 'ports'`, `List = 'Input'`).
 
 Firmware resolves inputs before module setup. It refuses absent connections,
 reserved pins, wrong hardware and duplicate input pins. Active input claims prevent
@@ -480,21 +486,6 @@ both sides of a conflict; firmware gives an active input priority and refuses th
 conflicting output. Changing the pin mapping requires a restart. VirtualButton
 handles short/long presses and dimming: select BI KO 2000/2001 as its input and
 link its command/status KOs to the appropriate segment group addresses.
-
-Run `python3 scripts/audit_input_hardware.py` to generate `test/hardware-input-audit.csv`
-with connector labels, electrical requirements and evidence for all 40 boards and
-44 regular environments. Mini terminals are direct 3.3 V GPIOs. KNeoPiX V1
-TXS0108E terminals support dry contacts to GND with the LED
-disconnected; V1.5 terminals are output-only. Input-capable terminals take priority:
-module solder pads are offered only on boards without input-capable terminals.
-GPIOs connected to output-only LED terminals are excluded even at their raw pads.
-S3 V1.5 offers only GPIO41/42/40/39. RP2350 back pads and ESP32 JTAG pads need solder
-access and no connected debugger/camera/add-on. The retained input connection numbers and all LED output numbers stay unchanged. UP1 Rx is an externally
-supplied isolated logic input. QuinLED uses raw GPIO headers and button inputs,
-never buffered LED/Q1R terminals. GL-C-017WL and GL-C-620WL offer DIY IO13.
-GL-C-309WL offers IO33 and IO12. IO12 shares the external relay port and must
-stay low during ESP32 reset. Source-based mappings require a physical test on
-each board; the S3 V1.5 IP board remains the first test target.
 
 `Build-InputTest.ps1` and `inputtest_*` remain optional aliases of the common
 integration. `inputsize_*` retain a runtime interlock and must not be deployed.

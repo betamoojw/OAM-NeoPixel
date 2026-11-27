@@ -35,11 +35,12 @@ class InputGpioRuntime(unittest.TestCase):
 struct Knx { bool loaded=true; bool configured() { return loaded; } } knx;
 static bool moduleEnabled=true, active[2]={true,true};
 static uint16_t selected=0x1322;
-static uint8_t ports[2]={0,1};
+static uint8_t ports[2]={0,1}, manual[2]={0,0};
 #define ParamBASE_ModuleEnabled_BI moduleEnabled
 #define ParamNEOHW_HardwareSelect selected
 #define ParamBI_ChannelActive active[_channelIndex]
 #define ParamBI_ChannelPort ports[_channelIndex]
+#define ParamBI_ChannelManualGpio manual[_channelIndex]
 #define logError(...) ((void)0)
 ''',
             'GpioBinaryInputModule.h': '''#pragma once
@@ -66,9 +67,14 @@ int main() {
  selected=0x1320; NeoPixelInputs::prepare(); assert(!NeoPixelInputs::claims(41));
  selected=0x1322; moduleEnabled=false; NeoPixelInputs::prepare(); assert(!NeoPixelInputs::claims(41));
  moduleEnabled=true; knx.loaded=false; NeoPixelInputs::prepare(); assert(!NeoPixelInputs::claims(41));
- knx.loaded=true; ports[0]=255; NeoPixelInputs::prepare(); assert(!NeoPixelInputs::claims(255));
- ports[0]=4; NeoPixelInputs::prepare(); assert(openknxGpioBinaryInputModule.pins[0]==255); // removed LED-connected pad
+ knx.loaded=true; ports[0]=15; NeoPixelInputs::prepare(); assert(!NeoPixelInputs::claims(41) && openknxGpioBinaryInputModule.pins[0]==255); // not used
+ ports[0]=4; NeoPixelInputs::prepare(); assert(openknxGpioBinaryInputModule.pins[0]==255); // entry 5 of a 4-entry list
+ ports[0]=97; NeoPixelInputs::prepare(); assert(openknxGpioBinaryInputModule.pins[0]==255); // list filler
  ports[0]=64; NeoPixelInputs::prepare(); assert(openknxGpioBinaryInputModule.pins[0]==255);
+ ports[0]=3; NeoPixelInputs::prepare(); assert(openknxGpioBinaryInputModule.pins[0]==39); // entry 4: MTCK / GPIO39
+ ports[0]=10; manual[0]=40; NeoPixelInputs::prepare(); assert(openknxGpioBinaryInputModule.pins[0]==40); // manual GPIO
+ manual[0]=0; NeoPixelInputs::prepare(); assert(openknxGpioBinaryInputModule.pins[0]==0); // manual default 0: GPIO0, not reserved on this board
+ manual[0]=21; NeoPixelInputs::prepare(); assert(openknxGpioBinaryInputModule.pins[0]==255); // manual on a GPIO the board reserves (isReservedGpio)
 }
 ''')
 

@@ -17,7 +17,6 @@ namespace NeoPixelInputs
 
     void prepare()
     {
-        uint8_t selections[2] = {255, 255};
         const bool enabled = knx.configured() && ParamBASE_ModuleEnabled_BI &&
                              HardwareProfile::selectionIsOwn(ParamNEOHW_HardwareSelect);
         for (uint8_t _channelIndex = 0; _channelIndex < 2; ++_channelIndex)
@@ -25,8 +24,8 @@ namespace NeoPixelInputs
             inputPins[_channelIndex] = 255;
             if (!enabled || !ParamBI_ChannelActive)
                 continue;
-            selections[_channelIndex] = ParamBI_ChannelPort;
-            const uint8_t gpio = HardwareProfile::inputSignalGpio(ParamNEOHW_HardwareSelect, selections[_channelIndex]);
+            // input list of the board (HW_INPUT_<n>_GPIO) or manual GPIO (HardwareManifest.xml <Ports list="Input">, <Conflicts> Input1/Input2)
+            const uint8_t gpio = HardwareProfile::signalInputGpio(ParamNEOHW_HardwareSelect, ParamBI_ChannelPort, ParamBI_ChannelManualGpio);
             if (gpio == 255 || HardwareProfile::isReservedGpio(gpio) || isHwRelayGpio(gpio))
             {
                 logError("Inputs", "Input %u refused: unavailable or reserved connection", _channelIndex + 1);
@@ -40,12 +39,9 @@ namespace NeoPixelInputs
             logError("Inputs", "Both inputs refused: duplicate GPIO %u", inputPins[0]);
             inputPins[0] = inputPins[1] = 255;
         }
+        // contact to GND: internal pull-up, active LOW
         for (uint8_t i = 0; i < 2; ++i)
-        {
-            const uint8_t bias = hwInputMode(selections[i]);
-            const uint8_t mode = bias == 1 ? INPUT_PULLUP : bias == 2 ? INPUT_PULLDOWN : INPUT;
-            openknxGpioBinaryInputModule.configureChannel(i, inputPins[i], mode, hwInputOnLevel(selections[i]) != 0);
-        }
+            openknxGpioBinaryInputModule.configureChannel(i, inputPins[i], INPUT_PULLUP, false);
     }
 }
 #endif

@@ -83,24 +83,17 @@ class InputTestIntegration(unittest.TestCase):
         self.assertIsNotNone(group)
         enabled = group.find("k:choose/k:when/k:ParameterBlock[@Name='FCB_FunctionBlockSettings']", NS)
         self.assertIsNotNone(enabled)
-        visible_boards = {0} | {int(row["hardware_id"], 16) for row in self.audit_rows if row["gpio"]}
-        hardware_gate = next(node for node in group.findall("k:choose", NS)
-                             if node.get("ParamRefId").endswith("450000101"))
-        hardware_when = hardware_gate.find("k:when", NS)
-        self.assertEqual(set(map(int, hardware_when.get("test").split())), visible_boards)
+        # every device offers its port list or a manual GPIO: pages and module switches without a hardware gate
+        self.assertFalse([node for node in group.findall("k:choose", NS) if node.get("ParamRefId").endswith("450000101")])
         module_page = dynamic.find(".//k:ParameterBlock[@Name='BASE_OpenKNXproducerGeneratedModules']", NS)
-        switch_gate = next(node for node in module_page.findall("k:choose", NS)
-                           if node.get("ParamRefId") == hardware_gate.get("ParamRefId"))
-        switch_when = switch_gate.find("k:when", NS)
-        self.assertEqual(switch_when.get("test"), hardware_when.get("test"))
         for prefix, page, ref in [("BI", "BinaryInputs", "009982401"), ("BTN", "VirtualButtons", "009985001")]:
             self.assertIsNone(dynamic.find(f".//k:Channel[@Number='{prefix}']", NS))
-            choose = next(node for node in hardware_when.findall("k:choose", NS) if node.get("ParamRefId").endswith(ref))
+            choose = next(node for node in group.findall("k:choose", NS) if node.get("ParamRefId").endswith(ref))
             block = choose.find(f"k:when[@test='1']/k:ParameterBlock[@Name='{page}']", NS)
             self.assertIsNotNone(block)
             self.assertEqual(block.get("ShowInComObjectTree"), "true")
             self.assertIsNotNone(block.find(f"k:ParameterBlock[@Name='{prefix}_Basic']", NS))
-            self.assertIsNotNone(switch_when.find(f"k:ParameterRefRef[@RefId='{choose.get('ParamRefId')}']", NS))
+            self.assertIsNotNone(module_page.find(f"k:ParameterRefRef[@RefId='{choose.get('ParamRefId')}']", NS))
 
     def test_packaged_product_identity_and_regex(self):
         products = []
@@ -132,10 +125,12 @@ class InputTestIntegration(unittest.TestCase):
 #include "hardware.h"
 #include "HardwareProfileData.h"
 static_assert(OPENKNX_BI_GPIO_COUNT == 2, "two channels");
-static_assert(hwInputGpio(0) == 41 && hwInputGpio(1) == 42, "board-defined raw pads");
+static_assert(hwInputGpio(0) == 41 && hwInputGpio(1) == 42 && hwInputGpio(3) == 39, "board-defined raw pads");
 static_assert(HW_INPUT_COUNT == 4 && hwInputGpio(4) == 255 && hwInputGpio(12) == 255 && hwInputGpio(255) == 255, "invalid connections stay disabled");
-static_assert(HardwareProfile::inputSignalGpio(0x1322, 0) == 41, "own hardware");
-static_assert(HardwareProfile::inputSignalGpio(0x1320, 0) == 255, "other hardware refused");
+static_assert(HardwareProfile::signalInputGpio(0x1322, 0, 7) == 41, "own hardware");
+static_assert(HardwareProfile::signalInputGpio(0x1322, 10, 7) == 7, "manual GPIO");
+static_assert(HardwareProfile::signalInputGpio(0x1322, 15, 7) == 255 && HardwareProfile::signalInputGpio(0x1322, 97, 7) == 255, "not used and filler stay disabled");
+static_assert(HardwareProfile::signalInputGpio(0x1320, 0, 7) == 255, "other hardware refused");
 static_assert(!HardwareProfile::isReservedGpio(41), "inputs reserved only when active");
 static_assert(hwPortGpio(0) == 2 && hwPortGpio(7) == 9, "output numbering unchanged");
 '''
@@ -156,7 +151,7 @@ static_assert(hwPortGpio(0) == 2 && hwPortGpio(7) == 9, "output numbering unchan
             for parameter in union.findall("k:Parameter", NS):
                 self.assertEqual(parameter.get("Offset"), "0")
                 self.assertEqual(parameter.get("BitOffset"), "0")
-                self.assertEqual(parameter.get("Value"), "255")
+                self.assertEqual(parameter.get("Value"), "15")
 
     def test_all_audited_connections_match_the_generated_ets_table(self):
         script = "const fs=require('fs'),vm=require('vm');const c=vm.createContext({});vm.runInContext(fs.readFileSync('src/NeoPixel.hw.module.gen.js','utf8'),c);process.stdout.write(JSON.stringify(c.NEOHW_conflictBoards));"
@@ -164,11 +159,11 @@ static_assert(hwPortGpio(0) == 2 && hwPortGpio(7) == 9, "output numbering unchan
         self.assertEqual(len({row["board"] for row in self.audit_rows}), 40)
         self.assertEqual(len({row["environment"] for row in self.audit_rows}), 44)
         for row in self.audit_rows:
-            ports = boards[str(int(row["hardware_id"], 16))]["inputs"]
+            inputs = boards[str(int(row["hardware_id"], 16))]["lists"]["Input"]
             if row["gpio"]:
-                self.assertEqual(ports[int(row["input_port"]) - 1], int(row["gpio"]), row)
+                self.assertEqual(inputs[int(row["input_port"]) - 1], int(row["gpio"]), row)
             else:
-                self.assertFalse(ports, row)
+                self.assertFalse(inputs, row)
 
     def test_product_references_resolve_across_bi_and_neo_modules(self):
         ids = {n.get("Id") for n in self.app.iter() if n.get("Id")}

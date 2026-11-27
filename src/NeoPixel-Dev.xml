@@ -151,12 +151,8 @@
                 <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//Dynamic/Channel/ParameterBlock[@Name='OpenKNXproducerGeneratedModules']/*" prefix="BASE" />
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Funktionsblöcke" UIHint="Headline" />
                 <ParameterRefRef RefId="%AID%_UP-0099826_R-009982601" HelpContext="BASE-Modul-aktivieren" />
-                <choose ParamRefId="%NEOHW_SelectRef%">
-                  <when test="0 %NEOHW_VAL_InputPorts_GE_1%">
-                    <ParameterRefRef RefId="%AID%_UP-0099824_R-009982401" HelpContext="BASE-Modul-aktivieren" />
-                    <ParameterRefRef RefId="%AID%_UP-0099850_R-009985001" HelpContext="BASE-Modul-aktivieren" />
-                  </when>
-                </choose>
+                <ParameterRefRef RefId="%AID%_UP-0099824_R-009982401" HelpContext="BASE-Modul-aktivieren" />
+                <ParameterRefRef RefId="%AID%_UP-0099850_R-009985001" HelpContext="BASE-Modul-aktivieren" />
               </ParameterBlock>
             </Channel>
             <!-- Network channel rebuilt so the WiFi module (NETW) folds in: its selection at the end of "Allgemein",
@@ -193,22 +189,18 @@
                       <op:include href="../lib/OFM-FunctionBlocks/src/FunctionBlocks.share.xml" xpath="//ApplicationProgram/Dynamic/Channel/*" prefix="FCB" />
                     </when>
                   </choose>
-                  <choose ParamRefId="%NEOHW_SelectRef%">
-                    <when test="0 %NEOHW_VAL_InputPorts_GE_1%">
-                      <choose ParamRefId="%AID%_UP-0099824_R-009982401">
-                        <when test="1">
-                          <ParameterBlock Id="%AID%_PB-nnn" Name="BinaryInputs" Text="Binäreingänge" Icon="arrow-right-circle-outline" HelpContext="BI-Dokumentation" ShowInComObjectTree="true">
-                            <op:include href="NeoPixel.BinaryInput.share.generated.xml" xpath="//ApplicationProgram/Dynamic/Channel/*" prefix="BI" />
-                          </ParameterBlock>
-                        </when>
-                      </choose>
-                      <choose ParamRefId="%AID%_UP-0099850_R-009985001">
-                        <when test="1">
-                          <ParameterBlock Id="%AID%_PB-nnn" Name="VirtualButtons" Text="Virtuelle Taster" Icon="button-pointer" HelpContext="BTN-Dokumentation" ShowInComObjectTree="true">
-                            <op:include href="../lib/OFM-VirtualButton/src/VirtualButton.share.xml" xpath="//ApplicationProgram/Dynamic/Channel/*" prefix="BTN" />
-                          </ParameterBlock>
-                        </when>
-                      </choose>
+                  <choose ParamRefId="%AID%_UP-0099824_R-009982401">
+                    <when test="1">
+                      <ParameterBlock Id="%AID%_PB-nnn" Name="BinaryInputs" Text="Binäreingänge" Icon="arrow-right-circle-outline" HelpContext="BI-Dokumentation" ShowInComObjectTree="true">
+                        <op:include href="NeoPixel.BinaryInput.share.generated.xml" xpath="//ApplicationProgram/Dynamic/Channel/*" prefix="BI" />
+                      </ParameterBlock>
+                    </when>
+                  </choose>
+                  <choose ParamRefId="%AID%_UP-0099850_R-009985001">
+                    <when test="1">
+                      <ParameterBlock Id="%AID%_PB-nnn" Name="VirtualButtons" Text="Virtuelle Taster" Icon="button-pointer" HelpContext="BTN-Dokumentation" ShowInComObjectTree="true">
+                        <op:include href="../lib/OFM-VirtualButton/src/VirtualButton.share.xml" xpath="//ApplicationProgram/Dynamic/Channel/*" prefix="BTN" />
+                      </ParameterBlock>
                     </when>
                   </choose>
                 </Channel>
