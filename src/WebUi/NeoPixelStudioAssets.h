@@ -1,12 +1,10 @@
 #pragma once
 
-#include "buildtime.h"
+#include "webassets.h" // WEBASSETS_SIGNATURE
 
-#define NEOPIXEL_STUDIO_STR2(x) #x
-#define NEOPIXEL_STUDIO_STR(x) NEOPIXEL_STUDIO_STR2(x)
-#define NEOPIXEL_STUDIO_VERSION NEOPIXEL_STUDIO_STR(BUILD_TIMESTAMP)
+#define NEOPIXEL_STUDIO_VERSION WEBASSETS_SIGNATURE
 
-/** @brief Studio page body; style and script are gzip web assets (web/assets/studio.css, studio.js), the build timestamp busts their cache. */
+/** @brief Studio page body; style and script are gzip web assets (web/assets/studio.css, studio.js), their signature busts the cache. */
 static const char kNeoPixelStudioHtml[] = "<link rel='stylesheet' href='/assets/np-base.css?v=" NEOPIXEL_STUDIO_VERSION "'><link rel='stylesheet' href='/assets/studio.css?v=" NEOPIXEL_STUDIO_VERSION "'>" R"HTML(
 <div class="container" id="neopixel-studio" data-active-colour="primary">
 <h1>NeoPixel Studio</h1>

@@ -16,7 +16,6 @@
     #include "NeoPixelTimingSelection.h"
     #include "OpenKNX/Network/Module.h"
     #include "SceneManager.h"
-    #include "buildtime.h"
     #include "test/PerformanceTracker.h"
     #include "webassets.h"
     #include <Arduino.h>
@@ -750,8 +749,8 @@ void NeoPixelWeb::copyPixels()
 
 void NeoPixelWeb::handlePage(WebRequest&, WebResponse& res)
 {
-    char v[16];
-    snprintf(v, sizeof(v), "?v=%lu", (unsigned long)BUILD_TIMESTAMP);
+    // signature of the web assets busts their cache (same key as the Studio page)
+    static const char v[] = "?v=" WEBASSETS_SIGNATURE;
     std::string html;
     html.reserve(256);
     html.append("<link rel='stylesheet' href='/assets/np-base.css").append(v).append("'>");
