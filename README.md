@@ -450,8 +450,9 @@ OpenKNX NeoPixel runs on a wide range of OpenKNX-compatible controllers. The **O
 ## Hardware-profile inputs and virtual buttons
 
 Both standard products include two configurable binary-input channels and four
-virtual buttons on every regular hardware environment. Both ETS pages are under
-**Funktionsblöcke**. Inputs default to inactive and „nicht verwendet".
+virtual buttons on every regular hardware environment. Both are channels of their
+own (**Binäreingänge**, **Virtuelle Taster**), each switched on OpenKNX → **Module**.
+Inputs default to inactive and „nicht verwendet".
 
 Run `pwsh -NoProfile -File scripts/Build-Release.ps1` (Dev), or add `-Release`,
 to generate the product and build with the checked-out dependencies.

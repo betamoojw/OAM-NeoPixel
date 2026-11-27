@@ -32,7 +32,6 @@ def prepare_wrappers(root=ROOT):
     share = (base / "BinaryInputChannel.share.xml").read_text()
     share = share.replace('href="BinaryInputChannel.templ.xml"', 'href="NeoPixel.BinaryInput.templ.generated.xml"')
     share = share.replace("</ParameterTypes>", '<op:include href="NeoPixel.inputs.gen.xml" xpath="//ApplicationProgram/Static/ParameterTypes/ParameterType" /></ParameterTypes>', 1)
-    share = share.replace("</ParameterRefs>", '<op:include href="NeoPixel.FunctionBlocks.part.xml" xpath="//Block[@name=\'ModuleRefs\']/*" IsInner="true" /></ParameterRefs>', 1)
     (root / "src/NeoPixel.BinaryInput.share.generated.xml").write_text(share)
     template = (base / "BinaryInputChannel.templ.xml").read_text()
     template = template.replace("</Parameters>", '<op:include href="NeoPixel.inputs.gen.xml" xpath="//Block[@name=\'Parameters\']/*" /></Parameters>', 1)

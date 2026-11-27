@@ -77,23 +77,26 @@ class InputTestIntegration(unittest.TestCase):
             self.assertIn(name, parameters)
             self.assertEqual(parameters[name].get("Value"), "0")
 
-    def test_inputs_grouped_under_function_blocks_with_independent_switches(self):
-        dynamic = self.app.find(".//k:ApplicationProgram/k:Dynamic", NS)
-        group = dynamic.find(".//k:Channel[@Number='FCB']", NS)
-        self.assertIsNotNone(group)
-        enabled = group.find("k:choose/k:when/k:ParameterBlock[@Name='FCB_FunctionBlockSettings']", NS)
-        self.assertIsNotNone(enabled)
-        # every device offers its port list or a manual GPIO: pages and module switches without a hardware gate
-        self.assertFalse([node for node in group.findall("k:choose", NS) if node.get("ParamRefId").endswith("450000101")])
-        module_page = dynamic.find(".//k:ParameterBlock[@Name='BASE_OpenKNXproducerGeneratedModules']", NS)
-        for prefix, page, ref in [("BI", "BinaryInputs", "009982401"), ("BTN", "VirtualButtons", "009985001")]:
-            self.assertIsNone(dynamic.find(f".//k:Channel[@Number='{prefix}']", NS))
-            choose = next(node for node in group.findall("k:choose", NS) if node.get("ParamRefId").endswith(ref))
-            block = choose.find(f"k:when[@test='1']/k:ParameterBlock[@Name='{page}']", NS)
-            self.assertIsNotNone(block)
-            self.assertEqual(block.get("ShowInComObjectTree"), "true")
-            self.assertIsNotNone(block.find(f"k:ParameterBlock[@Name='{prefix}_Basic']", NS))
-            self.assertIsNotNone(module_page.find(f"k:ParameterRefRef[@RefId='{choose.get('ParamRefId')}']", NS))
+    def test_inputs_are_own_channels_with_module_switches(self):
+        for variant in ["Dev", "Release"]:
+            app = self.app if variant == "Dev" else ET.parse(ROOT / f"src/NeoPixel-{variant}.debug.xml").getroot()
+            dynamic = app.find(".//k:ApplicationProgram/k:Dynamic", NS)
+            table = dynamic.find(".//k:ParameterBlock[@Name='BASE_OpenKNXproducerModules']", NS)
+            self.assertIsNotNone(table, variant)
+            # BI and BTN are channels on the tree level of FCB and LOG, each behind its own module switch
+            for prefix, ref in [("FCB", "009982601"), ("BI", "009982401"), ("BTN", "009985001")]:
+                chooses = [node for node in dynamic.findall("k:choose", NS) if node.get("ParamRefId").endswith(ref)]
+                self.assertEqual(len(chooses), 1, (variant, prefix))
+                self.assertIsNotNone(chooses[0].find(f"k:when[@test='1']/k:Channel[@Number='{prefix}']", NS), (variant, prefix))
+                # the switch is the row of the module table and nowhere else
+                refs = [node for node in dynamic.iter(f"{{{NS['k']}}}ParameterRefRef") if node.get("RefId") == chooses[0].get("ParamRefId")]
+                self.assertEqual(len(refs), 1, (variant, prefix))
+                self.assertIsNotNone(table.find(f"k:ParameterRefRef[@RefId='{chooses[0].get('ParamRefId')}']", NS), (variant, prefix))
+            fcb = dynamic.find(".//k:Channel[@Number='FCB']", NS)
+            self.assertIsNone(fcb.find(".//k:ParameterBlock[@Name='BinaryInputs']", NS), variant)
+            self.assertIsNone(fcb.find(".//k:ParameterBlock[@Name='VirtualButtons']", NS), variant)
+            # every device offers its port list or a manual GPIO: no hardware gate around the channels
+            self.assertFalse([node for node in dynamic.findall("k:choose", NS) if node.get("ParamRefId").endswith("450000101")], variant)
 
     def test_packaged_product_identity_and_regex(self):
         products = []
