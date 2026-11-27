@@ -1,6 +1,7 @@
 # Changes
 
 * Dev 4.4: Binäreingänge and Virtuelle Taster are channels of their own again (tree level of Logiken and Funktionsblöcke), no longer pages under „Funktionsblöcke"; their module switches are rows of the module table on OpenKNX → „Module".
+* Dev 4.4: NeoPixel → „Allgemein" without the section „Hardware Auswahl"; the device page OpenKNX → „Gerät" carries the selection and the third-party notice, the error without a selected device stays.
 * Dev 4.3 / Release 1.12: OpenKNX → „Info LEDs" (OGM-Common): brightness per info LED with the default of the selected device from its board header; the function button test code in `main.cpp` is gone. Migration: „Aktualisieren" and a complete download.
 * Dev 4.3 / Release 1.12: Binäreingänge „Eingangsanschluss" offers the input list of the selected device (OGM-HardwareConfig `<Ports list="Input">`, `HW_INPUT_*` of the board header) and „Manuell" with „Eingang GPIO"; GL-C-620WL offers no input (IO13 is its program button), QuinLED V3 Q1-Q3 (no Q4); the firmware sets every input to internal pull-up, active LOW; OGM-HardwareConfig `<Conflicts moduleType>` shows the GPIO conflict on the input page. ConfigTransfer moves the input by its label to another device. Migration: after „Aktualisieren" every input stands at „--- Wählen Sie bitte einen Eingang aus ---" (new parameter IDs): select it again.
 * Dev 3.13 / Release 1.11: global power buttons in the NeoPixel and Studio status bands. Studio switches global power live without applying segment drafts; existing KNX lock semantics remain in force.
