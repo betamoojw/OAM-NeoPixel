@@ -16,7 +16,7 @@
 <KNX xmlns="http://knx.org/xml/project/20" xmlns:op="http://github.com/OpenKNX/OpenKNXproducer">
   <Block name="RelayParameters">
 @@for $r in $relays
-@@use @hw/BoardParameter.xml ($relay + @{ Part = 'Parameter'; Offset = '{{$relayOffset[$r - 1]}}'; Name = 'NEORelay{{$r}}GPIOPortHW{{$b.Slot}}'; Type = 'NeoPixelGPIOPortHW{{$b.Slot}}'; Text = 'Relais {{$r}} Port'; Value = '15'; Where = { $_.Relays.Count -lt $r } })
+@@use @hw/BoardParameter.xml ($relay + @{ Part = 'Parameter'; Offset = '{{$relayOffset[$r - 1]}}'; Name = 'NEORelay{{$r}}GPIOPortHW{{$b.Slot}}'; Transfer = 'ports'; Type = 'NeoPixelGPIOPortHW{{$b.Slot}}'; Text = 'Relais {{$r}} Port'; Value = '15'; Where = { $_.Relays.Count -lt $r } })
 @@end
   </Block>
   <Block name="RelayParameterRefs">
