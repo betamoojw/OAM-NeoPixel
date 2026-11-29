@@ -2,9 +2,111 @@
 
 ## Release 1.0 / Dev 4.4
 
-First published version of the release product (`NeoPixel-Release`) since the alpha release variant 0.15; it carries every change down to the ALPHA section below. Release 1.10-1.12 were internal test builds and never published, so the entries below name only the Dev version.
+First public release after `v0.3` (2026-06-21, ETS Release 0.3 / Dev 0.4). ETS products: **Release 1.0** (`NeoPixel-Release`,
+application number 0) and **Dev 4.4** (`NeoPixel-Dev`, application number 1, with the developer views). The Release builds 1.0 of 2026-11-14 and 1.1-1.12
+were internal test builds and never published. This section sums up everything since `v0.3`; the sections below list the
+single development steps.
 
-* Migration: Release 1.0 replaces the release versions 0.1-0.15 („Aktualisieren"); a project with one of the internal test builds 1.10-1.12 cannot be updated to 1.0 (lower version), use „Applikationsprogramm ändern" and configure the device again
+**Before updating from v0.3**
+
+The parameter layout, the object numbers and the flash layout changed: update the firmware, import the new knxprod, update
+the device in ETS and download it completely.
+
+* ETS: update the device with „Aktualisieren", not „Applikationsprogramm ändern" (only the update takes the parameter values over). Release 1.0 replaces versions down to 0.1, so on a device on Release 0.3 the update takes the values over, except the ones listed below. Dev 4.4 replaces versions down to 0.14 only: a device on the Dev 0.4 of `v0.3` gets „Applikationsprogramm ändern", which resets every parameter and drops every link; configure it again
+* ETS: a project with one of the internal test builds Release 1.1-1.12 cannot be updated to 1.0 (lower version): use „Applikationsprogramm ändern" and configure the device again. The internal build 1.0 of 2026-11-14 has the same application ID and version as this release with other content: delete it from the ETS catalog and from every project that uses it before importing this release
+* RP2040/RP2350 (KNeoPiX, OpenKNXiao Mini, UP1 UART Gateway): the KNX region moved to `0x0E0000` and the filesystem grew; after the firmware update the device needs the ETS download, „Letzter Zustand" and the filesystem content are gone
+* ESP32 (every target): `knx` moves to `0x290000` and grows from 64 to 100 KB, `nvs` stays at `0x2C0000` (the WiFi credentials are kept). OTA never rewrites the partition table: flash over USB with the factory image, then download with ETS
+* Device: select it on the new page OpenKNX → „Gerät" (or with „Vom Gerät lesen"); until then the device drives no strip and no relay, also no „Manuell" GPIO. Then set the port selection of every strip and relay again: the port parameters are numbered per hardware and the hardware list changed. Relay 1 of QuinLED Dig2Go, Gledopto GL-C-017WL and GL-C-620WL is hard-wired now (no port selection). While the selected device is not the board of the firmware, no port is used
+* Settings with a list per device: when the device is selected, „Externe Relais" on a device with its own, shorter relay list (fewer than 4 relays) and the effect selection of every segment and scene on KNeoPiX / OpenKNXiao Mini ESP32-C6 take the first entry of that list (0 relays, „Solid"): the list starts at its default and is copied into the stored setting (read from the ETS application, the update is not yet run in ETS, see Known limitations); check and set them again
+* Objects: a segment has 65 objects instead of 40 (K0-K39 keep their place in the segment, segment n moves by 25 × (n−1), segment 16 ends at 1639; K60-K64 are reserved). The Effektmanager objects (v0.3: 1612 + 9 × (n−1), Start to Effektkette Sync) are the segment objects K42-K50. The LightManager objects moved by +390 (single objects, 1252 → 1642) and +388 (channels, 1260 → 1648). A group address stays linked to its object number, which now belongs to another object (e.g. v0.3 segment 2 „Segment Ein/Aus" 640 is now segment 1 K40 „Cue +/-"): link these group addresses again. The current objects changed from DPT 7.600 to 7.012 (mA)
+* LightManager: every light manager is deactivated after the update; activate it again under „Kanalauswahl", its settings are kept
+* Effects: the effect-specific parameters of every segment stand at their defaults once (new parameter IDs); the effect selection (except on ESP32-C6, see above), the scenes and the other segment parameters keep their values
+* Effektmanager: every cue setting stands at its default (new parameter IDs and cue format with two complete RGB/WW/CW colours per cue): effect, effect parameters, colours, brightness, duration, fade and texts; configure every cue again
+* Effects on KNeoPiX / OpenKNXiao Mini ESP32-C6: these firmwares are built without the 2D effects (Laufschrift is one) and run „Solid" instead; check the effect of every segment and scene on such a device
+* Fire: the flame pace follows „Geschwindigkeit" (128 = one step every 50 ms) instead of the frame rate, and „Richtung umkehren" now reverses the flames (it had no effect before)
+* Timing: the values 9 and 10 (old 960 duplicate / 1000 kHz) map to 750/765 kHz; check the timing of these strips
+* Effektkette: update all devices of a chain together; a master with older firmware always reports OFF, a slave with older firmware restarts its effect on every telegram of the master
+* Netzwerk: KNeoPiX C3/C5/C6 lose the Netzwerk channel (their firmware has no network module). A KNeoPiX S3 that changes to the new TP firmware with the network module (_TPWIFI) starts it only while the OpenKNX module checkbox „Netzwerk" is on; check it under OpenKNX → „Module"
+* WiFi (ESP32): the firmware of v0.3 opened an unsecured access point `ESP_xxxxxx` (192.168.4.1) next to the client connection; it is gone. The setup access point opens without stored credentials or from the Prog button and by default does not close by itself (`doc/TODO.md`)
+* PC tool: `oknx` replaces `ftc-cli`; uninstall the old one first (`ftc uninstall`)
+
+**New since v0.3**
+
+* Device page OpenKNX → „Gerät" (OGM-HardwareConfig): device selection, device query „Vom Gerät lesen" (function property 158/4: HW-ID and capabilities), device card with name, logo, board text and QR code, notice for third-party hardware. The ETS settings follow the selected device: ports, inputs, relay count, WiFi settings, network module, info LED rows, effect lists. The ETS pages follow the setup workflow: Allgemein → Relais → Physikalisch → Virtuell/Segmente → Effektmanager
+* ETS checks per device: „GPIO-Konflikt" for two signals on one GPIO, „GPIO reserviert" for a pin the board uses itself (Prog button/LED, info LEDs, KNX UART of a TP firmware, ESP32 flash/PSRAM bus, Ethernet PHY); the firmware refuses the same pins; an IP-only firmware no longer refuses the KNX UART pins of its board header. „Effekt nicht verfügbar" / „Hinweis" for an effect the firmware of the selected device leaves out
+* Hardware: KNeoPiX V1.5 (SN74LV8T245 level shifter, RP2040, RP2350, ESP32-S3/C3/C5/C6), KNeoPiX S3 V1/V1.5 with KNX over TP and WiFi (_TPWIFI), QuinLED Dig-Uno V4, Dig-Quad V4 and Dig-Octa 32-8L V2/V4 (WiFi, Ethernet); the OpenKNXiao Mini boards offer all 8 ports D1-D5, D8-D10
+* Binäreingänge (2 channels, OFM-BinaryInput, objects from 2000) and Virtuelle Taster (4 channels, OFM-VirtualButton, objects from 2010) as channels of their own, each switched on OpenKNX → „Module"; „Eingangsanschluss" offers the inputs of the selected device or „Manuell" with a GPIO, every input with internal pull-up, active LOW
+* LED driver: timing rework with chip profiles (ETS bit rate 0 = chip profile, every other value scales it), per-strip signal polarity, white calculation, refresh in the off state, WRGB and chip-default colour order; a WS2814 RGBW timing; LPD6803 and P9813 run on the SPI driver (RP2040/RP2350)
+* Colour: second start colour per segment and „Start-Farbe: Weißkanäle getrennt", colour temperature endpoints of the WW/CW channels per strip, relative colour temperature dimming, optional clearing of the white channels on an RGB telegram, secondary effect colour objects (RGB, WW, CW with status)
+* Brightness and power: brightness cascade global × segment × effect, lock object, DPT 3.007 start/stop dimming of the relative objects, segment and global power model with switch-on by brightness and scene, status objects from the live state (optionally sent once after a restart), power limiting with the ETS current per LED and voltage, strips with their own limit are measured while global limiting is off
+* Effektmanager: two complete colours per cue, stop mode, cue +/-, pause/resume and state objects, pauses on segment OFF, separate autostart at boot and on segment power
+* Effektkette: power, heartbeat (3 s), override policy and bounds
+* Relays: behaviour before upload/restart (unchanged / off) and after restart (off / on / last state); the relay page offers 0..the relay count of the selected device
+* Effects: Twinklefox with colour palettes and the Cylon mode „Scanner Dual"; German effect names and setting labels in ETS, effect lists sorted 1D, 1D/2D, 2D, context help per effect and setting; effect groups per product (`src/NeoPixel.EffectGroups.xml`)
+* Konfigurationstransfer between devices: the export names its device (`#hw=`), the import adapts the values to the device selected in the target (port and input by their name, value into the short effect or relay list, fixed settings of the device), what the device lacks gets the default with a warning. The device selection is not part of the transfer, set it by hand on the target device
+* Info LEDs (OpenKNX → „Info LEDs", OGM-Common): brightness per info LED with the default from the board header of the selected device, and a night mode with its own brightness and time window
+* Web: status page `/neo` (hardware, setup with top view and LED image, control, segments, Effektmanager, Effektkette, strips/power/relays) as the default page, and the NeoPixel Studio with live and draft mode, LED test and ETS synchronisation; both with global power buttons in the status band
+* Network: WiFi module in the network channel, WiFi envs with setup access point, gateway ping and QR code; the network module and the WiFi settings are offered only on hardware whose firmware has them
+* File transfer over KNX on every architecture
+* Examples: ConfigTransfer configurations and an offline configurator (`doc/examples`), made for Dev 1.2 / Release 0.12 (see Known limitations)
+
+**Fixed since v0.3**
+
+* „Letzter Zustand": the saved segment state (power, brightness, colour, effect, scene) comes back after a restart and a power cut and is kept across an ETS download; relays follow their own after-restart parameter
+* Colour: one colour and one white value for the direct colour objects, RGBW, RGBCCT, start colour and sync; WS2805 CCT drives its white channels; the H/S/V objects follow the HSV object; FW1906 (offered in ETS before, without driver) is driven as RGB+CCT (GRBCTW); the white of a WRGB strip is kept in virtual strip buffers and power profiles
+* Ports and relays: port selections have their own bytes; an inverted relay is off at boot, an ON within the minimum off-time is deferred instead of dropped
+* Scenes: numbers not configured on the segment are ignored, learned scenes keep their effect text and survive an unchanged ETS download
+* Power: power objects are sent within the status budget (DPST-14-56), the strip load of the fallback path is clamped to 100 %, RGBW current read 33 % high before, the ABL warning follows the limiter; the power estimate follows the colour order on the wire
+* Effektmanager: stop only on value 1, the cue effect is entered again when a segment is switched on, the started-from-OFF origin survives a restart; an Effektkette master sits at band offset 0
+* HCL only from an active LightManager channel, mapped over the physical length of a segment
+* A strip behind a disabled strip attaches at its ETS position; a TM1814 keeps its colour order when the LED type changes
+* A lock stops a running dim ramp; unknown or disabled effect IDs are rejected; the segment offset rotates only inside Start..End
+* Fire: „Geschwindigkeit" and „Richtung umkehren" had no effect
+* LED driver: a frame no longer blocks the loop, the module keeps running when only some strips start, Fire covers segments longer than 512 LEDs
+* Shutdown blanks the LEDs without stalling the download; telegrams of the startup delay are processed after the flash restore
+
+**Shared libraries since v0.3** (the changes a user notices; versions in `dependencies.txt`)
+
+* KNX: a group address below the first table entry no longer puts the device into a watchdog boot loop that ETS could not repair
+* KNX: group objects no longer stay „Transmitting" when two objects send in one period, and a value written while the previous telegram waits for its confirmation is sent
+* KNX: a telegram the TP transmitter drops is confirmed negatively, so an ETS download no longer waits for its timeout
+* KNX DPTs: negative values on DPT 6/8/13 no longer go out as 0; fixes in DPT 5.003, 7.x/8.x, 9, 14, 27.001, 225, 239, 251.600 and date/time
+* KNX (IP firmware): after a link loss (and on ESP32 after an IP address change) the device is reachable again without a restart; programming the address in ETS5 no longer reports a memory write error
+* KNX (RP2350): the serial number comes from the OTP chip ID; before RP2350 had no unique ID
+* KNX: the Device Object describes the device (descriptive properties, version with git hash, chip of the firmware); `oknx` shows it
+* TP-UART: a flash erase during an ETS download no longer destroys received telegrams; the BCU reconnects itself, a silent chip is reported as a bus fault after 2-3 s instead of 30 s
+* TP-UART: areas 8-15 and 15.15.255 get the chip acknowledge; the repetition filter no longer drops a cyclic sensor value for good
+* Watchdog (RP2040): fires after the configured 16 s instead of 8.4 s
+* Safe start: after 5 failed starts the device starts unconfigured and keeps the stored KNX configuration instead of erasing it; one restart after 300 s loads it once more
+* Flash: a restart always saves its data; stale flash no longer causes a boot loop
+* Bus load: TP line occupancy once per second with a one-minute history
+* File transfer: delta firmware update (`.okd`) on RP2040/RP2350 and the 8 MB ESP32 targets, gzip images on ESP32, access protection with password, transfers resume after a stall; a large file no longer reboots the device
+* Web (ESP32 IP firmware): web server with overview page, browser console and live values
+* Logic: RND function, user formulas precompiled at startup, invertible internal lock input; cyclic sending on one signal only (ON or OFF) is always stopped
+* LightManager 0.4: channel selection with „Suspendiert" in the channel head
+* Release package: `oknx` replaces `ftc-cli` (`setpa`, `ga read/write`, group monitor with names, knxOTA assistant, delta images, web console); `Prepare-Firmware.ps1` builds a full, gzip or delta image; the OTA upload refuses a firmware of another chip
+* ESP32: pioarduino 55.03.312-1 (Arduino 3.3.12, ESP-IDF 5.5.5); building needs PlatformIO Core 6.2.0
+
+**Removed**
+
+* REG2 and the PiPico BCU Connectors are no longer built (no level shifter)
+* OFM-UsbExchange (it was compiled out in every env)
+* The global start parameters „Start-Farbe R/G/B/W", „Start-Helligkeit" and „Start-Effekt" (the firmware of v0.3 did not apply them); the start state is set per segment
+* The detection button of an older application (function property 158/10) gets „not supported" from this firmware
+
+**Known limitations** (details in `doc/TODO.md`)
+
+* The ETS update from Release 0.3 to 1.0 is not yet run in a real ETS end to end
+* ESP32 targets with 4 MB flash (Gledopto, QuinLED V3 and Octa V1, Dig2Go, OpenKNXiao C3/C6 Mini, KNeoPiX C3/C6) have no firmware update over KNX or WiFi: the partition table has one app slot; update them over USB
+* ESP32: one RMT channel per serial strip; ESP32-C3/C5/C6 have 2, ESP32-S3 4, ESP32 8. A strip beyond that stays dark (only a log error), not measured on hardware
+* Power measurement: the offset overflows above ~13 107 LEDs at 5 bytes per pixel (ETS accepts up to 16 384); SPI strips count in the budget but are not dimmed
+* KNeoPiX S3 _TPWIFI is built but not run on a device; the web group monitor is off in these envs
+* `/neo` control has no access protection (OFM-Network has no login yet)
+* LPD6803 / P9813 on ESP32: the ESP32 SPI driver has no packing for them yet, the strip stays dark
+* Examples (`doc/examples`) are made for Dev 1.2 / Release 0.12 and not updated: the object numbers of segment 2 and up and the cue settings changed, and their device line (`NEOHW`) can no longer be imported (select the device by hand)
+
+## Dev 3.13 - 4.4: development steps
+
 * Dev 4.4: Binäreingänge and Virtuelle Taster are channels of their own again (tree level of Logiken and Funktionsblöcke), no longer pages under „Funktionsblöcke"; their module switches are rows of the module table on OpenKNX → „Module".
 * Dev 4.4: NeoPixel → „Allgemein" without the section „Hardware Auswahl"; the device page OpenKNX → „Gerät" carries the selection and the third-party notice, the error without a selected device stays.
 * Dev 4.3: OpenKNX → „Info LEDs" (OGM-Common): brightness per info LED with the default of the selected device from its board header; the function button test code in `main.cpp` is gone. Migration: „Aktualisieren" and a complete download.
