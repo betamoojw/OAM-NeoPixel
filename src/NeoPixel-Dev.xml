@@ -14,7 +14,7 @@
   <op:ETS
     OpenKnxId="0xAD"
     ApplicationNumber="1"
-    ApplicationVersion="4.4"
+    ApplicationVersion="4.5"
     ReplacesVersionsDownTo="0.14"
     ApplicationRevision="0"
     ProductName="OpenKNX NeoPixel"
