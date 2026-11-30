@@ -23,6 +23,7 @@ struct NeoPixelBusModule {
   uint8_t dimmingWhiteScale=1;
   int16_t dimmingWhiteWW=-1;
   uint32_t dimmingDurationMs=3000;
+  uint32_t rampStatusMs=0;
   KnxColorControl::Ramp ramps[CCT+1];
   struct EM {bool isRunning(){return false;} void reapplyMasterBrightness(Segment*) {assert(false);}} emController;
  };
@@ -31,7 +32,8 @@ struct NeoPixelBusModule {
  uint8_t getGlobalBrightness(){return global;}
  void applyWhiteLevel(size_t i,uint16_t level){_segments[i].segment->setPrimaryWhiteLevel(level);}
  void captureDirectColor(size_t){}
- void queueStatus(size_t,bool){}
+ int statusCount=0;
+ void queueStatus(size_t,bool){++statusCount;}
  void cctRange(size_t,uint16_t& w,uint16_t& c){w=2700;c=6500;}
  void applyCct(size_t i,uint16_t k,uint16_t level) {
   auto* seg=_segments[i].segment;uint8_t ww,cw;
@@ -77,7 +79,13 @@ int main(){
  c.startStopDimming(0,C::WARM_WHITE,9);c.startStopDimming(0,C::COOL_WHITE,1);
  assert(cfg.ramps[C::WARM_WHITE].active&&cfg.ramps[C::COOL_WHITE].active);
  c.startStopDimming(0,C::CCT,9);assert(!cfg.ramps[C::WARM_WHITE].active&&!cfg.ramps[C::COOL_WHITE].active);
-
+ // Status pacing: one status when a ramp starts, at most one per second while it runs, one at its end.
+ for(auto& r:cfg.ramps) r.active=false;
+ cfg.savedBrightness=0;m.statusCount=0;fakeNow=20000;c.startStopDimming(0,C::BRIGHTNESS,9);
+ for(uint32_t t=20050;t<=20950;t+=50){fakeNow=t;c.processActiveDimming();}
+ assert(m.statusCount==1);
+ for(int i=0;i<200&&cfg.ramps[C::BRIGHTNESS].active;++i){fakeNow+=50;c.processActiveDimming();}
+ assert(!cfg.ramps[C::BRIGHTNESS].active&&cfg.savedBrightness==255&&m.statusCount==4);
 }
 '''
 with tempfile.TemporaryDirectory(prefix='neopixel-dimming-') as d:
@@ -99,4 +107,4 @@ template<class T,class L,class H> T constrain(T v,L lo,H hi){return std::max<T>(
  strip='-Wl,-dead_strip' if __import__('sys').platform=='darwin' else '-Wl,--gc-sections'
  subprocess.run([shutil.which('clang++') or 'c++','-std=c++17','-fsanitize=address,undefined','-ffunction-sections',strip,'-I'+str(p),'-I'+str(lib),'-I'+str(ROOT/'src'),str(p/'test.cpp'),str(lib/'Segment.cpp'),str(lib/'VirtualStrip.cpp'),str(ROOT/'src/colorhelper.cpp'),'-o',str(p/'test')],check=True)
  subprocess.run([str(p/'test')],check=True)
-print('Production independent ramps, partial stop, native white ratio, HSV Value and master cascade passed')
+print('Production independent ramps, partial stop, native white ratio, HSV Value, master cascade and status pacing passed')

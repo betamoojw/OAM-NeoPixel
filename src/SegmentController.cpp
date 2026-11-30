@@ -21,6 +21,7 @@ SegmentController::~SegmentController()
 // Process active start/stop dimming for all segments
 void SegmentController::processActiveDimming()
 {
+    static constexpr uint32_t kRampStatusIntervalMs = 1000; ///< status interval while a ramp runs
     uint32_t now = millis();
     for (auto& segConfig : _module->_segments)
     {
@@ -70,7 +71,6 @@ void SegmentController::processActiveDimming()
                 segConfig.dimmingCctPosition = constrain(int(segConfig.dimmingCctPosition) + delta, 0, 255);
                 _module->applyCct(index, warm + (uint32_t(cool - warm) * segConfig.dimmingCctPosition + 127) / 255, segConfig.dimmingCctLevel);
                 stepDone = stepDone || segConfig.dimmingCctPosition == 0 || segConfig.dimmingCctPosition == 255;
-                _module->queueStatus(index + 1, false);
                 break;
             }
 
@@ -185,7 +185,12 @@ void SegmentController::processActiveDimming()
         }
         const size_t index = &segConfig - _module->_segments.data();
         if (changed) _module->captureDirectColor(index);
-        if (changed || finished) _module->queueStatus(index + 1, false);
+        // Status at the end of a ramp; while it runs at most once per kRampStatusIntervalMs (TP bus load).
+        if (finished || (changed && now - segConfig.rampStatusMs >= kRampStatusIntervalMs))
+        {
+            segConfig.rampStatusMs = now;
+            _module->queueStatus(index + 1, false);
+        }
     }
 
 }

@@ -179,6 +179,7 @@ class NeoPixelBusModule : public OpenKNX::Module
             CCT
         };
         uint32_t dimmingDurationMs = 3000;
+        uint32_t rampStatusMs = 0;           ///< millis() of the last status queued by a running ramp
         KnxColorControl::Ramp ramps[CCT + 1];
         bool isDimming(DimmingChannel channel) const { return ramps[channel].active; }
         bool isDimming() const { for (const auto& ramp : ramps) if (ramp.active) return true; return false; }
