@@ -1,9 +1,9 @@
 # Changes
 
-## Release 1.0 / Dev 4.8
+## Release 1.0 / Dev 4.9
 
 First public release after `v0.3` (2026-06-21, ETS Release 0.3 / Dev 0.4). ETS products: **Release 1.0** (`NeoPixel-Release`,
-application number 0) and **Dev 4.8** (`NeoPixel-Dev`, application number 1, with the developer views). The Release builds 1.0 made before this release and 1.1-1.13
+application number 0) and **Dev 4.9** (`NeoPixel-Dev`, application number 1, with the developer views). The Release builds 1.0 made before this release and 1.1-1.13
 were internal test builds and never published. This section sums up everything since `v0.3`; the sections below list the
 single development steps.
 
@@ -12,7 +12,7 @@ single development steps.
 The parameter layout, the object numbers and the flash layout changed: update the firmware, import the new knxprod, update
 the device in ETS and download it completely.
 
-* ETS: update the device with „Aktualisieren", not „Applikationsprogramm ändern" (only the update takes the parameter values over). Release 1.0 replaces versions down to 0.1, so on a device on Release 0.3 the update takes the values over, except the ones listed below. Dev 4.8 replaces versions down to 0.14 only: a device on the Dev 0.4 of `v0.3` gets „Applikationsprogramm ändern", which resets every parameter and drops every link; configure it again
+* ETS: update the device with „Aktualisieren", not „Applikationsprogramm ändern" (only the update takes the parameter values over). Release 1.0 replaces versions down to 0.1, so on a device on Release 0.3 the update takes the values over, except the ones listed below. Dev 4.9 replaces versions down to 0.14 only: a device on the Dev 0.4 of `v0.3` gets „Applikationsprogramm ändern", which resets every parameter and drops every link; configure it again
 * ETS: a project with one of the internal test builds Release 1.1-1.13 cannot be updated to 1.0 (lower version): use „Applikationsprogramm ändern" and configure the device again. Internal builds 1.0 made before this release have the same application ID and version as this release with other content: delete them from the ETS catalog and from every project that uses them before importing this release
 * RP2040/RP2350 (KNeoPiX, OpenKNXiao Mini, UP1 UART Gateway): the KNX region moved to `0x0E0000` and the filesystem grew; after the firmware update the device needs the ETS download, „Letzter Zustand" and the filesystem content are gone
 * ESP32 (every target): `knx` moves to `0x290000` and grows from 64 to 100 KB, `nvs` stays at `0x2C0000` (the WiFi credentials are kept). OTA never rewrites the partition table: flash over USB with the factory image, then download with ETS
@@ -82,13 +82,14 @@ the device in ETS and download it completely.
 * TP-UART: a flash erase during an ETS download no longer destroys received telegrams; the BCU reconnects itself, a silent chip is reported as a bus fault after 2-3 s instead of 30 s
 * TP-UART: areas 8-15 and 15.15.255 get the chip acknowledge; the repetition filter no longer drops a cyclic sensor value for good
 * Watchdog (RP2040): fires after the configured 16 s instead of 8.4 s
+* Console (ESP32 with USB Serial/JTAG, e.g. KNeoPiX S3): with a USB host attached and no terminal reading, log output no longer stalls the loop (before, the device stopped answering on the bus and ETS online actions got no answer); after 250 ms without a reader the log output is dropped until the host reads again, a lost reader holds one log entry for at most about 0.6 s
 * Safe start: after 5 failed starts the device starts unconfigured and keeps the stored KNX configuration instead of erasing it; one restart after 300 s loads it once more
 * Flash: a restart always saves its data; stale flash no longer causes a boot loop
 * Bus load: TP line occupancy once per second with a one-minute history
 * File transfer: delta firmware update (`.okd`) on RP2040/RP2350 and the 8 MB ESP32 targets, gzip images on ESP32, access protection with password, transfers resume after a stall; a large file no longer reboots the device
 * Web (ESP32 IP firmware): web server with overview page, browser console and live values
 * Logic: RND function, user formulas precompiled at startup, invertible internal lock input; cyclic sending on one signal only (ON or OFF) is always stopped
-* LightManager 0.4: channel selection with „Suspendiert" in the channel head
+* LightManager 0.5: channel selection with „Suspendiert" in the channel head; HCL colour temperatures from 1000 to 20000 K (ETS before: 2000-6500 K; the NeoPixel output limits them to the strip's warm/cold range and to 2000-9000 K for RGB); setpoint brightness in 0.01 % steps (decimal number in ETS, same parameter IDs), „Verlauf" under „Übergang zwischen Stützpunkten" linear (default) or adapted to perception, object K20 status brightness in 0.01 % (DPT 8.010) per channel; a brightness above 0 is never sent as 0 on K00, K08 and K13
 * Release package: `oknx` replaces `ftc-cli` (`setpa`, `ga read/write`, group monitor with names, knxOTA assistant, delta images, web console); `Prepare-Firmware.ps1` builds a full, gzip or delta image; the OTA upload refuses a firmware of another chip
 * ESP32: pioarduino 55.03.312-1 (Arduino 3.3.12, ESP-IDF 5.5.5); building needs PlatformIO Core 6.2.0
 
@@ -110,8 +111,11 @@ the device in ETS and download it completely.
 * LPD6803 / P9813 on ESP32: the ESP32 SPI driver has no packing for them yet, the strip stays dark
 * Examples (`doc/examples`) are made for Dev 1.2 / Release 0.12 and not updated: the object numbers and the cue settings changed, and their device line (`NEOHW`) can no longer be imported (select the device by hand)
 
-## Dev 3.13 - 4.8: development steps
+## Dev 3.13 - 4.9: development steps
 
+* Dev 4.9: LightManager HCL colour temperatures from 1000 to 20000 K (OFM-LightManager): setpoints and scalar 0/255 in ETS before 2000-6500 K, external colour temperature and mix in the firmware before 1500-10000 K; existing values stay valid. The NeoPixel output still limits HCL to the warm/cold range of the strip (white channels) and to 2000-9000 K (RGB).
+* Dev 4.9: LightManager 0.5 (OFM-LightManager): setpoint brightness as a float in 0.01 % steps, a setpoint takes 17 instead of 14 bytes and a channel 1000 instead of 879; the parameter memory grows from 44 900 to 46 836 bytes and every parameter behind the LightManager moves, object numbers stay. New channel parameters „Verlauf" (under „Übergang zwischen Stützpunkten", default „Linear") and „Helligkeit zusätzlich in 0,01-%-Schritten senden (DPT 8.010)" (K20, default off). Migration: „Aktualisieren" and a complete download; firmware and application must match.
+* Dev 4.9: `dependencies.txt` lists the library commits this release is built with.
 * Dev 4.8: new segment object „Effektmanager pausiert" (DPT 1.011, slot 62, formerly the first reserve; segment n: 662 + 70 × (n−1)): 1 while the effect manager of the segment is paused, so a push button toggling pause/resume follows the real state. No other object number moves; seven reserves remain.
 * Dev 4.8: a running dim ramp sends the segment status at most once per second while it runs and once at its end (before: one status per ramp step, about 10 telegrams per second on TP).
 * Dev 4.8: „Farbtemperatur Status" and „Farbtemperatur Status (%)" keep their last valid value while no white channel is on and no Kelvin target is set (before: 0 K).
