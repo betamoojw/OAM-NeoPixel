@@ -78,9 +78,11 @@ Netzwerk channel.
 Firmware (`src/main.cpp`): an IP build (`MASK_VERSION 0x57B0`) always adds the network module. A TP build with
 `KNX_IP_LAN`/`KNX_IP_WIFI` adds it when the device is unprogrammed or the checkbox is on, and logs "network module not
 started" otherwise; KNX stays on TP. A firmware without the network module reports NET and NETW as unsupported
-(`openknx.unsupportedEtsModule`, function property 158/2), a LAN-only firmware NETW. The buttons „Nicht unterstützte
-Module deaktivieren" / „Komplettabgleich aller Module" (OpenKNX → „Module", shown by `%BASE_ShowSyncModulesButton%` = 1
-in `src/NeoPixel.conf.xml`) then switch the checkbox off.
+(`openknx.unsupportedEtsModule`, function property 158/2), a LAN-only firmware NETW. The ETS application does not offer
+the online module sync („Nicht unterstützte Module deaktivieren" / „Komplettabgleich aller Module",
+`%BASE_ShowSyncModulesButton%` = 0 in `src/NeoPixel.conf.xml`, as in OAM-IP-Interface): the device selection switches
+off the modules that no firmware of the selected board has; a firmware without a module ignores its settings
+(KNeoPiX S3 TP firmware: Netzwerk).
 
 NETW has no checkbox row (the producer lists none for it, as in OAM-IP-Interface): ETS never writes its bit (an
 inactive union member writes nothing, the bit stays 0), so the firmware does not read `ParamBASE_ModuleEnabled_NETW`.
