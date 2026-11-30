@@ -29,7 +29,7 @@
     <op:verify File="../lib/OGM-Common/library.json" ModuleVersion="%BASE_VerifyVersion%" />
   </op:define>
 
-  <op:define prefix="NET" ModuleType="11"
+  <op:define prefix="NET" ModuleType="11" configTransferName="Netzwerk"
     share="../lib/OFM-Network/src/Network.share.xml">
     <op:verify File="../lib/OFM-Network/library.json" ModuleVersion="%NET_VerifyVersion%" /> 
   </op:define>
@@ -93,9 +93,9 @@
     configTransferName="NeoPixel Effektmanager">
   </op:define>
 
-  <op:define prefix="FTM" ModuleType="13" share="../lib/OFM-FileTransferModule/src/FileTransfer.share.xml" />
+  <op:define prefix="FTM" ModuleType="13" configTransferName="Datei-Transfer" share="../lib/OFM-FileTransferModule/src/FileTransfer.share.xml" />
   <!-- WiFi settings (operating mode, setup WiFi, own AP); shown with "WiFi-Schnittstelle: Ja", one knxprod for TP, LAN and WiFi -->
-  <op:define prefix="NETW" ModuleType="14" share="../lib/OFM-Network/src/NetworkWifi.share.xml">
+  <op:define prefix="NETW" ModuleType="14" configTransferName="WiFi" share="../lib/OFM-Network/src/NetworkWifi.share.xml">
     <op:verify File="../lib/OFM-Network/library.json" ModuleVersion="%NET_VerifyVersion%" />
   </op:define>
 
