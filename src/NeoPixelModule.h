@@ -1,3 +1,4 @@
+#include "KnxColorControl.h"
 #pragma once
 
 #include "OpenKNX.h"
@@ -128,7 +129,6 @@ class NeoPixelBusModule : public OpenKNX::Module
         bool     hiddenEffectChange = false;  ///< effect/cue changed while not visible: re-enter it at the next ON
         bool     locked = false;              ///< segment locked via Sperre-KO → ignore all controlling KOs
         uint32_t statusEmKey = 0xFFFFFFFF;    ///< last EM state (emId/cue/runState) seen by sendEmStatusKOs()
-        uint16_t statusCctKelvin = 0;         ///< last CCT command in Kelvin (0 = none since boot; not persisted)
 
         // Saved state for power toggle and flash persistence
         bool savedValid = false;
@@ -140,7 +140,7 @@ class NeoPixelBusModule : public OpenKNX::Module
         uint8_t savedSecondaryR = 0, savedSecondaryG = 0, savedSecondaryB = 0, savedSecondaryWW = 0, savedSecondaryCW = 0;
         uint16_t savedKelvin = 0;
         uint16_t dimmingCctPosition = 0;
-        uint8_t dimmingCctLevel = 255;
+        uint16_t dimmingCctLevel = 255;
         uint8_t savedCW = 0; // Cool White (RGBCCT only)
         uint8_t savedBrightness = 0;
 
@@ -178,17 +178,13 @@ class NeoPixelBusModule : public OpenKNX::Module
             VALUE,
             CCT
         };
-        DimmingChannel activeDimming = NONE; // Which channel is currently dimming
-        bool dimmingIncrease = false;        // Dimming direction (true = increase/up, false = decrease/down)
-        uint8_t dimmingStepCode = 0;         // Current step code (0 = stopped, 1-7 = speed)
-        int16_t dimmingRemaining = -1;     // DPT 3.007 step still to go (0..255); -1 = until stop telegram
-        uint32_t dimmingLastUpdate = 0;      // Last telegram time (millis)
-        uint32_t dimmingNextStep = 0;        // Next dimming step time (millis)
-        uint32_t dimmingLastStepMs = 0;      // time of the last ramp step (step size from elapsed time)
-        uint16_t dimmingStepRest = 0;        // ramp remainder (255 * ms modulo the full ramp time)
+        uint32_t dimmingDurationMs = 3000;
+        KnxColorControl::Ramp ramps[CCT + 1];
+        bool isDimming(DimmingChannel channel) const { return ramps[channel].active; }
+        bool isDimming() const { for (const auto& ramp : ramps) if (ramp.active) return true; return false; }
+        void cancelDimming(DimmingChannel channel) { ramps[channel].active = false; }
+        void cancelDimming() { for (auto& ramp : ramps) ramp.active = false; }
         int16_t dimmingWhiteWW = -1;         // RGBCCT white ramp: WW written last tick; -1 = re-derive
-        int16_t dimmingWhiteCW = -1;         // RGBCCT white ramp: CW written last tick
-        uint16_t dimmingWhiteShare = 0x4000; // RGBCCT white ramp: WW share of WW+CW (1.15 fixed point)
         uint8_t dimmingWhiteScale = 1;       // RGBCCT white ramp: 2 when WW+CW started above 255
     };
 
@@ -549,7 +545,8 @@ class NeoPixelBusModule : public OpenKNX::Module
     void applyStartupColors(Segment* segment);
     void captureDirectColor(size_t segmentIndex);
     void cctRange(size_t segmentIndex, uint16_t& warm, uint16_t& cool) const;
-    void applyCct(size_t segmentIndex, uint16_t kelvin, uint8_t whiteLevel = 255);
+    void applyCct(size_t segmentIndex, uint16_t kelvin, uint16_t whiteLevel = 255);
+    void applyWhiteLevel(size_t segmentIndex, uint16_t level);
     bool processColourKo(GroupObject& ko, uint16_t koNumber);    ///< live primary colour -> saved* (no EM running)
     static void setPrimaryColorOneWhite(Segment* seg, uint8_t r, uint8_t g, uint8_t b, uint8_t w); ///< one W value, split on RGBCCT
     void segmentPowerOn(size_t segmentIndex);        ///< ON command: power-on EM on the off->on edge, else segmentOn()
@@ -664,7 +661,6 @@ class NeoPixelBusModule : public OpenKNX::Module
         kSegFx,
         kSegRgb,
         kSegRgbw,
-        kSegHsv,
         kSegHcl,
         kSegEffectText,
         kSegEmStatus,
@@ -674,9 +670,15 @@ class NeoPixelBusModule : public OpenKNX::Module
         kSegSecondaryRgb,
         kSegSecondaryWW,
         kSegSecondaryCW,
+        kSegCctPercent,
+        kSegHue,
+        kSegSaturation,
+        kSegValue,
+        kSegScene,
         kSegmentStatusCount
     };
     static constexpr uint8_t kStatusSegmentMax = 16;   ///< segment KO channels in the KO table (NEO_ChannelCount)
+    static_assert(kSegmentStatusCount < 32, "status queue mask overflow");
     static constexpr uint32_t kStatusPaceMs = 100;     ///< one status telegram credit per 100 ms (TP: ~20-40 ms each)
     static constexpr uint8_t kStatusBurst = 8;         ///< credits that may go out at once (TP queue: 44 low-priority frames)
 
@@ -692,14 +694,14 @@ class NeoPixelBusModule : public OpenKNX::Module
     void queueAllSegmentStatus(bool always);
     void statusAfterCommand(uint8_t scope);           ///< after a bus command: queue OnChange; a queued (startup) telegram gets the full status
     void queueStatusItem(uint8_t scope, uint8_t item, bool always);
-    bool serveStatusQueue(uint16_t* queue, bool always, uint8_t& cursorScope, uint8_t& cursorItem);
+    bool serveStatusQueue(uint32_t* queue, bool always, uint8_t& cursorScope, uint8_t& cursorItem);
     void processStatusQueue();                          ///< loop(): status telegrams within the credit budget
     uint8_t statusScopeCount() const;
 
     static constexpr uint8_t kStatusScopeMax = 1 + kStatusSegmentMax;
     bool _statusSeeded = false;                    ///< no status KO is written before seedStatus()
-    uint16_t _statusQueueAlways[kStatusScopeMax] = {}; ///< per scope, bit = item: send the value
-    uint16_t _statusQueueChange[kStatusScopeMax] = {}; ///< per scope, bit = item: send if changed
+    uint32_t _statusQueueAlways[kStatusScopeMax] = {}; ///< per scope, bit = item: send the value
+    uint32_t _statusQueueChange[kStatusScopeMax] = {}; ///< per scope, bit = item: send if changed
     uint8_t _statusChangeScope = 0;                ///< round-robin cursor of the change queue
     uint8_t _statusChangeItem = 0;
     uint8_t _statusAlwaysScope = 0;                ///< round-robin cursor of the send-all queue

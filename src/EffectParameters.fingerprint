@@ -1,5 +1,5 @@
 # Input fingerprint of scripts/Build-EffectParameters.ps1 - do not edit (written by every full run)
-sha256 c9de4c089fdf9cfe12252db5f538728ea945c80edc3e1db6b034bb1c13954827
+sha256 5e4e5710d9ff7e6c28c08cd258ef9e2045224ff3613d26e65fe4904f0d81cad7
 e7fb69114996db522ee7ccf3e8e7b26948a991c61f77088015e5ec85b2c59414 doc/Effect-Flags.md
 - src/Baggages/Help_de/NEO-Anzahl-Szenen.md
 decf81f61e44676f62f12bcc2caa58b7cd08f48e87c01b056da0066020388dfe src/Baggages/Help_de/NEO-AutoPlay-Tetris-2D.md

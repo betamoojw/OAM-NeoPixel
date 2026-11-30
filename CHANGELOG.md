@@ -105,8 +105,10 @@ the device in ETS and download it completely.
 * LPD6803 / P9813 on ESP32: the ESP32 SPI driver has no packing for them yet, the strip stays dark
 * Examples (`doc/examples`) are made for Dev 1.2 / Release 0.12 and not updated: the object numbers of segment 2 and up and the cue settings changed, and their device line (`NEOHW`) can no longer be imported (select the device by hand)
 
-## Dev 3.13 - 4.4: development steps
+## Dev 3.13 - 4.6: development steps
 
+* Dev 4.6 (breaking, Franz Dev 3.15): segment KOs are grouped by function with commands/relative controls/status together. Legacy combined HSV objects/handlers are removed. Each segment now has 70 slots (62 functional + eight disabled reserves). Segments occupy 600–1719; LightManager moves to 2000–2359, binary inputs to 2400–2401 and virtual buttons to 2410–2457. Use matching firmware and a full ETS download; check/relink group addresses. See [layout and migration](doc/Segment-KO-Layout.md).
+* Dev 4.6 (breaking, Franz Dev 3.14): standard relative RGB/RGBW DPTs, independent channel ramps, validity masks, CCT percentage and individual HSV feedback, consistent white clearing and retained native CCT metadata. Legacy combined HSV objects are disabled. Per-segment dimming time defaults to 3 seconds. Matching firmware and a full ETS download are required; see [migration](doc/KNX-Color-Migration.md).
 * Dev 4.4: Binäreingänge and Virtuelle Taster are channels of their own again (tree level of Logiken and Funktionsblöcke), no longer pages under „Funktionsblöcke"; their module switches are rows of the module table on OpenKNX → „Module".
 * Dev 4.4: NeoPixel → „Allgemein" without the section „Hardware Auswahl"; the device page OpenKNX → „Gerät" carries the selection and the third-party notice, the error without a selected device stays.
 * Dev 4.3: OpenKNX → „Info LEDs" (OGM-Common): brightness per info LED with the default of the selected device from its board header; the function button test code in `main.cpp` is gone. Migration: „Aktualisieren" and a complete download.

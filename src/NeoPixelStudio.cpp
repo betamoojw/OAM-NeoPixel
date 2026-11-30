@@ -420,7 +420,7 @@ std::string NeoPixelStudio::applyDoc(const Reader& doc, bool validateOnly, uint8
     const uint8_t previousChannel = _module._channelIndex;
     _module._channelIndex = index;
     if (action != "brightness") _module.interruptEmIfRunning(index);
-    cfg.activeDimming = NeoPixelBusModule::SegmentConfig::NONE;
+    cfg.cancelDimming();
     if (cfg.syncMode == 2) cfg.localOverride = true;
     if (action == "restoreEts")
     {
@@ -462,13 +462,13 @@ std::string NeoPixelStudio::applyDoc(const Reader& doc, bool validateOnly, uint8
         else if (action == "secondaryChannels")
             segment->setSecondaryColor(r, g, b, white, cool);
         else if (primary)
-            segment->setPrimaryColor(r, g, b, c.ww(), c.cw());
+            segment->setPrimaryRGB(r, g, b);
         else if (secondary)
             segment->setSecondaryColor(r, g, b, c.ww2(), c.cw2());
         else if (action == "primaryWhite")
-            segment->setPrimaryColor(c.r(), c.g(), c.b(), number, c.cw());
+            segment->setPrimaryWhiteChannels(number, c.cw());
         else if (action == "primaryCool")
-            segment->setPrimaryColor(c.r(), c.g(), c.b(), c.ww(), number);
+            segment->setPrimaryWhiteChannels(c.ww(), number);
         else if (action == "secondaryWhite")
             segment->setSecondaryColor(c.r2(), c.g2(), c.b2(), number, c.cw2());
         else if (action == "secondaryCool")
