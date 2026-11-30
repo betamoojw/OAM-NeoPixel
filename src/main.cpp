@@ -80,7 +80,8 @@ void setup()
     openknx.unsupportedEtsModule(ETS_ModuleId_NETW); // LAN only: no WiFi settings
     #endif
 #else
-    // no network module in this firmware: the ETS module sync buttons (OpenKNX > Module) switch it off
+    // no network module in this firmware: reported as unsupported (function property 158/2); in ETS the device
+    // selection switches Netzwerk off only on boards without any network firmware (HardwareManifest.xml NetOff)
     openknx.unsupportedEtsModule(ETS_ModuleId_NET);
     openknx.unsupportedEtsModule(ETS_ModuleId_NETW);
 #endif

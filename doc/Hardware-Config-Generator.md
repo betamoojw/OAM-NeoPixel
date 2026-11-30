@@ -81,8 +81,8 @@ started" otherwise; KNX stays on TP. A firmware without the network module repor
 (`openknx.unsupportedEtsModule`, function property 158/2), a LAN-only firmware NETW. The ETS application does not offer
 the online module sync („Nicht unterstützte Module deaktivieren" / „Komplettabgleich aller Module",
 `%BASE_ShowSyncModulesButton%` = 0 in `src/NeoPixel.conf.xml`, as in OAM-IP-Interface): the device selection switches
-off the modules that no firmware of the selected board has; a firmware without a module ignores its settings
-(KNeoPiX S3 TP firmware: Netzwerk).
+Netzwerk off on a board none of whose firmwares has the network module (`<Fix name="NetOff">`); a firmware without
+the module ignores its settings (KNeoPiX S3 TP firmware).
 
 NETW has no checkbox row (the producer lists none for it, as in OAM-IP-Interface): ETS never writes its bit (an
 inactive union member writes nothing, the bit stays 0), so the firmware does not read `ParamBASE_ModuleEnabled_NETW`.
