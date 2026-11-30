@@ -1,0 +1,1140 @@
+v0.3 number;v0.3 object;1.0 number;1.0 object;v0.3 DPT;1.0 DPT;note
+600;Segment 1: Segment Ein/Aus;600;Segment 1: Segment Ein/Aus;1.001;1.001;
+601;Segment 1: Segment Ein/Aus Status;601;Segment 1: Segment Ein/Aus Status;1.011;1.011;
+602;Segment 1: Segment Helligkeit;603;Segment 1: Segmenthelligkeit;5.001;5.001;
+603;Segment 1: Segment Helligkeit Status;605;Segment 1: Segmenthelligkeit Status;5.001;5.001;
+604;Segment 1: Rot;609;Segment 1: Rot;5.010;5.010;
+605;Segment 1: Grün;611;Segment 1: Grün;5.010;5.010;
+606;Segment 1: Blau;613;Segment 1: Blau;5.010;5.010;
+607;Segment 1: Weiß;618;Segment 1: Weiß;5.010;5.010;
+608;Segment 1: Farbtemperatur;624;Segment 1: Farbtemperatur;7.600;7.600;
+609;Segment 1: Farbtemperatur Status;626;Segment 1: Farbtemperatur Status;7.600;7.600;
+610;Segment 1: Warmweiß;620;Segment 1: Warmweiß;5.010;5.010;
+611;Segment 1: Kaltweiß;622;Segment 1: Kaltweiß;5.010;5.010;
+612;Segment 1: Farbton (Hue);630;Segment 1: Farbton (Hue);5.003;5.003;
+613;Segment 1: Sättigung;633;Segment 1: Sättigung;5.001;5.001;
+614;Segment 1: Helligkeit (Value);636;Segment 1: RGB-Helligkeit (HSV Value);5.001;5.001;
+615;Segment 1: Effekt;647;Segment 1: Effekt;5.010;5.010;
+616;Segment 1: Effekt Status;649;Segment 1: Effekt Status;5.010;5.010;
+617;Segment 1: Szenensteuerung;645;Segment 1: Szenensteuerung;18.001;18.001;
+618;Segment 1: Szenensteuerung Status;646;Segment 1: Szenensteuerung Status;18.001;18.001;
+619;Segment 1: RGB;606;Segment 1: RGB;232.600;232.600;
+620;Segment 1: RGB Status;608;Segment 1: RGB Status;232.600;232.600;
+621;Segment 1: HSV;;;232.600;;removed: use the single H/S/V objects
+622;Segment 1: HSV Status;;;232.600;;removed: use the single H/S/V objects
+623;Segment 1: RGBW;615;Segment 1: RGBW;251.600;251.600;
+624;Segment 1: RGBW Status;617;Segment 1: RGBW Status;251.600;251.600;
+625;Segment 1: Dimmen;604;Segment 1: Segmenthelligkeit dimmen;3.007;3.007;
+626;Segment 1: Rot dimmen;610;Segment 1: Rot dimmen;3.007;3.007;
+627;Segment 1: Grün dimmen;612;Segment 1: Grün dimmen;3.007;3.007;
+628;Segment 1: Blau dimmen;614;Segment 1: Blau dimmen;3.007;3.007;
+629;Segment 1: Weiß dimmen;619;Segment 1: Weiß dimmen;3.007;3.007;
+630;Segment 1: Warmweiß dimmen;621;Segment 1: Warmweiß dimmen;3.007;3.007;
+631;Segment 1: Kaltweiß dimmen;623;Segment 1: Kaltweiß dimmen;3.007;3.007;
+632;Segment 1: Farbton dimmen;631;Segment 1: Farbton dimmen;3.007;3.007;
+633;Segment 1: Sättigung dimmen;634;Segment 1: Sättigung dimmen;3.007;3.007;
+634;Segment 1: Helligkeit (Value) dimmen;637;Segment 1: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+635;Segment 1: Effekt schalten;648;Segment 1: Effekt schalten;3.007;3.007;
+636;Segment 1: RGB dimmen;607;Segment 1: RGB dimmen;232.600;254.600;DPT changed
+637;Segment 1: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+638;Segment 1: RGBW dimmen;616;Segment 1: RGBW dimmen;251.600;252.600;DPT changed
+639;Segment 1: HCL Zustand;629;Segment 1: HCL Zustand;7.600;7.600;
+640;Segment 2: Segment Ein/Aus;670;Segment 2: Segment Ein/Aus;1.001;1.001;
+641;Segment 2: Segment Ein/Aus Status;671;Segment 2: Segment Ein/Aus Status;1.011;1.011;
+642;Segment 2: Segment Helligkeit;673;Segment 2: Segmenthelligkeit;5.001;5.001;
+643;Segment 2: Segment Helligkeit Status;675;Segment 2: Segmenthelligkeit Status;5.001;5.001;
+644;Segment 2: Rot;679;Segment 2: Rot;5.010;5.010;
+645;Segment 2: Grün;681;Segment 2: Grün;5.010;5.010;
+646;Segment 2: Blau;683;Segment 2: Blau;5.010;5.010;
+647;Segment 2: Weiß;688;Segment 2: Weiß;5.010;5.010;
+648;Segment 2: Farbtemperatur;694;Segment 2: Farbtemperatur;7.600;7.600;
+649;Segment 2: Farbtemperatur Status;696;Segment 2: Farbtemperatur Status;7.600;7.600;
+650;Segment 2: Warmweiß;690;Segment 2: Warmweiß;5.010;5.010;
+651;Segment 2: Kaltweiß;692;Segment 2: Kaltweiß;5.010;5.010;
+652;Segment 2: Farbton (Hue);700;Segment 2: Farbton (Hue);5.003;5.003;
+653;Segment 2: Sättigung;703;Segment 2: Sättigung;5.001;5.001;
+654;Segment 2: Helligkeit (Value);706;Segment 2: RGB-Helligkeit (HSV Value);5.001;5.001;
+655;Segment 2: Effekt;717;Segment 2: Effekt;5.010;5.010;
+656;Segment 2: Effekt Status;719;Segment 2: Effekt Status;5.010;5.010;
+657;Segment 2: Szenensteuerung;715;Segment 2: Szenensteuerung;18.001;18.001;
+658;Segment 2: Szenensteuerung Status;716;Segment 2: Szenensteuerung Status;18.001;18.001;
+659;Segment 2: RGB;676;Segment 2: RGB;232.600;232.600;
+660;Segment 2: RGB Status;678;Segment 2: RGB Status;232.600;232.600;
+661;Segment 2: HSV;;;232.600;;removed: use the single H/S/V objects
+662;Segment 2: HSV Status;;;232.600;;removed: use the single H/S/V objects
+663;Segment 2: RGBW;685;Segment 2: RGBW;251.600;251.600;
+664;Segment 2: RGBW Status;687;Segment 2: RGBW Status;251.600;251.600;
+665;Segment 2: Dimmen;674;Segment 2: Segmenthelligkeit dimmen;3.007;3.007;
+666;Segment 2: Rot dimmen;680;Segment 2: Rot dimmen;3.007;3.007;
+667;Segment 2: Grün dimmen;682;Segment 2: Grün dimmen;3.007;3.007;
+668;Segment 2: Blau dimmen;684;Segment 2: Blau dimmen;3.007;3.007;
+669;Segment 2: Weiß dimmen;689;Segment 2: Weiß dimmen;3.007;3.007;
+670;Segment 2: Warmweiß dimmen;691;Segment 2: Warmweiß dimmen;3.007;3.007;
+671;Segment 2: Kaltweiß dimmen;693;Segment 2: Kaltweiß dimmen;3.007;3.007;
+672;Segment 2: Farbton dimmen;701;Segment 2: Farbton dimmen;3.007;3.007;
+673;Segment 2: Sättigung dimmen;704;Segment 2: Sättigung dimmen;3.007;3.007;
+674;Segment 2: Helligkeit (Value) dimmen;707;Segment 2: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+675;Segment 2: Effekt schalten;718;Segment 2: Effekt schalten;3.007;3.007;
+676;Segment 2: RGB dimmen;677;Segment 2: RGB dimmen;232.600;254.600;DPT changed
+677;Segment 2: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+678;Segment 2: RGBW dimmen;686;Segment 2: RGBW dimmen;251.600;252.600;DPT changed
+679;Segment 2: HCL Zustand;699;Segment 2: HCL Zustand;7.600;7.600;
+680;Segment 3: Segment Ein/Aus;740;Segment 3: Segment Ein/Aus;1.001;1.001;
+681;Segment 3: Segment Ein/Aus Status;741;Segment 3: Segment Ein/Aus Status;1.011;1.011;
+682;Segment 3: Segment Helligkeit;743;Segment 3: Segmenthelligkeit;5.001;5.001;
+683;Segment 3: Segment Helligkeit Status;745;Segment 3: Segmenthelligkeit Status;5.001;5.001;
+684;Segment 3: Rot;749;Segment 3: Rot;5.010;5.010;
+685;Segment 3: Grün;751;Segment 3: Grün;5.010;5.010;
+686;Segment 3: Blau;753;Segment 3: Blau;5.010;5.010;
+687;Segment 3: Weiß;758;Segment 3: Weiß;5.010;5.010;
+688;Segment 3: Farbtemperatur;764;Segment 3: Farbtemperatur;7.600;7.600;
+689;Segment 3: Farbtemperatur Status;766;Segment 3: Farbtemperatur Status;7.600;7.600;
+690;Segment 3: Warmweiß;760;Segment 3: Warmweiß;5.010;5.010;
+691;Segment 3: Kaltweiß;762;Segment 3: Kaltweiß;5.010;5.010;
+692;Segment 3: Farbton (Hue);770;Segment 3: Farbton (Hue);5.003;5.003;
+693;Segment 3: Sättigung;773;Segment 3: Sättigung;5.001;5.001;
+694;Segment 3: Helligkeit (Value);776;Segment 3: RGB-Helligkeit (HSV Value);5.001;5.001;
+695;Segment 3: Effekt;787;Segment 3: Effekt;5.010;5.010;
+696;Segment 3: Effekt Status;789;Segment 3: Effekt Status;5.010;5.010;
+697;Segment 3: Szenensteuerung;785;Segment 3: Szenensteuerung;18.001;18.001;
+698;Segment 3: Szenensteuerung Status;786;Segment 3: Szenensteuerung Status;18.001;18.001;
+699;Segment 3: RGB;746;Segment 3: RGB;232.600;232.600;
+700;Segment 3: RGB Status;748;Segment 3: RGB Status;232.600;232.600;
+701;Segment 3: HSV;;;232.600;;removed: use the single H/S/V objects
+702;Segment 3: HSV Status;;;232.600;;removed: use the single H/S/V objects
+703;Segment 3: RGBW;755;Segment 3: RGBW;251.600;251.600;
+704;Segment 3: RGBW Status;757;Segment 3: RGBW Status;251.600;251.600;
+705;Segment 3: Dimmen;744;Segment 3: Segmenthelligkeit dimmen;3.007;3.007;
+706;Segment 3: Rot dimmen;750;Segment 3: Rot dimmen;3.007;3.007;
+707;Segment 3: Grün dimmen;752;Segment 3: Grün dimmen;3.007;3.007;
+708;Segment 3: Blau dimmen;754;Segment 3: Blau dimmen;3.007;3.007;
+709;Segment 3: Weiß dimmen;759;Segment 3: Weiß dimmen;3.007;3.007;
+710;Segment 3: Warmweiß dimmen;761;Segment 3: Warmweiß dimmen;3.007;3.007;
+711;Segment 3: Kaltweiß dimmen;763;Segment 3: Kaltweiß dimmen;3.007;3.007;
+712;Segment 3: Farbton dimmen;771;Segment 3: Farbton dimmen;3.007;3.007;
+713;Segment 3: Sättigung dimmen;774;Segment 3: Sättigung dimmen;3.007;3.007;
+714;Segment 3: Helligkeit (Value) dimmen;777;Segment 3: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+715;Segment 3: Effekt schalten;788;Segment 3: Effekt schalten;3.007;3.007;
+716;Segment 3: RGB dimmen;747;Segment 3: RGB dimmen;232.600;254.600;DPT changed
+717;Segment 3: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+718;Segment 3: RGBW dimmen;756;Segment 3: RGBW dimmen;251.600;252.600;DPT changed
+719;Segment 3: HCL Zustand;769;Segment 3: HCL Zustand;7.600;7.600;
+720;Segment 4: Segment Ein/Aus;810;Segment 4: Segment Ein/Aus;1.001;1.001;
+721;Segment 4: Segment Ein/Aus Status;811;Segment 4: Segment Ein/Aus Status;1.011;1.011;
+722;Segment 4: Segment Helligkeit;813;Segment 4: Segmenthelligkeit;5.001;5.001;
+723;Segment 4: Segment Helligkeit Status;815;Segment 4: Segmenthelligkeit Status;5.001;5.001;
+724;Segment 4: Rot;819;Segment 4: Rot;5.010;5.010;
+725;Segment 4: Grün;821;Segment 4: Grün;5.010;5.010;
+726;Segment 4: Blau;823;Segment 4: Blau;5.010;5.010;
+727;Segment 4: Weiß;828;Segment 4: Weiß;5.010;5.010;
+728;Segment 4: Farbtemperatur;834;Segment 4: Farbtemperatur;7.600;7.600;
+729;Segment 4: Farbtemperatur Status;836;Segment 4: Farbtemperatur Status;7.600;7.600;
+730;Segment 4: Warmweiß;830;Segment 4: Warmweiß;5.010;5.010;
+731;Segment 4: Kaltweiß;832;Segment 4: Kaltweiß;5.010;5.010;
+732;Segment 4: Farbton (Hue);840;Segment 4: Farbton (Hue);5.003;5.003;
+733;Segment 4: Sättigung;843;Segment 4: Sättigung;5.001;5.001;
+734;Segment 4: Helligkeit (Value);846;Segment 4: RGB-Helligkeit (HSV Value);5.001;5.001;
+735;Segment 4: Effekt;857;Segment 4: Effekt;5.010;5.010;
+736;Segment 4: Effekt Status;859;Segment 4: Effekt Status;5.010;5.010;
+737;Segment 4: Szenensteuerung;855;Segment 4: Szenensteuerung;18.001;18.001;
+738;Segment 4: Szenensteuerung Status;856;Segment 4: Szenensteuerung Status;18.001;18.001;
+739;Segment 4: RGB;816;Segment 4: RGB;232.600;232.600;
+740;Segment 4: RGB Status;818;Segment 4: RGB Status;232.600;232.600;
+741;Segment 4: HSV;;;232.600;;removed: use the single H/S/V objects
+742;Segment 4: HSV Status;;;232.600;;removed: use the single H/S/V objects
+743;Segment 4: RGBW;825;Segment 4: RGBW;251.600;251.600;
+744;Segment 4: RGBW Status;827;Segment 4: RGBW Status;251.600;251.600;
+745;Segment 4: Dimmen;814;Segment 4: Segmenthelligkeit dimmen;3.007;3.007;
+746;Segment 4: Rot dimmen;820;Segment 4: Rot dimmen;3.007;3.007;
+747;Segment 4: Grün dimmen;822;Segment 4: Grün dimmen;3.007;3.007;
+748;Segment 4: Blau dimmen;824;Segment 4: Blau dimmen;3.007;3.007;
+749;Segment 4: Weiß dimmen;829;Segment 4: Weiß dimmen;3.007;3.007;
+750;Segment 4: Warmweiß dimmen;831;Segment 4: Warmweiß dimmen;3.007;3.007;
+751;Segment 4: Kaltweiß dimmen;833;Segment 4: Kaltweiß dimmen;3.007;3.007;
+752;Segment 4: Farbton dimmen;841;Segment 4: Farbton dimmen;3.007;3.007;
+753;Segment 4: Sättigung dimmen;844;Segment 4: Sättigung dimmen;3.007;3.007;
+754;Segment 4: Helligkeit (Value) dimmen;847;Segment 4: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+755;Segment 4: Effekt schalten;858;Segment 4: Effekt schalten;3.007;3.007;
+756;Segment 4: RGB dimmen;817;Segment 4: RGB dimmen;232.600;254.600;DPT changed
+757;Segment 4: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+758;Segment 4: RGBW dimmen;826;Segment 4: RGBW dimmen;251.600;252.600;DPT changed
+759;Segment 4: HCL Zustand;839;Segment 4: HCL Zustand;7.600;7.600;
+760;Segment 5: Segment Ein/Aus;880;Segment 5: Segment Ein/Aus;1.001;1.001;
+761;Segment 5: Segment Ein/Aus Status;881;Segment 5: Segment Ein/Aus Status;1.011;1.011;
+762;Segment 5: Segment Helligkeit;883;Segment 5: Segmenthelligkeit;5.001;5.001;
+763;Segment 5: Segment Helligkeit Status;885;Segment 5: Segmenthelligkeit Status;5.001;5.001;
+764;Segment 5: Rot;889;Segment 5: Rot;5.010;5.010;
+765;Segment 5: Grün;891;Segment 5: Grün;5.010;5.010;
+766;Segment 5: Blau;893;Segment 5: Blau;5.010;5.010;
+767;Segment 5: Weiß;898;Segment 5: Weiß;5.010;5.010;
+768;Segment 5: Farbtemperatur;904;Segment 5: Farbtemperatur;7.600;7.600;
+769;Segment 5: Farbtemperatur Status;906;Segment 5: Farbtemperatur Status;7.600;7.600;
+770;Segment 5: Warmweiß;900;Segment 5: Warmweiß;5.010;5.010;
+771;Segment 5: Kaltweiß;902;Segment 5: Kaltweiß;5.010;5.010;
+772;Segment 5: Farbton (Hue);910;Segment 5: Farbton (Hue);5.003;5.003;
+773;Segment 5: Sättigung;913;Segment 5: Sättigung;5.001;5.001;
+774;Segment 5: Helligkeit (Value);916;Segment 5: RGB-Helligkeit (HSV Value);5.001;5.001;
+775;Segment 5: Effekt;927;Segment 5: Effekt;5.010;5.010;
+776;Segment 5: Effekt Status;929;Segment 5: Effekt Status;5.010;5.010;
+777;Segment 5: Szenensteuerung;925;Segment 5: Szenensteuerung;18.001;18.001;
+778;Segment 5: Szenensteuerung Status;926;Segment 5: Szenensteuerung Status;18.001;18.001;
+779;Segment 5: RGB;886;Segment 5: RGB;232.600;232.600;
+780;Segment 5: RGB Status;888;Segment 5: RGB Status;232.600;232.600;
+781;Segment 5: HSV;;;232.600;;removed: use the single H/S/V objects
+782;Segment 5: HSV Status;;;232.600;;removed: use the single H/S/V objects
+783;Segment 5: RGBW;895;Segment 5: RGBW;251.600;251.600;
+784;Segment 5: RGBW Status;897;Segment 5: RGBW Status;251.600;251.600;
+785;Segment 5: Dimmen;884;Segment 5: Segmenthelligkeit dimmen;3.007;3.007;
+786;Segment 5: Rot dimmen;890;Segment 5: Rot dimmen;3.007;3.007;
+787;Segment 5: Grün dimmen;892;Segment 5: Grün dimmen;3.007;3.007;
+788;Segment 5: Blau dimmen;894;Segment 5: Blau dimmen;3.007;3.007;
+789;Segment 5: Weiß dimmen;899;Segment 5: Weiß dimmen;3.007;3.007;
+790;Segment 5: Warmweiß dimmen;901;Segment 5: Warmweiß dimmen;3.007;3.007;
+791;Segment 5: Kaltweiß dimmen;903;Segment 5: Kaltweiß dimmen;3.007;3.007;
+792;Segment 5: Farbton dimmen;911;Segment 5: Farbton dimmen;3.007;3.007;
+793;Segment 5: Sättigung dimmen;914;Segment 5: Sättigung dimmen;3.007;3.007;
+794;Segment 5: Helligkeit (Value) dimmen;917;Segment 5: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+795;Segment 5: Effekt schalten;928;Segment 5: Effekt schalten;3.007;3.007;
+796;Segment 5: RGB dimmen;887;Segment 5: RGB dimmen;232.600;254.600;DPT changed
+797;Segment 5: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+798;Segment 5: RGBW dimmen;896;Segment 5: RGBW dimmen;251.600;252.600;DPT changed
+799;Segment 5: HCL Zustand;909;Segment 5: HCL Zustand;7.600;7.600;
+800;Segment 6: Segment Ein/Aus;950;Segment 6: Segment Ein/Aus;1.001;1.001;
+801;Segment 6: Segment Ein/Aus Status;951;Segment 6: Segment Ein/Aus Status;1.011;1.011;
+802;Segment 6: Segment Helligkeit;953;Segment 6: Segmenthelligkeit;5.001;5.001;
+803;Segment 6: Segment Helligkeit Status;955;Segment 6: Segmenthelligkeit Status;5.001;5.001;
+804;Segment 6: Rot;959;Segment 6: Rot;5.010;5.010;
+805;Segment 6: Grün;961;Segment 6: Grün;5.010;5.010;
+806;Segment 6: Blau;963;Segment 6: Blau;5.010;5.010;
+807;Segment 6: Weiß;968;Segment 6: Weiß;5.010;5.010;
+808;Segment 6: Farbtemperatur;974;Segment 6: Farbtemperatur;7.600;7.600;
+809;Segment 6: Farbtemperatur Status;976;Segment 6: Farbtemperatur Status;7.600;7.600;
+810;Segment 6: Warmweiß;970;Segment 6: Warmweiß;5.010;5.010;
+811;Segment 6: Kaltweiß;972;Segment 6: Kaltweiß;5.010;5.010;
+812;Segment 6: Farbton (Hue);980;Segment 6: Farbton (Hue);5.003;5.003;
+813;Segment 6: Sättigung;983;Segment 6: Sättigung;5.001;5.001;
+814;Segment 6: Helligkeit (Value);986;Segment 6: RGB-Helligkeit (HSV Value);5.001;5.001;
+815;Segment 6: Effekt;997;Segment 6: Effekt;5.010;5.010;
+816;Segment 6: Effekt Status;999;Segment 6: Effekt Status;5.010;5.010;
+817;Segment 6: Szenensteuerung;995;Segment 6: Szenensteuerung;18.001;18.001;
+818;Segment 6: Szenensteuerung Status;996;Segment 6: Szenensteuerung Status;18.001;18.001;
+819;Segment 6: RGB;956;Segment 6: RGB;232.600;232.600;
+820;Segment 6: RGB Status;958;Segment 6: RGB Status;232.600;232.600;
+821;Segment 6: HSV;;;232.600;;removed: use the single H/S/V objects
+822;Segment 6: HSV Status;;;232.600;;removed: use the single H/S/V objects
+823;Segment 6: RGBW;965;Segment 6: RGBW;251.600;251.600;
+824;Segment 6: RGBW Status;967;Segment 6: RGBW Status;251.600;251.600;
+825;Segment 6: Dimmen;954;Segment 6: Segmenthelligkeit dimmen;3.007;3.007;
+826;Segment 6: Rot dimmen;960;Segment 6: Rot dimmen;3.007;3.007;
+827;Segment 6: Grün dimmen;962;Segment 6: Grün dimmen;3.007;3.007;
+828;Segment 6: Blau dimmen;964;Segment 6: Blau dimmen;3.007;3.007;
+829;Segment 6: Weiß dimmen;969;Segment 6: Weiß dimmen;3.007;3.007;
+830;Segment 6: Warmweiß dimmen;971;Segment 6: Warmweiß dimmen;3.007;3.007;
+831;Segment 6: Kaltweiß dimmen;973;Segment 6: Kaltweiß dimmen;3.007;3.007;
+832;Segment 6: Farbton dimmen;981;Segment 6: Farbton dimmen;3.007;3.007;
+833;Segment 6: Sättigung dimmen;984;Segment 6: Sättigung dimmen;3.007;3.007;
+834;Segment 6: Helligkeit (Value) dimmen;987;Segment 6: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+835;Segment 6: Effekt schalten;998;Segment 6: Effekt schalten;3.007;3.007;
+836;Segment 6: RGB dimmen;957;Segment 6: RGB dimmen;232.600;254.600;DPT changed
+837;Segment 6: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+838;Segment 6: RGBW dimmen;966;Segment 6: RGBW dimmen;251.600;252.600;DPT changed
+839;Segment 6: HCL Zustand;979;Segment 6: HCL Zustand;7.600;7.600;
+840;Segment 7: Segment Ein/Aus;1020;Segment 7: Segment Ein/Aus;1.001;1.001;
+841;Segment 7: Segment Ein/Aus Status;1021;Segment 7: Segment Ein/Aus Status;1.011;1.011;
+842;Segment 7: Segment Helligkeit;1023;Segment 7: Segmenthelligkeit;5.001;5.001;
+843;Segment 7: Segment Helligkeit Status;1025;Segment 7: Segmenthelligkeit Status;5.001;5.001;
+844;Segment 7: Rot;1029;Segment 7: Rot;5.010;5.010;
+845;Segment 7: Grün;1031;Segment 7: Grün;5.010;5.010;
+846;Segment 7: Blau;1033;Segment 7: Blau;5.010;5.010;
+847;Segment 7: Weiß;1038;Segment 7: Weiß;5.010;5.010;
+848;Segment 7: Farbtemperatur;1044;Segment 7: Farbtemperatur;7.600;7.600;
+849;Segment 7: Farbtemperatur Status;1046;Segment 7: Farbtemperatur Status;7.600;7.600;
+850;Segment 7: Warmweiß;1040;Segment 7: Warmweiß;5.010;5.010;
+851;Segment 7: Kaltweiß;1042;Segment 7: Kaltweiß;5.010;5.010;
+852;Segment 7: Farbton (Hue);1050;Segment 7: Farbton (Hue);5.003;5.003;
+853;Segment 7: Sättigung;1053;Segment 7: Sättigung;5.001;5.001;
+854;Segment 7: Helligkeit (Value);1056;Segment 7: RGB-Helligkeit (HSV Value);5.001;5.001;
+855;Segment 7: Effekt;1067;Segment 7: Effekt;5.010;5.010;
+856;Segment 7: Effekt Status;1069;Segment 7: Effekt Status;5.010;5.010;
+857;Segment 7: Szenensteuerung;1065;Segment 7: Szenensteuerung;18.001;18.001;
+858;Segment 7: Szenensteuerung Status;1066;Segment 7: Szenensteuerung Status;18.001;18.001;
+859;Segment 7: RGB;1026;Segment 7: RGB;232.600;232.600;
+860;Segment 7: RGB Status;1028;Segment 7: RGB Status;232.600;232.600;
+861;Segment 7: HSV;;;232.600;;removed: use the single H/S/V objects
+862;Segment 7: HSV Status;;;232.600;;removed: use the single H/S/V objects
+863;Segment 7: RGBW;1035;Segment 7: RGBW;251.600;251.600;
+864;Segment 7: RGBW Status;1037;Segment 7: RGBW Status;251.600;251.600;
+865;Segment 7: Dimmen;1024;Segment 7: Segmenthelligkeit dimmen;3.007;3.007;
+866;Segment 7: Rot dimmen;1030;Segment 7: Rot dimmen;3.007;3.007;
+867;Segment 7: Grün dimmen;1032;Segment 7: Grün dimmen;3.007;3.007;
+868;Segment 7: Blau dimmen;1034;Segment 7: Blau dimmen;3.007;3.007;
+869;Segment 7: Weiß dimmen;1039;Segment 7: Weiß dimmen;3.007;3.007;
+870;Segment 7: Warmweiß dimmen;1041;Segment 7: Warmweiß dimmen;3.007;3.007;
+871;Segment 7: Kaltweiß dimmen;1043;Segment 7: Kaltweiß dimmen;3.007;3.007;
+872;Segment 7: Farbton dimmen;1051;Segment 7: Farbton dimmen;3.007;3.007;
+873;Segment 7: Sättigung dimmen;1054;Segment 7: Sättigung dimmen;3.007;3.007;
+874;Segment 7: Helligkeit (Value) dimmen;1057;Segment 7: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+875;Segment 7: Effekt schalten;1068;Segment 7: Effekt schalten;3.007;3.007;
+876;Segment 7: RGB dimmen;1027;Segment 7: RGB dimmen;232.600;254.600;DPT changed
+877;Segment 7: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+878;Segment 7: RGBW dimmen;1036;Segment 7: RGBW dimmen;251.600;252.600;DPT changed
+879;Segment 7: HCL Zustand;1049;Segment 7: HCL Zustand;7.600;7.600;
+880;Segment 8: Segment Ein/Aus;1090;Segment 8: Segment Ein/Aus;1.001;1.001;
+881;Segment 8: Segment Ein/Aus Status;1091;Segment 8: Segment Ein/Aus Status;1.011;1.011;
+882;Segment 8: Segment Helligkeit;1093;Segment 8: Segmenthelligkeit;5.001;5.001;
+883;Segment 8: Segment Helligkeit Status;1095;Segment 8: Segmenthelligkeit Status;5.001;5.001;
+884;Segment 8: Rot;1099;Segment 8: Rot;5.010;5.010;
+885;Segment 8: Grün;1101;Segment 8: Grün;5.010;5.010;
+886;Segment 8: Blau;1103;Segment 8: Blau;5.010;5.010;
+887;Segment 8: Weiß;1108;Segment 8: Weiß;5.010;5.010;
+888;Segment 8: Farbtemperatur;1114;Segment 8: Farbtemperatur;7.600;7.600;
+889;Segment 8: Farbtemperatur Status;1116;Segment 8: Farbtemperatur Status;7.600;7.600;
+890;Segment 8: Warmweiß;1110;Segment 8: Warmweiß;5.010;5.010;
+891;Segment 8: Kaltweiß;1112;Segment 8: Kaltweiß;5.010;5.010;
+892;Segment 8: Farbton (Hue);1120;Segment 8: Farbton (Hue);5.003;5.003;
+893;Segment 8: Sättigung;1123;Segment 8: Sättigung;5.001;5.001;
+894;Segment 8: Helligkeit (Value);1126;Segment 8: RGB-Helligkeit (HSV Value);5.001;5.001;
+895;Segment 8: Effekt;1137;Segment 8: Effekt;5.010;5.010;
+896;Segment 8: Effekt Status;1139;Segment 8: Effekt Status;5.010;5.010;
+897;Segment 8: Szenensteuerung;1135;Segment 8: Szenensteuerung;18.001;18.001;
+898;Segment 8: Szenensteuerung Status;1136;Segment 8: Szenensteuerung Status;18.001;18.001;
+899;Segment 8: RGB;1096;Segment 8: RGB;232.600;232.600;
+900;Segment 8: RGB Status;1098;Segment 8: RGB Status;232.600;232.600;
+901;Segment 8: HSV;;;232.600;;removed: use the single H/S/V objects
+902;Segment 8: HSV Status;;;232.600;;removed: use the single H/S/V objects
+903;Segment 8: RGBW;1105;Segment 8: RGBW;251.600;251.600;
+904;Segment 8: RGBW Status;1107;Segment 8: RGBW Status;251.600;251.600;
+905;Segment 8: Dimmen;1094;Segment 8: Segmenthelligkeit dimmen;3.007;3.007;
+906;Segment 8: Rot dimmen;1100;Segment 8: Rot dimmen;3.007;3.007;
+907;Segment 8: Grün dimmen;1102;Segment 8: Grün dimmen;3.007;3.007;
+908;Segment 8: Blau dimmen;1104;Segment 8: Blau dimmen;3.007;3.007;
+909;Segment 8: Weiß dimmen;1109;Segment 8: Weiß dimmen;3.007;3.007;
+910;Segment 8: Warmweiß dimmen;1111;Segment 8: Warmweiß dimmen;3.007;3.007;
+911;Segment 8: Kaltweiß dimmen;1113;Segment 8: Kaltweiß dimmen;3.007;3.007;
+912;Segment 8: Farbton dimmen;1121;Segment 8: Farbton dimmen;3.007;3.007;
+913;Segment 8: Sättigung dimmen;1124;Segment 8: Sättigung dimmen;3.007;3.007;
+914;Segment 8: Helligkeit (Value) dimmen;1127;Segment 8: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+915;Segment 8: Effekt schalten;1138;Segment 8: Effekt schalten;3.007;3.007;
+916;Segment 8: RGB dimmen;1097;Segment 8: RGB dimmen;232.600;254.600;DPT changed
+917;Segment 8: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+918;Segment 8: RGBW dimmen;1106;Segment 8: RGBW dimmen;251.600;252.600;DPT changed
+919;Segment 8: HCL Zustand;1119;Segment 8: HCL Zustand;7.600;7.600;
+920;Segment 9: Segment Ein/Aus;1160;Segment 9: Segment Ein/Aus;1.001;1.001;
+921;Segment 9: Segment Ein/Aus Status;1161;Segment 9: Segment Ein/Aus Status;1.011;1.011;
+922;Segment 9: Segment Helligkeit;1163;Segment 9: Segmenthelligkeit;5.001;5.001;
+923;Segment 9: Segment Helligkeit Status;1165;Segment 9: Segmenthelligkeit Status;5.001;5.001;
+924;Segment 9: Rot;1169;Segment 9: Rot;5.010;5.010;
+925;Segment 9: Grün;1171;Segment 9: Grün;5.010;5.010;
+926;Segment 9: Blau;1173;Segment 9: Blau;5.010;5.010;
+927;Segment 9: Weiß;1178;Segment 9: Weiß;5.010;5.010;
+928;Segment 9: Farbtemperatur;1184;Segment 9: Farbtemperatur;7.600;7.600;
+929;Segment 9: Farbtemperatur Status;1186;Segment 9: Farbtemperatur Status;7.600;7.600;
+930;Segment 9: Warmweiß;1180;Segment 9: Warmweiß;5.010;5.010;
+931;Segment 9: Kaltweiß;1182;Segment 9: Kaltweiß;5.010;5.010;
+932;Segment 9: Farbton (Hue);1190;Segment 9: Farbton (Hue);5.003;5.003;
+933;Segment 9: Sättigung;1193;Segment 9: Sättigung;5.001;5.001;
+934;Segment 9: Helligkeit (Value);1196;Segment 9: RGB-Helligkeit (HSV Value);5.001;5.001;
+935;Segment 9: Effekt;1207;Segment 9: Effekt;5.010;5.010;
+936;Segment 9: Effekt Status;1209;Segment 9: Effekt Status;5.010;5.010;
+937;Segment 9: Szenensteuerung;1205;Segment 9: Szenensteuerung;18.001;18.001;
+938;Segment 9: Szenensteuerung Status;1206;Segment 9: Szenensteuerung Status;18.001;18.001;
+939;Segment 9: RGB;1166;Segment 9: RGB;232.600;232.600;
+940;Segment 9: RGB Status;1168;Segment 9: RGB Status;232.600;232.600;
+941;Segment 9: HSV;;;232.600;;removed: use the single H/S/V objects
+942;Segment 9: HSV Status;;;232.600;;removed: use the single H/S/V objects
+943;Segment 9: RGBW;1175;Segment 9: RGBW;251.600;251.600;
+944;Segment 9: RGBW Status;1177;Segment 9: RGBW Status;251.600;251.600;
+945;Segment 9: Dimmen;1164;Segment 9: Segmenthelligkeit dimmen;3.007;3.007;
+946;Segment 9: Rot dimmen;1170;Segment 9: Rot dimmen;3.007;3.007;
+947;Segment 9: Grün dimmen;1172;Segment 9: Grün dimmen;3.007;3.007;
+948;Segment 9: Blau dimmen;1174;Segment 9: Blau dimmen;3.007;3.007;
+949;Segment 9: Weiß dimmen;1179;Segment 9: Weiß dimmen;3.007;3.007;
+950;Segment 9: Warmweiß dimmen;1181;Segment 9: Warmweiß dimmen;3.007;3.007;
+951;Segment 9: Kaltweiß dimmen;1183;Segment 9: Kaltweiß dimmen;3.007;3.007;
+952;Segment 9: Farbton dimmen;1191;Segment 9: Farbton dimmen;3.007;3.007;
+953;Segment 9: Sättigung dimmen;1194;Segment 9: Sättigung dimmen;3.007;3.007;
+954;Segment 9: Helligkeit (Value) dimmen;1197;Segment 9: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+955;Segment 9: Effekt schalten;1208;Segment 9: Effekt schalten;3.007;3.007;
+956;Segment 9: RGB dimmen;1167;Segment 9: RGB dimmen;232.600;254.600;DPT changed
+957;Segment 9: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+958;Segment 9: RGBW dimmen;1176;Segment 9: RGBW dimmen;251.600;252.600;DPT changed
+959;Segment 9: HCL Zustand;1189;Segment 9: HCL Zustand;7.600;7.600;
+960;Segment 10: Segment Ein/Aus;1230;Segment 10: Segment Ein/Aus;1.001;1.001;
+961;Segment 10: Segment Ein/Aus Status;1231;Segment 10: Segment Ein/Aus Status;1.011;1.011;
+962;Segment 10: Segment Helligkeit;1233;Segment 10: Segmenthelligkeit;5.001;5.001;
+963;Segment 10: Segment Helligkeit Status;1235;Segment 10: Segmenthelligkeit Status;5.001;5.001;
+964;Segment 10: Rot;1239;Segment 10: Rot;5.010;5.010;
+965;Segment 10: Grün;1241;Segment 10: Grün;5.010;5.010;
+966;Segment 10: Blau;1243;Segment 10: Blau;5.010;5.010;
+967;Segment 10: Weiß;1248;Segment 10: Weiß;5.010;5.010;
+968;Segment 10: Farbtemperatur;1254;Segment 10: Farbtemperatur;7.600;7.600;
+969;Segment 10: Farbtemperatur Status;1256;Segment 10: Farbtemperatur Status;7.600;7.600;
+970;Segment 10: Warmweiß;1250;Segment 10: Warmweiß;5.010;5.010;
+971;Segment 10: Kaltweiß;1252;Segment 10: Kaltweiß;5.010;5.010;
+972;Segment 10: Farbton (Hue);1260;Segment 10: Farbton (Hue);5.003;5.003;
+973;Segment 10: Sättigung;1263;Segment 10: Sättigung;5.001;5.001;
+974;Segment 10: Helligkeit (Value);1266;Segment 10: RGB-Helligkeit (HSV Value);5.001;5.001;
+975;Segment 10: Effekt;1277;Segment 10: Effekt;5.010;5.010;
+976;Segment 10: Effekt Status;1279;Segment 10: Effekt Status;5.010;5.010;
+977;Segment 10: Szenensteuerung;1275;Segment 10: Szenensteuerung;18.001;18.001;
+978;Segment 10: Szenensteuerung Status;1276;Segment 10: Szenensteuerung Status;18.001;18.001;
+979;Segment 10: RGB;1236;Segment 10: RGB;232.600;232.600;
+980;Segment 10: RGB Status;1238;Segment 10: RGB Status;232.600;232.600;
+981;Segment 10: HSV;;;232.600;;removed: use the single H/S/V objects
+982;Segment 10: HSV Status;;;232.600;;removed: use the single H/S/V objects
+983;Segment 10: RGBW;1245;Segment 10: RGBW;251.600;251.600;
+984;Segment 10: RGBW Status;1247;Segment 10: RGBW Status;251.600;251.600;
+985;Segment 10: Dimmen;1234;Segment 10: Segmenthelligkeit dimmen;3.007;3.007;
+986;Segment 10: Rot dimmen;1240;Segment 10: Rot dimmen;3.007;3.007;
+987;Segment 10: Grün dimmen;1242;Segment 10: Grün dimmen;3.007;3.007;
+988;Segment 10: Blau dimmen;1244;Segment 10: Blau dimmen;3.007;3.007;
+989;Segment 10: Weiß dimmen;1249;Segment 10: Weiß dimmen;3.007;3.007;
+990;Segment 10: Warmweiß dimmen;1251;Segment 10: Warmweiß dimmen;3.007;3.007;
+991;Segment 10: Kaltweiß dimmen;1253;Segment 10: Kaltweiß dimmen;3.007;3.007;
+992;Segment 10: Farbton dimmen;1261;Segment 10: Farbton dimmen;3.007;3.007;
+993;Segment 10: Sättigung dimmen;1264;Segment 10: Sättigung dimmen;3.007;3.007;
+994;Segment 10: Helligkeit (Value) dimmen;1267;Segment 10: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+995;Segment 10: Effekt schalten;1278;Segment 10: Effekt schalten;3.007;3.007;
+996;Segment 10: RGB dimmen;1237;Segment 10: RGB dimmen;232.600;254.600;DPT changed
+997;Segment 10: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+998;Segment 10: RGBW dimmen;1246;Segment 10: RGBW dimmen;251.600;252.600;DPT changed
+999;Segment 10: HCL Zustand;1259;Segment 10: HCL Zustand;7.600;7.600;
+1000;Segment 11: Segment Ein/Aus;1300;Segment 11: Segment Ein/Aus;1.001;1.001;
+1001;Segment 11: Segment Ein/Aus Status;1301;Segment 11: Segment Ein/Aus Status;1.011;1.011;
+1002;Segment 11: Segment Helligkeit;1303;Segment 11: Segmenthelligkeit;5.001;5.001;
+1003;Segment 11: Segment Helligkeit Status;1305;Segment 11: Segmenthelligkeit Status;5.001;5.001;
+1004;Segment 11: Rot;1309;Segment 11: Rot;5.010;5.010;
+1005;Segment 11: Grün;1311;Segment 11: Grün;5.010;5.010;
+1006;Segment 11: Blau;1313;Segment 11: Blau;5.010;5.010;
+1007;Segment 11: Weiß;1318;Segment 11: Weiß;5.010;5.010;
+1008;Segment 11: Farbtemperatur;1324;Segment 11: Farbtemperatur;7.600;7.600;
+1009;Segment 11: Farbtemperatur Status;1326;Segment 11: Farbtemperatur Status;7.600;7.600;
+1010;Segment 11: Warmweiß;1320;Segment 11: Warmweiß;5.010;5.010;
+1011;Segment 11: Kaltweiß;1322;Segment 11: Kaltweiß;5.010;5.010;
+1012;Segment 11: Farbton (Hue);1330;Segment 11: Farbton (Hue);5.003;5.003;
+1013;Segment 11: Sättigung;1333;Segment 11: Sättigung;5.001;5.001;
+1014;Segment 11: Helligkeit (Value);1336;Segment 11: RGB-Helligkeit (HSV Value);5.001;5.001;
+1015;Segment 11: Effekt;1347;Segment 11: Effekt;5.010;5.010;
+1016;Segment 11: Effekt Status;1349;Segment 11: Effekt Status;5.010;5.010;
+1017;Segment 11: Szenensteuerung;1345;Segment 11: Szenensteuerung;18.001;18.001;
+1018;Segment 11: Szenensteuerung Status;1346;Segment 11: Szenensteuerung Status;18.001;18.001;
+1019;Segment 11: RGB;1306;Segment 11: RGB;232.600;232.600;
+1020;Segment 11: RGB Status;1308;Segment 11: RGB Status;232.600;232.600;
+1021;Segment 11: HSV;;;232.600;;removed: use the single H/S/V objects
+1022;Segment 11: HSV Status;;;232.600;;removed: use the single H/S/V objects
+1023;Segment 11: RGBW;1315;Segment 11: RGBW;251.600;251.600;
+1024;Segment 11: RGBW Status;1317;Segment 11: RGBW Status;251.600;251.600;
+1025;Segment 11: Dimmen;1304;Segment 11: Segmenthelligkeit dimmen;3.007;3.007;
+1026;Segment 11: Rot dimmen;1310;Segment 11: Rot dimmen;3.007;3.007;
+1027;Segment 11: Grün dimmen;1312;Segment 11: Grün dimmen;3.007;3.007;
+1028;Segment 11: Blau dimmen;1314;Segment 11: Blau dimmen;3.007;3.007;
+1029;Segment 11: Weiß dimmen;1319;Segment 11: Weiß dimmen;3.007;3.007;
+1030;Segment 11: Warmweiß dimmen;1321;Segment 11: Warmweiß dimmen;3.007;3.007;
+1031;Segment 11: Kaltweiß dimmen;1323;Segment 11: Kaltweiß dimmen;3.007;3.007;
+1032;Segment 11: Farbton dimmen;1331;Segment 11: Farbton dimmen;3.007;3.007;
+1033;Segment 11: Sättigung dimmen;1334;Segment 11: Sättigung dimmen;3.007;3.007;
+1034;Segment 11: Helligkeit (Value) dimmen;1337;Segment 11: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+1035;Segment 11: Effekt schalten;1348;Segment 11: Effekt schalten;3.007;3.007;
+1036;Segment 11: RGB dimmen;1307;Segment 11: RGB dimmen;232.600;254.600;DPT changed
+1037;Segment 11: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+1038;Segment 11: RGBW dimmen;1316;Segment 11: RGBW dimmen;251.600;252.600;DPT changed
+1039;Segment 11: HCL Zustand;1329;Segment 11: HCL Zustand;7.600;7.600;
+1040;Segment 12: Segment Ein/Aus;1370;Segment 12: Segment Ein/Aus;1.001;1.001;
+1041;Segment 12: Segment Ein/Aus Status;1371;Segment 12: Segment Ein/Aus Status;1.011;1.011;
+1042;Segment 12: Segment Helligkeit;1373;Segment 12: Segmenthelligkeit;5.001;5.001;
+1043;Segment 12: Segment Helligkeit Status;1375;Segment 12: Segmenthelligkeit Status;5.001;5.001;
+1044;Segment 12: Rot;1379;Segment 12: Rot;5.010;5.010;
+1045;Segment 12: Grün;1381;Segment 12: Grün;5.010;5.010;
+1046;Segment 12: Blau;1383;Segment 12: Blau;5.010;5.010;
+1047;Segment 12: Weiß;1388;Segment 12: Weiß;5.010;5.010;
+1048;Segment 12: Farbtemperatur;1394;Segment 12: Farbtemperatur;7.600;7.600;
+1049;Segment 12: Farbtemperatur Status;1396;Segment 12: Farbtemperatur Status;7.600;7.600;
+1050;Segment 12: Warmweiß;1390;Segment 12: Warmweiß;5.010;5.010;
+1051;Segment 12: Kaltweiß;1392;Segment 12: Kaltweiß;5.010;5.010;
+1052;Segment 12: Farbton (Hue);1400;Segment 12: Farbton (Hue);5.003;5.003;
+1053;Segment 12: Sättigung;1403;Segment 12: Sättigung;5.001;5.001;
+1054;Segment 12: Helligkeit (Value);1406;Segment 12: RGB-Helligkeit (HSV Value);5.001;5.001;
+1055;Segment 12: Effekt;1417;Segment 12: Effekt;5.010;5.010;
+1056;Segment 12: Effekt Status;1419;Segment 12: Effekt Status;5.010;5.010;
+1057;Segment 12: Szenensteuerung;1415;Segment 12: Szenensteuerung;18.001;18.001;
+1058;Segment 12: Szenensteuerung Status;1416;Segment 12: Szenensteuerung Status;18.001;18.001;
+1059;Segment 12: RGB;1376;Segment 12: RGB;232.600;232.600;
+1060;Segment 12: RGB Status;1378;Segment 12: RGB Status;232.600;232.600;
+1061;Segment 12: HSV;;;232.600;;removed: use the single H/S/V objects
+1062;Segment 12: HSV Status;;;232.600;;removed: use the single H/S/V objects
+1063;Segment 12: RGBW;1385;Segment 12: RGBW;251.600;251.600;
+1064;Segment 12: RGBW Status;1387;Segment 12: RGBW Status;251.600;251.600;
+1065;Segment 12: Dimmen;1374;Segment 12: Segmenthelligkeit dimmen;3.007;3.007;
+1066;Segment 12: Rot dimmen;1380;Segment 12: Rot dimmen;3.007;3.007;
+1067;Segment 12: Grün dimmen;1382;Segment 12: Grün dimmen;3.007;3.007;
+1068;Segment 12: Blau dimmen;1384;Segment 12: Blau dimmen;3.007;3.007;
+1069;Segment 12: Weiß dimmen;1389;Segment 12: Weiß dimmen;3.007;3.007;
+1070;Segment 12: Warmweiß dimmen;1391;Segment 12: Warmweiß dimmen;3.007;3.007;
+1071;Segment 12: Kaltweiß dimmen;1393;Segment 12: Kaltweiß dimmen;3.007;3.007;
+1072;Segment 12: Farbton dimmen;1401;Segment 12: Farbton dimmen;3.007;3.007;
+1073;Segment 12: Sättigung dimmen;1404;Segment 12: Sättigung dimmen;3.007;3.007;
+1074;Segment 12: Helligkeit (Value) dimmen;1407;Segment 12: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+1075;Segment 12: Effekt schalten;1418;Segment 12: Effekt schalten;3.007;3.007;
+1076;Segment 12: RGB dimmen;1377;Segment 12: RGB dimmen;232.600;254.600;DPT changed
+1077;Segment 12: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+1078;Segment 12: RGBW dimmen;1386;Segment 12: RGBW dimmen;251.600;252.600;DPT changed
+1079;Segment 12: HCL Zustand;1399;Segment 12: HCL Zustand;7.600;7.600;
+1080;Segment 13: Segment Ein/Aus;1440;Segment 13: Segment Ein/Aus;1.001;1.001;
+1081;Segment 13: Segment Ein/Aus Status;1441;Segment 13: Segment Ein/Aus Status;1.011;1.011;
+1082;Segment 13: Segment Helligkeit;1443;Segment 13: Segmenthelligkeit;5.001;5.001;
+1083;Segment 13: Segment Helligkeit Status;1445;Segment 13: Segmenthelligkeit Status;5.001;5.001;
+1084;Segment 13: Rot;1449;Segment 13: Rot;5.010;5.010;
+1085;Segment 13: Grün;1451;Segment 13: Grün;5.010;5.010;
+1086;Segment 13: Blau;1453;Segment 13: Blau;5.010;5.010;
+1087;Segment 13: Weiß;1458;Segment 13: Weiß;5.010;5.010;
+1088;Segment 13: Farbtemperatur;1464;Segment 13: Farbtemperatur;7.600;7.600;
+1089;Segment 13: Farbtemperatur Status;1466;Segment 13: Farbtemperatur Status;7.600;7.600;
+1090;Segment 13: Warmweiß;1460;Segment 13: Warmweiß;5.010;5.010;
+1091;Segment 13: Kaltweiß;1462;Segment 13: Kaltweiß;5.010;5.010;
+1092;Segment 13: Farbton (Hue);1470;Segment 13: Farbton (Hue);5.003;5.003;
+1093;Segment 13: Sättigung;1473;Segment 13: Sättigung;5.001;5.001;
+1094;Segment 13: Helligkeit (Value);1476;Segment 13: RGB-Helligkeit (HSV Value);5.001;5.001;
+1095;Segment 13: Effekt;1487;Segment 13: Effekt;5.010;5.010;
+1096;Segment 13: Effekt Status;1489;Segment 13: Effekt Status;5.010;5.010;
+1097;Segment 13: Szenensteuerung;1485;Segment 13: Szenensteuerung;18.001;18.001;
+1098;Segment 13: Szenensteuerung Status;1486;Segment 13: Szenensteuerung Status;18.001;18.001;
+1099;Segment 13: RGB;1446;Segment 13: RGB;232.600;232.600;
+1100;Segment 13: RGB Status;1448;Segment 13: RGB Status;232.600;232.600;
+1101;Segment 13: HSV;;;232.600;;removed: use the single H/S/V objects
+1102;Segment 13: HSV Status;;;232.600;;removed: use the single H/S/V objects
+1103;Segment 13: RGBW;1455;Segment 13: RGBW;251.600;251.600;
+1104;Segment 13: RGBW Status;1457;Segment 13: RGBW Status;251.600;251.600;
+1105;Segment 13: Dimmen;1444;Segment 13: Segmenthelligkeit dimmen;3.007;3.007;
+1106;Segment 13: Rot dimmen;1450;Segment 13: Rot dimmen;3.007;3.007;
+1107;Segment 13: Grün dimmen;1452;Segment 13: Grün dimmen;3.007;3.007;
+1108;Segment 13: Blau dimmen;1454;Segment 13: Blau dimmen;3.007;3.007;
+1109;Segment 13: Weiß dimmen;1459;Segment 13: Weiß dimmen;3.007;3.007;
+1110;Segment 13: Warmweiß dimmen;1461;Segment 13: Warmweiß dimmen;3.007;3.007;
+1111;Segment 13: Kaltweiß dimmen;1463;Segment 13: Kaltweiß dimmen;3.007;3.007;
+1112;Segment 13: Farbton dimmen;1471;Segment 13: Farbton dimmen;3.007;3.007;
+1113;Segment 13: Sättigung dimmen;1474;Segment 13: Sättigung dimmen;3.007;3.007;
+1114;Segment 13: Helligkeit (Value) dimmen;1477;Segment 13: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+1115;Segment 13: Effekt schalten;1488;Segment 13: Effekt schalten;3.007;3.007;
+1116;Segment 13: RGB dimmen;1447;Segment 13: RGB dimmen;232.600;254.600;DPT changed
+1117;Segment 13: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+1118;Segment 13: RGBW dimmen;1456;Segment 13: RGBW dimmen;251.600;252.600;DPT changed
+1119;Segment 13: HCL Zustand;1469;Segment 13: HCL Zustand;7.600;7.600;
+1120;Segment 14: Segment Ein/Aus;1510;Segment 14: Segment Ein/Aus;1.001;1.001;
+1121;Segment 14: Segment Ein/Aus Status;1511;Segment 14: Segment Ein/Aus Status;1.011;1.011;
+1122;Segment 14: Segment Helligkeit;1513;Segment 14: Segmenthelligkeit;5.001;5.001;
+1123;Segment 14: Segment Helligkeit Status;1515;Segment 14: Segmenthelligkeit Status;5.001;5.001;
+1124;Segment 14: Rot;1519;Segment 14: Rot;5.010;5.010;
+1125;Segment 14: Grün;1521;Segment 14: Grün;5.010;5.010;
+1126;Segment 14: Blau;1523;Segment 14: Blau;5.010;5.010;
+1127;Segment 14: Weiß;1528;Segment 14: Weiß;5.010;5.010;
+1128;Segment 14: Farbtemperatur;1534;Segment 14: Farbtemperatur;7.600;7.600;
+1129;Segment 14: Farbtemperatur Status;1536;Segment 14: Farbtemperatur Status;7.600;7.600;
+1130;Segment 14: Warmweiß;1530;Segment 14: Warmweiß;5.010;5.010;
+1131;Segment 14: Kaltweiß;1532;Segment 14: Kaltweiß;5.010;5.010;
+1132;Segment 14: Farbton (Hue);1540;Segment 14: Farbton (Hue);5.003;5.003;
+1133;Segment 14: Sättigung;1543;Segment 14: Sättigung;5.001;5.001;
+1134;Segment 14: Helligkeit (Value);1546;Segment 14: RGB-Helligkeit (HSV Value);5.001;5.001;
+1135;Segment 14: Effekt;1557;Segment 14: Effekt;5.010;5.010;
+1136;Segment 14: Effekt Status;1559;Segment 14: Effekt Status;5.010;5.010;
+1137;Segment 14: Szenensteuerung;1555;Segment 14: Szenensteuerung;18.001;18.001;
+1138;Segment 14: Szenensteuerung Status;1556;Segment 14: Szenensteuerung Status;18.001;18.001;
+1139;Segment 14: RGB;1516;Segment 14: RGB;232.600;232.600;
+1140;Segment 14: RGB Status;1518;Segment 14: RGB Status;232.600;232.600;
+1141;Segment 14: HSV;;;232.600;;removed: use the single H/S/V objects
+1142;Segment 14: HSV Status;;;232.600;;removed: use the single H/S/V objects
+1143;Segment 14: RGBW;1525;Segment 14: RGBW;251.600;251.600;
+1144;Segment 14: RGBW Status;1527;Segment 14: RGBW Status;251.600;251.600;
+1145;Segment 14: Dimmen;1514;Segment 14: Segmenthelligkeit dimmen;3.007;3.007;
+1146;Segment 14: Rot dimmen;1520;Segment 14: Rot dimmen;3.007;3.007;
+1147;Segment 14: Grün dimmen;1522;Segment 14: Grün dimmen;3.007;3.007;
+1148;Segment 14: Blau dimmen;1524;Segment 14: Blau dimmen;3.007;3.007;
+1149;Segment 14: Weiß dimmen;1529;Segment 14: Weiß dimmen;3.007;3.007;
+1150;Segment 14: Warmweiß dimmen;1531;Segment 14: Warmweiß dimmen;3.007;3.007;
+1151;Segment 14: Kaltweiß dimmen;1533;Segment 14: Kaltweiß dimmen;3.007;3.007;
+1152;Segment 14: Farbton dimmen;1541;Segment 14: Farbton dimmen;3.007;3.007;
+1153;Segment 14: Sättigung dimmen;1544;Segment 14: Sättigung dimmen;3.007;3.007;
+1154;Segment 14: Helligkeit (Value) dimmen;1547;Segment 14: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+1155;Segment 14: Effekt schalten;1558;Segment 14: Effekt schalten;3.007;3.007;
+1156;Segment 14: RGB dimmen;1517;Segment 14: RGB dimmen;232.600;254.600;DPT changed
+1157;Segment 14: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+1158;Segment 14: RGBW dimmen;1526;Segment 14: RGBW dimmen;251.600;252.600;DPT changed
+1159;Segment 14: HCL Zustand;1539;Segment 14: HCL Zustand;7.600;7.600;
+1160;Segment 15: Segment Ein/Aus;1580;Segment 15: Segment Ein/Aus;1.001;1.001;
+1161;Segment 15: Segment Ein/Aus Status;1581;Segment 15: Segment Ein/Aus Status;1.011;1.011;
+1162;Segment 15: Segment Helligkeit;1583;Segment 15: Segmenthelligkeit;5.001;5.001;
+1163;Segment 15: Segment Helligkeit Status;1585;Segment 15: Segmenthelligkeit Status;5.001;5.001;
+1164;Segment 15: Rot;1589;Segment 15: Rot;5.010;5.010;
+1165;Segment 15: Grün;1591;Segment 15: Grün;5.010;5.010;
+1166;Segment 15: Blau;1593;Segment 15: Blau;5.010;5.010;
+1167;Segment 15: Weiß;1598;Segment 15: Weiß;5.010;5.010;
+1168;Segment 15: Farbtemperatur;1604;Segment 15: Farbtemperatur;7.600;7.600;
+1169;Segment 15: Farbtemperatur Status;1606;Segment 15: Farbtemperatur Status;7.600;7.600;
+1170;Segment 15: Warmweiß;1600;Segment 15: Warmweiß;5.010;5.010;
+1171;Segment 15: Kaltweiß;1602;Segment 15: Kaltweiß;5.010;5.010;
+1172;Segment 15: Farbton (Hue);1610;Segment 15: Farbton (Hue);5.003;5.003;
+1173;Segment 15: Sättigung;1613;Segment 15: Sättigung;5.001;5.001;
+1174;Segment 15: Helligkeit (Value);1616;Segment 15: RGB-Helligkeit (HSV Value);5.001;5.001;
+1175;Segment 15: Effekt;1627;Segment 15: Effekt;5.010;5.010;
+1176;Segment 15: Effekt Status;1629;Segment 15: Effekt Status;5.010;5.010;
+1177;Segment 15: Szenensteuerung;1625;Segment 15: Szenensteuerung;18.001;18.001;
+1178;Segment 15: Szenensteuerung Status;1626;Segment 15: Szenensteuerung Status;18.001;18.001;
+1179;Segment 15: RGB;1586;Segment 15: RGB;232.600;232.600;
+1180;Segment 15: RGB Status;1588;Segment 15: RGB Status;232.600;232.600;
+1181;Segment 15: HSV;;;232.600;;removed: use the single H/S/V objects
+1182;Segment 15: HSV Status;;;232.600;;removed: use the single H/S/V objects
+1183;Segment 15: RGBW;1595;Segment 15: RGBW;251.600;251.600;
+1184;Segment 15: RGBW Status;1597;Segment 15: RGBW Status;251.600;251.600;
+1185;Segment 15: Dimmen;1584;Segment 15: Segmenthelligkeit dimmen;3.007;3.007;
+1186;Segment 15: Rot dimmen;1590;Segment 15: Rot dimmen;3.007;3.007;
+1187;Segment 15: Grün dimmen;1592;Segment 15: Grün dimmen;3.007;3.007;
+1188;Segment 15: Blau dimmen;1594;Segment 15: Blau dimmen;3.007;3.007;
+1189;Segment 15: Weiß dimmen;1599;Segment 15: Weiß dimmen;3.007;3.007;
+1190;Segment 15: Warmweiß dimmen;1601;Segment 15: Warmweiß dimmen;3.007;3.007;
+1191;Segment 15: Kaltweiß dimmen;1603;Segment 15: Kaltweiß dimmen;3.007;3.007;
+1192;Segment 15: Farbton dimmen;1611;Segment 15: Farbton dimmen;3.007;3.007;
+1193;Segment 15: Sättigung dimmen;1614;Segment 15: Sättigung dimmen;3.007;3.007;
+1194;Segment 15: Helligkeit (Value) dimmen;1617;Segment 15: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+1195;Segment 15: Effekt schalten;1628;Segment 15: Effekt schalten;3.007;3.007;
+1196;Segment 15: RGB dimmen;1587;Segment 15: RGB dimmen;232.600;254.600;DPT changed
+1197;Segment 15: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+1198;Segment 15: RGBW dimmen;1596;Segment 15: RGBW dimmen;251.600;252.600;DPT changed
+1199;Segment 15: HCL Zustand;1609;Segment 15: HCL Zustand;7.600;7.600;
+1200;Segment 16: Segment Ein/Aus;1650;Segment 16: Segment Ein/Aus;1.001;1.001;
+1201;Segment 16: Segment Ein/Aus Status;1651;Segment 16: Segment Ein/Aus Status;1.011;1.011;
+1202;Segment 16: Segment Helligkeit;1653;Segment 16: Segmenthelligkeit;5.001;5.001;
+1203;Segment 16: Segment Helligkeit Status;1655;Segment 16: Segmenthelligkeit Status;5.001;5.001;
+1204;Segment 16: Rot;1659;Segment 16: Rot;5.010;5.010;
+1205;Segment 16: Grün;1661;Segment 16: Grün;5.010;5.010;
+1206;Segment 16: Blau;1663;Segment 16: Blau;5.010;5.010;
+1207;Segment 16: Weiß;1668;Segment 16: Weiß;5.010;5.010;
+1208;Segment 16: Farbtemperatur;1674;Segment 16: Farbtemperatur;7.600;7.600;
+1209;Segment 16: Farbtemperatur Status;1676;Segment 16: Farbtemperatur Status;7.600;7.600;
+1210;Segment 16: Warmweiß;1670;Segment 16: Warmweiß;5.010;5.010;
+1211;Segment 16: Kaltweiß;1672;Segment 16: Kaltweiß;5.010;5.010;
+1212;Segment 16: Farbton (Hue);1680;Segment 16: Farbton (Hue);5.003;5.003;
+1213;Segment 16: Sättigung;1683;Segment 16: Sättigung;5.001;5.001;
+1214;Segment 16: Helligkeit (Value);1686;Segment 16: RGB-Helligkeit (HSV Value);5.001;5.001;
+1215;Segment 16: Effekt;1697;Segment 16: Effekt;5.010;5.010;
+1216;Segment 16: Effekt Status;1699;Segment 16: Effekt Status;5.010;5.010;
+1217;Segment 16: Szenensteuerung;1695;Segment 16: Szenensteuerung;18.001;18.001;
+1218;Segment 16: Szenensteuerung Status;1696;Segment 16: Szenensteuerung Status;18.001;18.001;
+1219;Segment 16: RGB;1656;Segment 16: RGB;232.600;232.600;
+1220;Segment 16: RGB Status;1658;Segment 16: RGB Status;232.600;232.600;
+1221;Segment 16: HSV;;;232.600;;removed: use the single H/S/V objects
+1222;Segment 16: HSV Status;;;232.600;;removed: use the single H/S/V objects
+1223;Segment 16: RGBW;1665;Segment 16: RGBW;251.600;251.600;
+1224;Segment 16: RGBW Status;1667;Segment 16: RGBW Status;251.600;251.600;
+1225;Segment 16: Dimmen;1654;Segment 16: Segmenthelligkeit dimmen;3.007;3.007;
+1226;Segment 16: Rot dimmen;1660;Segment 16: Rot dimmen;3.007;3.007;
+1227;Segment 16: Grün dimmen;1662;Segment 16: Grün dimmen;3.007;3.007;
+1228;Segment 16: Blau dimmen;1664;Segment 16: Blau dimmen;3.007;3.007;
+1229;Segment 16: Weiß dimmen;1669;Segment 16: Weiß dimmen;3.007;3.007;
+1230;Segment 16: Warmweiß dimmen;1671;Segment 16: Warmweiß dimmen;3.007;3.007;
+1231;Segment 16: Kaltweiß dimmen;1673;Segment 16: Kaltweiß dimmen;3.007;3.007;
+1232;Segment 16: Farbton dimmen;1681;Segment 16: Farbton dimmen;3.007;3.007;
+1233;Segment 16: Sättigung dimmen;1684;Segment 16: Sättigung dimmen;3.007;3.007;
+1234;Segment 16: Helligkeit (Value) dimmen;1687;Segment 16: RGB-Helligkeit (HSV Value) dimmen;3.007;3.007;
+1235;Segment 16: Effekt schalten;1698;Segment 16: Effekt schalten;3.007;3.007;
+1236;Segment 16: RGB dimmen;1657;Segment 16: RGB dimmen;232.600;254.600;DPT changed
+1237;Segment 16: HSV dimmen;;;232.600;;removed: use the single H/S/V objects
+1238;Segment 16: RGBW dimmen;1666;Segment 16: RGBW dimmen;251.600;252.600;DPT changed
+1239;Segment 16: HCL Zustand;1679;Segment 16: HCL Zustand;7.600;7.600;
+1612;Effektmanager 1: Effektmanager Start;653;Segment 1: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1613;Effektmanager 1: Effektmanager Status;654;Segment 1: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1614;Effektmanager 1: Effektmanager Stop;655;Segment 1: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1615;Effektmanager 1: Aktive Cue;660;Segment 1: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1616;Effektmanager 1: Cue setzen;658;Segment 1: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1617;Effektmanager 1: Effekt-Text;650;Segment 1: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1618;Effektmanager 1: Effekt-Text Status;652;Segment 1: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1619;Effektmanager 1: Effekt-Text Anhängen;651;Segment 1: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1620;Effektmanager 1: Effektkette Sync;661;Segment 1: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1621;Effektmanager 2: Effektmanager Start;723;Segment 2: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1622;Effektmanager 2: Effektmanager Status;724;Segment 2: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1623;Effektmanager 2: Effektmanager Stop;725;Segment 2: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1624;Effektmanager 2: Aktive Cue;730;Segment 2: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1625;Effektmanager 2: Cue setzen;728;Segment 2: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1626;Effektmanager 2: Effekt-Text;720;Segment 2: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1627;Effektmanager 2: Effekt-Text Status;722;Segment 2: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1628;Effektmanager 2: Effekt-Text Anhängen;721;Segment 2: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1629;Effektmanager 2: Effektkette Sync;731;Segment 2: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1630;Effektmanager 3: Effektmanager Start;793;Segment 3: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1631;Effektmanager 3: Effektmanager Status;794;Segment 3: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1632;Effektmanager 3: Effektmanager Stop;795;Segment 3: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1633;Effektmanager 3: Aktive Cue;800;Segment 3: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1634;Effektmanager 3: Cue setzen;798;Segment 3: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1635;Effektmanager 3: Effekt-Text;790;Segment 3: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1636;Effektmanager 3: Effekt-Text Status;792;Segment 3: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1637;Effektmanager 3: Effekt-Text Anhängen;791;Segment 3: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1638;Effektmanager 3: Effektkette Sync;801;Segment 3: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1639;Effektmanager 4: Effektmanager Start;863;Segment 4: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1640;Effektmanager 4: Effektmanager Status;864;Segment 4: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1641;Effektmanager 4: Effektmanager Stop;865;Segment 4: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1642;Effektmanager 4: Aktive Cue;870;Segment 4: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1643;Effektmanager 4: Cue setzen;868;Segment 4: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1644;Effektmanager 4: Effekt-Text;860;Segment 4: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1645;Effektmanager 4: Effekt-Text Status;862;Segment 4: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1646;Effektmanager 4: Effekt-Text Anhängen;861;Segment 4: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1647;Effektmanager 4: Effektkette Sync;871;Segment 4: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1648;Effektmanager 5: Effektmanager Start;933;Segment 5: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1649;Effektmanager 5: Effektmanager Status;934;Segment 5: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1650;Effektmanager 5: Effektmanager Stop;935;Segment 5: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1651;Effektmanager 5: Aktive Cue;940;Segment 5: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1652;Effektmanager 5: Cue setzen;938;Segment 5: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1653;Effektmanager 5: Effekt-Text;930;Segment 5: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1654;Effektmanager 5: Effekt-Text Status;932;Segment 5: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1655;Effektmanager 5: Effekt-Text Anhängen;931;Segment 5: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1656;Effektmanager 5: Effektkette Sync;941;Segment 5: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1657;Effektmanager 6: Effektmanager Start;1003;Segment 6: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1658;Effektmanager 6: Effektmanager Status;1004;Segment 6: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1659;Effektmanager 6: Effektmanager Stop;1005;Segment 6: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1660;Effektmanager 6: Aktive Cue;1010;Segment 6: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1661;Effektmanager 6: Cue setzen;1008;Segment 6: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1662;Effektmanager 6: Effekt-Text;1000;Segment 6: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1663;Effektmanager 6: Effekt-Text Status;1002;Segment 6: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1664;Effektmanager 6: Effekt-Text Anhängen;1001;Segment 6: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1665;Effektmanager 6: Effektkette Sync;1011;Segment 6: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1666;Effektmanager 7: Effektmanager Start;1073;Segment 7: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1667;Effektmanager 7: Effektmanager Status;1074;Segment 7: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1668;Effektmanager 7: Effektmanager Stop;1075;Segment 7: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1669;Effektmanager 7: Aktive Cue;1080;Segment 7: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1670;Effektmanager 7: Cue setzen;1078;Segment 7: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1671;Effektmanager 7: Effekt-Text;1070;Segment 7: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1672;Effektmanager 7: Effekt-Text Status;1072;Segment 7: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1673;Effektmanager 7: Effekt-Text Anhängen;1071;Segment 7: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1674;Effektmanager 7: Effektkette Sync;1081;Segment 7: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1675;Effektmanager 8: Effektmanager Start;1143;Segment 8: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1676;Effektmanager 8: Effektmanager Status;1144;Segment 8: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1677;Effektmanager 8: Effektmanager Stop;1145;Segment 8: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1678;Effektmanager 8: Aktive Cue;1150;Segment 8: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1679;Effektmanager 8: Cue setzen;1148;Segment 8: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1680;Effektmanager 8: Effekt-Text;1140;Segment 8: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1681;Effektmanager 8: Effekt-Text Status;1142;Segment 8: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1682;Effektmanager 8: Effekt-Text Anhängen;1141;Segment 8: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1683;Effektmanager 8: Effektkette Sync;1151;Segment 8: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1684;Effektmanager 9: Effektmanager Start;1213;Segment 9: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1685;Effektmanager 9: Effektmanager Status;1214;Segment 9: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1686;Effektmanager 9: Effektmanager Stop;1215;Segment 9: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1687;Effektmanager 9: Aktive Cue;1220;Segment 9: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1688;Effektmanager 9: Cue setzen;1218;Segment 9: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1689;Effektmanager 9: Effekt-Text;1210;Segment 9: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1690;Effektmanager 9: Effekt-Text Status;1212;Segment 9: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1691;Effektmanager 9: Effekt-Text Anhängen;1211;Segment 9: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1692;Effektmanager 9: Effektkette Sync;1221;Segment 9: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1693;Effektmanager 10: Effektmanager Start;1283;Segment 10: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1694;Effektmanager 10: Effektmanager Status;1284;Segment 10: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1695;Effektmanager 10: Effektmanager Stop;1285;Segment 10: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1696;Effektmanager 10: Aktive Cue;1290;Segment 10: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1697;Effektmanager 10: Cue setzen;1288;Segment 10: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1698;Effektmanager 10: Effekt-Text;1280;Segment 10: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1699;Effektmanager 10: Effekt-Text Status;1282;Segment 10: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1700;Effektmanager 10: Effekt-Text Anhängen;1281;Segment 10: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1701;Effektmanager 10: Effektkette Sync;1291;Segment 10: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1702;Effektmanager 11: Effektmanager Start;1353;Segment 11: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1703;Effektmanager 11: Effektmanager Status;1354;Segment 11: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1704;Effektmanager 11: Effektmanager Stop;1355;Segment 11: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1705;Effektmanager 11: Aktive Cue;1360;Segment 11: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1706;Effektmanager 11: Cue setzen;1358;Segment 11: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1707;Effektmanager 11: Effekt-Text;1350;Segment 11: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1708;Effektmanager 11: Effekt-Text Status;1352;Segment 11: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1709;Effektmanager 11: Effekt-Text Anhängen;1351;Segment 11: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1710;Effektmanager 11: Effektkette Sync;1361;Segment 11: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1711;Effektmanager 12: Effektmanager Start;1423;Segment 12: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1712;Effektmanager 12: Effektmanager Status;1424;Segment 12: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1713;Effektmanager 12: Effektmanager Stop;1425;Segment 12: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1714;Effektmanager 12: Aktive Cue;1430;Segment 12: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1715;Effektmanager 12: Cue setzen;1428;Segment 12: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1716;Effektmanager 12: Effekt-Text;1420;Segment 12: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1717;Effektmanager 12: Effekt-Text Status;1422;Segment 12: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1718;Effektmanager 12: Effekt-Text Anhängen;1421;Segment 12: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1719;Effektmanager 12: Effektkette Sync;1431;Segment 12: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1720;Effektmanager 13: Effektmanager Start;1493;Segment 13: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1721;Effektmanager 13: Effektmanager Status;1494;Segment 13: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1722;Effektmanager 13: Effektmanager Stop;1495;Segment 13: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1723;Effektmanager 13: Aktive Cue;1500;Segment 13: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1724;Effektmanager 13: Cue setzen;1498;Segment 13: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1725;Effektmanager 13: Effekt-Text;1490;Segment 13: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1726;Effektmanager 13: Effekt-Text Status;1492;Segment 13: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1727;Effektmanager 13: Effekt-Text Anhängen;1491;Segment 13: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1728;Effektmanager 13: Effektkette Sync;1501;Segment 13: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1729;Effektmanager 14: Effektmanager Start;1563;Segment 14: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1730;Effektmanager 14: Effektmanager Status;1564;Segment 14: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1731;Effektmanager 14: Effektmanager Stop;1565;Segment 14: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1732;Effektmanager 14: Aktive Cue;1570;Segment 14: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1733;Effektmanager 14: Cue setzen;1568;Segment 14: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1734;Effektmanager 14: Effekt-Text;1560;Segment 14: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1735;Effektmanager 14: Effekt-Text Status;1562;Segment 14: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1736;Effektmanager 14: Effekt-Text Anhängen;1561;Segment 14: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1737;Effektmanager 14: Effektkette Sync;1571;Segment 14: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1738;Effektmanager 15: Effektmanager Start;1633;Segment 15: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1739;Effektmanager 15: Effektmanager Status;1634;Segment 15: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1740;Effektmanager 15: Effektmanager Stop;1635;Segment 15: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1741;Effektmanager 15: Aktive Cue;1640;Segment 15: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1742;Effektmanager 15: Cue setzen;1638;Segment 15: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1743;Effektmanager 15: Effekt-Text;1630;Segment 15: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1744;Effektmanager 15: Effekt-Text Status;1632;Segment 15: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1745;Effektmanager 15: Effekt-Text Anhängen;1631;Segment 15: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1746;Effektmanager 15: Effektkette Sync;1641;Segment 15: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1747;Effektmanager 16: Effektmanager Start;1703;Segment 16: Effektmanager Start;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1748;Effektmanager 16: Effektmanager Status;1704;Segment 16: Effektmanager Status;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1749;Effektmanager 16: Effektmanager Stop;1705;Segment 16: Effektmanager Stop;1.001;1.001;EM objects are segment objects now: link them to the segment the EM runs on
+1750;Effektmanager 16: Aktive Cue;1710;Segment 16: Aktive Cue;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1751;Effektmanager 16: Cue setzen;1708;Segment 16: Cue setzen;5.010;5.010;EM objects are segment objects now: link them to the segment the EM runs on
+1752;Effektmanager 16: Effekt-Text;1700;Segment 16: Effekt-Text;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1753;Effektmanager 16: Effekt-Text Status;1702;Segment 16: Effekt-Text Status;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1754;Effektmanager 16: Effekt-Text Anhängen;1701;Segment 16: Effekt-Text Anhängen;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1755;Effektmanager 16: Effektkette Sync;1711;Segment 16: Effektkette Sync;16.001;16.001;EM objects are segment objects now: link them to the segment the EM runs on
+1252;LightManager (global);2002;LM: Sperre (global);;;
+1253;LightManager (global);2003;LM: Status Sperre (global);;;
+1254;LightManager (global);2004;LM: Entsperr-Trigger (global);;;
+1260;LightManager 1;2008;LM 1: Status-Soll-Helligkeit;;;
+1261;LightManager 1;2009;LM 1: Status-Soll-Farbtemperatur;;;
+1262;LightManager 1;2010;LM 1: Sperre;;;
+1263;LightManager 1;2011;LM 1: Status Sperre;;;
+1264;LightManager 1;2012;LM 1: Sommer aktiv;;;
+1265;LightManager 1;2013;LM 1: Umgebungslicht (Lux);;;
+1266;LightManager 1;2014;LM 1: Tag/Nacht;;;
+1267;LightManager 1;2015;LM 1: Adaptive Helligkeit aktiv;;;
+1268;LightManager 1;2016;LM 1: Status-Soll Kombi (Tunable White);;;
+1269;LightManager 1;2017;LM 1: Sperre Farbtemperatur;;;
+1270;LightManager 1;2018;LM 1: Sperre Helligkeit;;;
+1271;LightManager 1;2019;LM 1: Vorausschau Minuten;;;
+1272;LightManager 1;2020;LM 1: Vorausschau Farbtemperatur;;;
+1273;LightManager 1;2021;LM 1: Vorausschau Helligkeit;;;
+1274;LightManager 1;2022;LM 1: Tages-Fortschritt;;;
+1275;LightManager 1;2023;LM 1: Tagesphase;;;
+1276;LightManager 1;2024;LM 1: Externe Helligkeit (Prozent);;;
+1277;LightManager 1;2025;LM 1: Externe Helligkeit (Lux);;;
+1278;LightManager 1;2026;LM 1: Externe Farbtemperatur (Kelvin);;;
+1279;LightManager 1;2027;LM 1: Externe Farbtemperatur (Skalar);;;
+1280;LightManager 1;2028;reserved;;;
+1281;LightManager 1;2029;reserved;;;
+1282;LightManager 2;2030;LM 2: Status-Soll-Helligkeit;;;
+1283;LightManager 2;2031;LM 2: Status-Soll-Farbtemperatur;;;
+1284;LightManager 2;2032;LM 2: Sperre;;;
+1285;LightManager 2;2033;LM 2: Status Sperre;;;
+1286;LightManager 2;2034;LM 2: Sommer aktiv;;;
+1287;LightManager 2;2035;LM 2: Umgebungslicht (Lux);;;
+1288;LightManager 2;2036;LM 2: Tag/Nacht;;;
+1289;LightManager 2;2037;LM 2: Adaptive Helligkeit aktiv;;;
+1290;LightManager 2;2038;LM 2: Status-Soll Kombi (Tunable White);;;
+1291;LightManager 2;2039;LM 2: Sperre Farbtemperatur;;;
+1292;LightManager 2;2040;LM 2: Sperre Helligkeit;;;
+1293;LightManager 2;2041;LM 2: Vorausschau Minuten;;;
+1294;LightManager 2;2042;LM 2: Vorausschau Farbtemperatur;;;
+1295;LightManager 2;2043;LM 2: Vorausschau Helligkeit;;;
+1296;LightManager 2;2044;LM 2: Tages-Fortschritt;;;
+1297;LightManager 2;2045;LM 2: Tagesphase;;;
+1298;LightManager 2;2046;LM 2: Externe Helligkeit (Prozent);;;
+1299;LightManager 2;2047;LM 2: Externe Helligkeit (Lux);;;
+1300;LightManager 2;2048;LM 2: Externe Farbtemperatur (Kelvin);;;
+1301;LightManager 2;2049;LM 2: Externe Farbtemperatur (Skalar);;;
+1302;LightManager 2;2050;reserved;;;
+1303;LightManager 2;2051;reserved;;;
+1304;LightManager 3;2052;LM 3: Status-Soll-Helligkeit;;;
+1305;LightManager 3;2053;LM 3: Status-Soll-Farbtemperatur;;;
+1306;LightManager 3;2054;LM 3: Sperre;;;
+1307;LightManager 3;2055;LM 3: Status Sperre;;;
+1308;LightManager 3;2056;LM 3: Sommer aktiv;;;
+1309;LightManager 3;2057;LM 3: Umgebungslicht (Lux);;;
+1310;LightManager 3;2058;LM 3: Tag/Nacht;;;
+1311;LightManager 3;2059;LM 3: Adaptive Helligkeit aktiv;;;
+1312;LightManager 3;2060;LM 3: Status-Soll Kombi (Tunable White);;;
+1313;LightManager 3;2061;LM 3: Sperre Farbtemperatur;;;
+1314;LightManager 3;2062;LM 3: Sperre Helligkeit;;;
+1315;LightManager 3;2063;LM 3: Vorausschau Minuten;;;
+1316;LightManager 3;2064;LM 3: Vorausschau Farbtemperatur;;;
+1317;LightManager 3;2065;LM 3: Vorausschau Helligkeit;;;
+1318;LightManager 3;2066;LM 3: Tages-Fortschritt;;;
+1319;LightManager 3;2067;LM 3: Tagesphase;;;
+1320;LightManager 3;2068;LM 3: Externe Helligkeit (Prozent);;;
+1321;LightManager 3;2069;LM 3: Externe Helligkeit (Lux);;;
+1322;LightManager 3;2070;LM 3: Externe Farbtemperatur (Kelvin);;;
+1323;LightManager 3;2071;LM 3: Externe Farbtemperatur (Skalar);;;
+1324;LightManager 3;2072;reserved;;;
+1325;LightManager 3;2073;reserved;;;
+1326;LightManager 4;2074;LM 4: Status-Soll-Helligkeit;;;
+1327;LightManager 4;2075;LM 4: Status-Soll-Farbtemperatur;;;
+1328;LightManager 4;2076;LM 4: Sperre;;;
+1329;LightManager 4;2077;LM 4: Status Sperre;;;
+1330;LightManager 4;2078;LM 4: Sommer aktiv;;;
+1331;LightManager 4;2079;LM 4: Umgebungslicht (Lux);;;
+1332;LightManager 4;2080;LM 4: Tag/Nacht;;;
+1333;LightManager 4;2081;LM 4: Adaptive Helligkeit aktiv;;;
+1334;LightManager 4;2082;LM 4: Status-Soll Kombi (Tunable White);;;
+1335;LightManager 4;2083;LM 4: Sperre Farbtemperatur;;;
+1336;LightManager 4;2084;LM 4: Sperre Helligkeit;;;
+1337;LightManager 4;2085;LM 4: Vorausschau Minuten;;;
+1338;LightManager 4;2086;LM 4: Vorausschau Farbtemperatur;;;
+1339;LightManager 4;2087;LM 4: Vorausschau Helligkeit;;;
+1340;LightManager 4;2088;LM 4: Tages-Fortschritt;;;
+1341;LightManager 4;2089;LM 4: Tagesphase;;;
+1342;LightManager 4;2090;LM 4: Externe Helligkeit (Prozent);;;
+1343;LightManager 4;2091;LM 4: Externe Helligkeit (Lux);;;
+1344;LightManager 4;2092;LM 4: Externe Farbtemperatur (Kelvin);;;
+1345;LightManager 4;2093;LM 4: Externe Farbtemperatur (Skalar);;;
+1346;LightManager 4;2094;reserved;;;
+1347;LightManager 4;2095;reserved;;;
+1348;LightManager 5;2096;LM 5: Status-Soll-Helligkeit;;;
+1349;LightManager 5;2097;LM 5: Status-Soll-Farbtemperatur;;;
+1350;LightManager 5;2098;LM 5: Sperre;;;
+1351;LightManager 5;2099;LM 5: Status Sperre;;;
+1352;LightManager 5;2100;LM 5: Sommer aktiv;;;
+1353;LightManager 5;2101;LM 5: Umgebungslicht (Lux);;;
+1354;LightManager 5;2102;LM 5: Tag/Nacht;;;
+1355;LightManager 5;2103;LM 5: Adaptive Helligkeit aktiv;;;
+1356;LightManager 5;2104;LM 5: Status-Soll Kombi (Tunable White);;;
+1357;LightManager 5;2105;LM 5: Sperre Farbtemperatur;;;
+1358;LightManager 5;2106;LM 5: Sperre Helligkeit;;;
+1359;LightManager 5;2107;LM 5: Vorausschau Minuten;;;
+1360;LightManager 5;2108;LM 5: Vorausschau Farbtemperatur;;;
+1361;LightManager 5;2109;LM 5: Vorausschau Helligkeit;;;
+1362;LightManager 5;2110;LM 5: Tages-Fortschritt;;;
+1363;LightManager 5;2111;LM 5: Tagesphase;;;
+1364;LightManager 5;2112;LM 5: Externe Helligkeit (Prozent);;;
+1365;LightManager 5;2113;LM 5: Externe Helligkeit (Lux);;;
+1366;LightManager 5;2114;LM 5: Externe Farbtemperatur (Kelvin);;;
+1367;LightManager 5;2115;LM 5: Externe Farbtemperatur (Skalar);;;
+1368;LightManager 5;2116;reserved;;;
+1369;LightManager 5;2117;reserved;;;
+1370;LightManager 6;2118;LM 6: Status-Soll-Helligkeit;;;
+1371;LightManager 6;2119;LM 6: Status-Soll-Farbtemperatur;;;
+1372;LightManager 6;2120;LM 6: Sperre;;;
+1373;LightManager 6;2121;LM 6: Status Sperre;;;
+1374;LightManager 6;2122;LM 6: Sommer aktiv;;;
+1375;LightManager 6;2123;LM 6: Umgebungslicht (Lux);;;
+1376;LightManager 6;2124;LM 6: Tag/Nacht;;;
+1377;LightManager 6;2125;LM 6: Adaptive Helligkeit aktiv;;;
+1378;LightManager 6;2126;LM 6: Status-Soll Kombi (Tunable White);;;
+1379;LightManager 6;2127;LM 6: Sperre Farbtemperatur;;;
+1380;LightManager 6;2128;LM 6: Sperre Helligkeit;;;
+1381;LightManager 6;2129;LM 6: Vorausschau Minuten;;;
+1382;LightManager 6;2130;LM 6: Vorausschau Farbtemperatur;;;
+1383;LightManager 6;2131;LM 6: Vorausschau Helligkeit;;;
+1384;LightManager 6;2132;LM 6: Tages-Fortschritt;;;
+1385;LightManager 6;2133;LM 6: Tagesphase;;;
+1386;LightManager 6;2134;LM 6: Externe Helligkeit (Prozent);;;
+1387;LightManager 6;2135;LM 6: Externe Helligkeit (Lux);;;
+1388;LightManager 6;2136;LM 6: Externe Farbtemperatur (Kelvin);;;
+1389;LightManager 6;2137;LM 6: Externe Farbtemperatur (Skalar);;;
+1390;LightManager 6;2138;reserved;;;
+1391;LightManager 6;2139;reserved;;;
+1392;LightManager 7;2140;LM 7: Status-Soll-Helligkeit;;;
+1393;LightManager 7;2141;LM 7: Status-Soll-Farbtemperatur;;;
+1394;LightManager 7;2142;LM 7: Sperre;;;
+1395;LightManager 7;2143;LM 7: Status Sperre;;;
+1396;LightManager 7;2144;LM 7: Sommer aktiv;;;
+1397;LightManager 7;2145;LM 7: Umgebungslicht (Lux);;;
+1398;LightManager 7;2146;LM 7: Tag/Nacht;;;
+1399;LightManager 7;2147;LM 7: Adaptive Helligkeit aktiv;;;
+1400;LightManager 7;2148;LM 7: Status-Soll Kombi (Tunable White);;;
+1401;LightManager 7;2149;LM 7: Sperre Farbtemperatur;;;
+1402;LightManager 7;2150;LM 7: Sperre Helligkeit;;;
+1403;LightManager 7;2151;LM 7: Vorausschau Minuten;;;
+1404;LightManager 7;2152;LM 7: Vorausschau Farbtemperatur;;;
+1405;LightManager 7;2153;LM 7: Vorausschau Helligkeit;;;
+1406;LightManager 7;2154;LM 7: Tages-Fortschritt;;;
+1407;LightManager 7;2155;LM 7: Tagesphase;;;
+1408;LightManager 7;2156;LM 7: Externe Helligkeit (Prozent);;;
+1409;LightManager 7;2157;LM 7: Externe Helligkeit (Lux);;;
+1410;LightManager 7;2158;LM 7: Externe Farbtemperatur (Kelvin);;;
+1411;LightManager 7;2159;LM 7: Externe Farbtemperatur (Skalar);;;
+1412;LightManager 7;2160;reserved;;;
+1413;LightManager 7;2161;reserved;;;
+1414;LightManager 8;2162;LM 8: Status-Soll-Helligkeit;;;
+1415;LightManager 8;2163;LM 8: Status-Soll-Farbtemperatur;;;
+1416;LightManager 8;2164;LM 8: Sperre;;;
+1417;LightManager 8;2165;LM 8: Status Sperre;;;
+1418;LightManager 8;2166;LM 8: Sommer aktiv;;;
+1419;LightManager 8;2167;LM 8: Umgebungslicht (Lux);;;
+1420;LightManager 8;2168;LM 8: Tag/Nacht;;;
+1421;LightManager 8;2169;LM 8: Adaptive Helligkeit aktiv;;;
+1422;LightManager 8;2170;LM 8: Status-Soll Kombi (Tunable White);;;
+1423;LightManager 8;2171;LM 8: Sperre Farbtemperatur;;;
+1424;LightManager 8;2172;LM 8: Sperre Helligkeit;;;
+1425;LightManager 8;2173;LM 8: Vorausschau Minuten;;;
+1426;LightManager 8;2174;LM 8: Vorausschau Farbtemperatur;;;
+1427;LightManager 8;2175;LM 8: Vorausschau Helligkeit;;;
+1428;LightManager 8;2176;LM 8: Tages-Fortschritt;;;
+1429;LightManager 8;2177;LM 8: Tagesphase;;;
+1430;LightManager 8;2178;LM 8: Externe Helligkeit (Prozent);;;
+1431;LightManager 8;2179;LM 8: Externe Helligkeit (Lux);;;
+1432;LightManager 8;2180;LM 8: Externe Farbtemperatur (Kelvin);;;
+1433;LightManager 8;2181;LM 8: Externe Farbtemperatur (Skalar);;;
+1434;LightManager 8;2182;reserved;;;
+1435;LightManager 8;2183;reserved;;;
+1436;LightManager 9;2184;LM 9: Status-Soll-Helligkeit;;;
+1437;LightManager 9;2185;LM 9: Status-Soll-Farbtemperatur;;;
+1438;LightManager 9;2186;LM 9: Sperre;;;
+1439;LightManager 9;2187;LM 9: Status Sperre;;;
+1440;LightManager 9;2188;LM 9: Sommer aktiv;;;
+1441;LightManager 9;2189;LM 9: Umgebungslicht (Lux);;;
+1442;LightManager 9;2190;LM 9: Tag/Nacht;;;
+1443;LightManager 9;2191;LM 9: Adaptive Helligkeit aktiv;;;
+1444;LightManager 9;2192;LM 9: Status-Soll Kombi (Tunable White);;;
+1445;LightManager 9;2193;LM 9: Sperre Farbtemperatur;;;
+1446;LightManager 9;2194;LM 9: Sperre Helligkeit;;;
+1447;LightManager 9;2195;LM 9: Vorausschau Minuten;;;
+1448;LightManager 9;2196;LM 9: Vorausschau Farbtemperatur;;;
+1449;LightManager 9;2197;LM 9: Vorausschau Helligkeit;;;
+1450;LightManager 9;2198;LM 9: Tages-Fortschritt;;;
+1451;LightManager 9;2199;LM 9: Tagesphase;;;
+1452;LightManager 9;2200;LM 9: Externe Helligkeit (Prozent);;;
+1453;LightManager 9;2201;LM 9: Externe Helligkeit (Lux);;;
+1454;LightManager 9;2202;LM 9: Externe Farbtemperatur (Kelvin);;;
+1455;LightManager 9;2203;LM 9: Externe Farbtemperatur (Skalar);;;
+1456;LightManager 9;2204;reserved;;;
+1457;LightManager 9;2205;reserved;;;
+1458;LightManager 10;2206;LM 10: Status-Soll-Helligkeit;;;
+1459;LightManager 10;2207;LM 10: Status-Soll-Farbtemperatur;;;
+1460;LightManager 10;2208;LM 10: Sperre;;;
+1461;LightManager 10;2209;LM 10: Status Sperre;;;
+1462;LightManager 10;2210;LM 10: Sommer aktiv;;;
+1463;LightManager 10;2211;LM 10: Umgebungslicht (Lux);;;
+1464;LightManager 10;2212;LM 10: Tag/Nacht;;;
+1465;LightManager 10;2213;LM 10: Adaptive Helligkeit aktiv;;;
+1466;LightManager 10;2214;LM 10: Status-Soll Kombi (Tunable White);;;
+1467;LightManager 10;2215;LM 10: Sperre Farbtemperatur;;;
+1468;LightManager 10;2216;LM 10: Sperre Helligkeit;;;
+1469;LightManager 10;2217;LM 10: Vorausschau Minuten;;;
+1470;LightManager 10;2218;LM 10: Vorausschau Farbtemperatur;;;
+1471;LightManager 10;2219;LM 10: Vorausschau Helligkeit;;;
+1472;LightManager 10;2220;LM 10: Tages-Fortschritt;;;
+1473;LightManager 10;2221;LM 10: Tagesphase;;;
+1474;LightManager 10;2222;LM 10: Externe Helligkeit (Prozent);;;
+1475;LightManager 10;2223;LM 10: Externe Helligkeit (Lux);;;
+1476;LightManager 10;2224;LM 10: Externe Farbtemperatur (Kelvin);;;
+1477;LightManager 10;2225;LM 10: Externe Farbtemperatur (Skalar);;;
+1478;LightManager 10;2226;reserved;;;
+1479;LightManager 10;2227;reserved;;;
+1480;LightManager 11;2228;LM 11: Status-Soll-Helligkeit;;;
+1481;LightManager 11;2229;LM 11: Status-Soll-Farbtemperatur;;;
+1482;LightManager 11;2230;LM 11: Sperre;;;
+1483;LightManager 11;2231;LM 11: Status Sperre;;;
+1484;LightManager 11;2232;LM 11: Sommer aktiv;;;
+1485;LightManager 11;2233;LM 11: Umgebungslicht (Lux);;;
+1486;LightManager 11;2234;LM 11: Tag/Nacht;;;
+1487;LightManager 11;2235;LM 11: Adaptive Helligkeit aktiv;;;
+1488;LightManager 11;2236;LM 11: Status-Soll Kombi (Tunable White);;;
+1489;LightManager 11;2237;LM 11: Sperre Farbtemperatur;;;
+1490;LightManager 11;2238;LM 11: Sperre Helligkeit;;;
+1491;LightManager 11;2239;LM 11: Vorausschau Minuten;;;
+1492;LightManager 11;2240;LM 11: Vorausschau Farbtemperatur;;;
+1493;LightManager 11;2241;LM 11: Vorausschau Helligkeit;;;
+1494;LightManager 11;2242;LM 11: Tages-Fortschritt;;;
+1495;LightManager 11;2243;LM 11: Tagesphase;;;
+1496;LightManager 11;2244;LM 11: Externe Helligkeit (Prozent);;;
+1497;LightManager 11;2245;LM 11: Externe Helligkeit (Lux);;;
+1498;LightManager 11;2246;LM 11: Externe Farbtemperatur (Kelvin);;;
+1499;LightManager 11;2247;LM 11: Externe Farbtemperatur (Skalar);;;
+1500;LightManager 11;2248;reserved;;;
+1501;LightManager 11;2249;reserved;;;
+1502;LightManager 12;2250;LM 12: Status-Soll-Helligkeit;;;
+1503;LightManager 12;2251;LM 12: Status-Soll-Farbtemperatur;;;
+1504;LightManager 12;2252;LM 12: Sperre;;;
+1505;LightManager 12;2253;LM 12: Status Sperre;;;
+1506;LightManager 12;2254;LM 12: Sommer aktiv;;;
+1507;LightManager 12;2255;LM 12: Umgebungslicht (Lux);;;
+1508;LightManager 12;2256;LM 12: Tag/Nacht;;;
+1509;LightManager 12;2257;LM 12: Adaptive Helligkeit aktiv;;;
+1510;LightManager 12;2258;LM 12: Status-Soll Kombi (Tunable White);;;
+1511;LightManager 12;2259;LM 12: Sperre Farbtemperatur;;;
+1512;LightManager 12;2260;LM 12: Sperre Helligkeit;;;
+1513;LightManager 12;2261;LM 12: Vorausschau Minuten;;;
+1514;LightManager 12;2262;LM 12: Vorausschau Farbtemperatur;;;
+1515;LightManager 12;2263;LM 12: Vorausschau Helligkeit;;;
+1516;LightManager 12;2264;LM 12: Tages-Fortschritt;;;
+1517;LightManager 12;2265;LM 12: Tagesphase;;;
+1518;LightManager 12;2266;LM 12: Externe Helligkeit (Prozent);;;
+1519;LightManager 12;2267;LM 12: Externe Helligkeit (Lux);;;
+1520;LightManager 12;2268;LM 12: Externe Farbtemperatur (Kelvin);;;
+1521;LightManager 12;2269;LM 12: Externe Farbtemperatur (Skalar);;;
+1522;LightManager 12;2270;reserved;;;
+1523;LightManager 12;2271;reserved;;;
+1524;LightManager 13;2272;LM 13: Status-Soll-Helligkeit;;;
+1525;LightManager 13;2273;LM 13: Status-Soll-Farbtemperatur;;;
+1526;LightManager 13;2274;LM 13: Sperre;;;
+1527;LightManager 13;2275;LM 13: Status Sperre;;;
+1528;LightManager 13;2276;LM 13: Sommer aktiv;;;
+1529;LightManager 13;2277;LM 13: Umgebungslicht (Lux);;;
+1530;LightManager 13;2278;LM 13: Tag/Nacht;;;
+1531;LightManager 13;2279;LM 13: Adaptive Helligkeit aktiv;;;
+1532;LightManager 13;2280;LM 13: Status-Soll Kombi (Tunable White);;;
+1533;LightManager 13;2281;LM 13: Sperre Farbtemperatur;;;
+1534;LightManager 13;2282;LM 13: Sperre Helligkeit;;;
+1535;LightManager 13;2283;LM 13: Vorausschau Minuten;;;
+1536;LightManager 13;2284;LM 13: Vorausschau Farbtemperatur;;;
+1537;LightManager 13;2285;LM 13: Vorausschau Helligkeit;;;
+1538;LightManager 13;2286;LM 13: Tages-Fortschritt;;;
+1539;LightManager 13;2287;LM 13: Tagesphase;;;
+1540;LightManager 13;2288;LM 13: Externe Helligkeit (Prozent);;;
+1541;LightManager 13;2289;LM 13: Externe Helligkeit (Lux);;;
+1542;LightManager 13;2290;LM 13: Externe Farbtemperatur (Kelvin);;;
+1543;LightManager 13;2291;LM 13: Externe Farbtemperatur (Skalar);;;
+1544;LightManager 13;2292;reserved;;;
+1545;LightManager 13;2293;reserved;;;
+1546;LightManager 14;2294;LM 14: Status-Soll-Helligkeit;;;
+1547;LightManager 14;2295;LM 14: Status-Soll-Farbtemperatur;;;
+1548;LightManager 14;2296;LM 14: Sperre;;;
+1549;LightManager 14;2297;LM 14: Status Sperre;;;
+1550;LightManager 14;2298;LM 14: Sommer aktiv;;;
+1551;LightManager 14;2299;LM 14: Umgebungslicht (Lux);;;
+1552;LightManager 14;2300;LM 14: Tag/Nacht;;;
+1553;LightManager 14;2301;LM 14: Adaptive Helligkeit aktiv;;;
+1554;LightManager 14;2302;LM 14: Status-Soll Kombi (Tunable White);;;
+1555;LightManager 14;2303;LM 14: Sperre Farbtemperatur;;;
+1556;LightManager 14;2304;LM 14: Sperre Helligkeit;;;
+1557;LightManager 14;2305;LM 14: Vorausschau Minuten;;;
+1558;LightManager 14;2306;LM 14: Vorausschau Farbtemperatur;;;
+1559;LightManager 14;2307;LM 14: Vorausschau Helligkeit;;;
+1560;LightManager 14;2308;LM 14: Tages-Fortschritt;;;
+1561;LightManager 14;2309;LM 14: Tagesphase;;;
+1562;LightManager 14;2310;LM 14: Externe Helligkeit (Prozent);;;
+1563;LightManager 14;2311;LM 14: Externe Helligkeit (Lux);;;
+1564;LightManager 14;2312;LM 14: Externe Farbtemperatur (Kelvin);;;
+1565;LightManager 14;2313;LM 14: Externe Farbtemperatur (Skalar);;;
+1566;LightManager 14;2314;reserved;;;
+1567;LightManager 14;2315;reserved;;;
+1568;LightManager 15;2316;LM 15: Status-Soll-Helligkeit;;;
+1569;LightManager 15;2317;LM 15: Status-Soll-Farbtemperatur;;;
+1570;LightManager 15;2318;LM 15: Sperre;;;
+1571;LightManager 15;2319;LM 15: Status Sperre;;;
+1572;LightManager 15;2320;LM 15: Sommer aktiv;;;
+1573;LightManager 15;2321;LM 15: Umgebungslicht (Lux);;;
+1574;LightManager 15;2322;LM 15: Tag/Nacht;;;
+1575;LightManager 15;2323;LM 15: Adaptive Helligkeit aktiv;;;
+1576;LightManager 15;2324;LM 15: Status-Soll Kombi (Tunable White);;;
+1577;LightManager 15;2325;LM 15: Sperre Farbtemperatur;;;
+1578;LightManager 15;2326;LM 15: Sperre Helligkeit;;;
+1579;LightManager 15;2327;LM 15: Vorausschau Minuten;;;
+1580;LightManager 15;2328;LM 15: Vorausschau Farbtemperatur;;;
+1581;LightManager 15;2329;LM 15: Vorausschau Helligkeit;;;
+1582;LightManager 15;2330;LM 15: Tages-Fortschritt;;;
+1583;LightManager 15;2331;LM 15: Tagesphase;;;
+1584;LightManager 15;2332;LM 15: Externe Helligkeit (Prozent);;;
+1585;LightManager 15;2333;LM 15: Externe Helligkeit (Lux);;;
+1586;LightManager 15;2334;LM 15: Externe Farbtemperatur (Kelvin);;;
+1587;LightManager 15;2335;LM 15: Externe Farbtemperatur (Skalar);;;
+1588;LightManager 15;2336;reserved;;;
+1589;LightManager 15;2337;reserved;;;
+1590;LightManager 16;2338;LM 16: Status-Soll-Helligkeit;;;
+1591;LightManager 16;2339;LM 16: Status-Soll-Farbtemperatur;;;
+1592;LightManager 16;2340;LM 16: Sperre;;;
+1593;LightManager 16;2341;LM 16: Status Sperre;;;
+1594;LightManager 16;2342;LM 16: Sommer aktiv;;;
+1595;LightManager 16;2343;LM 16: Umgebungslicht (Lux);;;
+1596;LightManager 16;2344;LM 16: Tag/Nacht;;;
+1597;LightManager 16;2345;LM 16: Adaptive Helligkeit aktiv;;;
+1598;LightManager 16;2346;LM 16: Status-Soll Kombi (Tunable White);;;
+1599;LightManager 16;2347;LM 16: Sperre Farbtemperatur;;;
+1600;LightManager 16;2348;LM 16: Sperre Helligkeit;;;
+1601;LightManager 16;2349;LM 16: Vorausschau Minuten;;;
+1602;LightManager 16;2350;LM 16: Vorausschau Farbtemperatur;;;
+1603;LightManager 16;2351;LM 16: Vorausschau Helligkeit;;;
+1604;LightManager 16;2352;LM 16: Tages-Fortschritt;;;
+1605;LightManager 16;2353;LM 16: Tagesphase;;;
+1606;LightManager 16;2354;LM 16: Externe Helligkeit (Prozent);;;
+1607;LightManager 16;2355;LM 16: Externe Helligkeit (Lux);;;
+1608;LightManager 16;2356;LM 16: Externe Farbtemperatur (Kelvin);;;
+1609;LightManager 16;2357;LM 16: Externe Farbtemperatur (Skalar);;;
+1610;LightManager 16;2358;reserved;;;
+1611;LightManager 16;2359;reserved;;;
