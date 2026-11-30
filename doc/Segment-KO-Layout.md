@@ -37,7 +37,7 @@ The input-to-button link enumerations move with the binary-input objects. The In
 
 ## Verification (2026-11-29, build Dev 3.15 / Release 1.13, merged as Dev 4.6)
 
-- Dev and Release ETS generation and 16-segment layout checks pass, including all seven disabled/unreferenced reserves, module boundaries, DPTs and flags.
+- Dev and Release ETS generation and 16-segment layout checks pass, including all eight disabled/unreferenced reserves, module boundaries, DPTs and flags.
 - Production colour/EM classifier tests execute all 70 slots for segments 1, 2 and 16, plus following-module boundaries. Every remaining functional object's stable ID, DPT, flags, parameter definitions, references and visibility were compared with the preceding version and preserved.
 - The colour regression suite, moved BI/BTN range integration check, InputTest generator inheritance, parameter-layout checks and effect-output freshness check pass.
 - Release 1.13 firmware compilation/link checks cover UP1-GW-UART (RP2040), KNeoPix ESP32-S3 and QuinLED Dig-Quad ESP32/WROOM. The optional per-library size audit was bypassed for the final RP2040/ESP32 ELF checks because scanning old cached objects was unusually slow.
@@ -48,4 +48,4 @@ Unrelated pre-existing working-tree edits are excluded from the commit. Hardware
 ## Verification (2026-11-30, Dev 4.8)
 
 - KNeoPiX RP2350 and KNeoPiX S3 V1 (_TPWIFI) configured with Dev 4.8 and downloaded with ETS.
-- KNeoPiX RP2350: „Effektmanager pausiert" (662) reported 0/1/0 for stop, pause and resume on the bus.
+- KNeoPiX RP2350: „Effektmanager pausiert" (662) read 0 with the effect manager running, 1 after pause and 0 after resume.
