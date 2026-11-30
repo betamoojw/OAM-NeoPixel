@@ -1105,10 +1105,7 @@ bool NeoPixelBusModule::syncSegmentStatusItem(size_t segmentIndex, uint8_t item,
             const uint16_t sum = uint16_t(seg->getConfig().ww()) + seg->getConfig().cw();
             if (!kelvin && sum) kelvin = warm + (uint32_t(cool - warm) * seg->getConfig().cw() + sum / 2) / sum;
             if (!kelvin)
-            {
-                if (item == kSegCct) sent = writeStatus(KoNEO_CCTState, uint16_t(0), Dpt(7, 600), mode);
-                break; // percent retains the last valid target; Kelvin 0 invalidates the pair
-            }
+                break; // no white and no Kelvin target: Kelvin and percent keep their last valid value (DPT 7.600 has no "invalid")
             kelvin = std::max(warm, std::min(cool, kelvin));
             if (item == kSegCct)
                 sent = writeStatus(KoNEO_CCTState, kelvin, Dpt(7, 600), mode);
