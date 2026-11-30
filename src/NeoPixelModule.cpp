@@ -1070,6 +1070,12 @@ bool NeoPixelBusModule::syncSegmentStatusItem(size_t segmentIndex, uint8_t item,
             sent = writeStatus(KoNEO_EmRunState, cfg.emController.runState(), DPT_Value_1_Ucount, mode);
 #endif
             break;
+        case kSegEmPaused:
+#ifdef NEO_KoEmPaused
+            // 1-bit pause state for push buttons that toggle pause/resume (DPT 1.011)
+            sent = writeStatus(KoNEO_EmPaused, cfg.emController.runState() == 2, DPT_State, mode);
+#endif
+            break;
         case kSegSecondaryRgb:
             sent = writeStatus(knx.getGroupObject(NEO_KoCalcNumber(NEO_KoSecondaryRGBState)),
                                uint32_t(seg->getSecondaryColor() >> 8), DPT_Colour_RGB, mode);
@@ -1463,7 +1469,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
         if (emKoIndex == NEO_KoEmStart || emKoIndex == NEO_KoEmStatus || emKoIndex == NEO_KoEmStop ||
             emKoIndex == NEO_KoEmCueStatus || emKoIndex == NEO_KoEmCueSet || emKoIndex == NEO_KoEffectText ||
             emKoIndex == NEO_KoEffectTextStatus || emKoIndex == NEO_KoEffectTextAppend || emKoIndex == NEO_KoSyncChain ||
-            emKoIndex == NEO_KoEmPause || emKoIndex == NEO_KoEmRunState)
+            emKoIndex == NEO_KoEmPause || emKoIndex == NEO_KoEmRunState || emKoIndex == NEO_KoEmPaused)
         {
             // A locked segment ignores its EM CONTROL KOs — but NOT the internal Effektkette
             // SyncChain telegram (master->slave coordination): dropping sync for a locked slave
@@ -1484,7 +1490,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             // Own status telegrams come back through this handler; a master's SyncChain is its own output.
             bool statusKo = emKoIndex == NEO_KoEmStatus || emKoIndex == NEO_KoEmCueStatus;
     #ifdef NEO_KoEmRunState
-            statusKo = statusKo || emKoIndex == NEO_KoEmRunState;
+            statusKo = statusKo || emKoIndex == NEO_KoEmRunState || emKoIndex == NEO_KoEmPaused;
     #endif
     #ifdef NEO_KoEffectTextStatus
             statusKo = statusKo || emKoIndex == NEO_KoEffectTextStatus;
@@ -6815,7 +6821,7 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
     const int channel = NEO_KoCalcChannel(number);
     if (channel < 0) return false;
     const int item = (number - NEO_KoBlockOffset) % NEO_KoBlockSize;
-    if (item >= NEO_KoReserve1) return true; // disabled expansion slots never act as commands
+    if (item >= NEO_KoReserve2) return true; // disabled expansion slots never act as commands
     switch (item)
     {
         case NEO_KoCCTRel: case NEO_KoCCTPercent: case NEO_KoCCTPercentState:

@@ -15,11 +15,11 @@ int main() {
  const std::set<int> colour={NEO_KoCCTRel,NEO_KoCCTPercent,NEO_KoCCTPercentState,NEO_KoHueState,NEO_KoSaturationState,NEO_KoValueState,
   NEO_KoSecondaryRGB,NEO_KoSecondaryRGBState,NEO_KoSecondaryWW,NEO_KoSecondaryWWState,NEO_KoSecondaryCW,NEO_KoSecondaryCWState};
  const std::set<int> em={NEO_KoEmStart,NEO_KoEmStatus,NEO_KoEmStop,NEO_KoEmCueStatus,NEO_KoEmCueSet,NEO_KoEffectText,
-  NEO_KoEffectTextStatus,NEO_KoEffectTextAppend,NEO_KoSyncChain,NEO_KoEmPause,NEO_KoEmRunState};
+  NEO_KoEffectTextStatus,NEO_KoEffectTextAppend,NEO_KoSyncChain,NEO_KoEmPause,NEO_KoEmRunState,NEO_KoEmPaused};
  assert(NEO_KoBlockSize==70);
  for(int channel : {0,1,15}) for(int item=0;item<70;++item) {
   const uint16_t number=NEO_KoBlockOffset+channel*70+item;
-  assert(handlesColour(number)==bool(item>=NEO_KoReserve1 || colour.count(item)));
+  assert(handlesColour(number)==bool(item>=NEO_KoReserve2 || colour.count(item)));
   assert(handlesEm(item)==bool(em.count(item)));
  }
  for(uint16_t number : {0,400,599,1720,1999,2000,2400,2457}) assert(!handlesColour(number));

@@ -644,8 +644,8 @@
               <ComObject Id="%AID%_O-%TT%%CC%050" Number="%K60%" Name="%C%EmCueStatus"      Text="Aktive Cue"                 FunctionText="NeoPixel Segment %C%: Aktive Cue-Nummer"            ObjectSize="1 Byte"  DatapointType="DPST-5-10" WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Enabled"  TransmitFlag="Enabled"  CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
               <!-- Synchronization: command / relative control / feedback kept together. -->
               <ComObject Id="%AID%_O-%TT%%CC%055" Number="%K61%" Name="%C%SyncChain"        Text="Effektkette Sync"           FunctionText="NeoPixel Segment %C%: Effektkette Sync-Telegramm (intern)" ObjectSize="14 Bytes" DatapointType="DPST-16-1" WriteFlag="Enabled"  UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Enabled"  CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
-              <!-- Eight disabled, unreferenced slots reserve expansion within the 70-object stride. -->
-              <ComObject Id="%AID%_O-%TT%%CC%070" Number="%K62%" Name="%C%Reserve1" Text="Reserviert" FunctionText="Reserviert" ObjectSize="1 Bit" DatapointType="DPST-1-1" ReadFlag="Disabled" WriteFlag="Disabled" CommunicationFlag="Disabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
+              <!-- Effect manager pause state (slot 62, first former reserve); seven disabled, unreferenced slots reserve expansion within the 70-object stride. -->
+              <ComObject Id="%AID%_O-%TT%%CC%070" Number="%K62%" Name="%C%EmPaused"         Text="Effektmanager pausiert"     FunctionText="NeoPixel Segment %C%: 1 = pausiert, 0 = gestoppt oder laeuft" ObjectSize="1 Bit" DatapointType="DPST-1-11" WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Enabled"  TransmitFlag="Enabled"  CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
               <ComObject Id="%AID%_O-%TT%%CC%071" Number="%K63%" Name="%C%Reserve2" Text="Reserviert" FunctionText="Reserviert" ObjectSize="1 Bit" DatapointType="DPST-1-1" ReadFlag="Disabled" WriteFlag="Disabled" CommunicationFlag="Disabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
               <ComObject Id="%AID%_O-%TT%%CC%072" Number="%K64%" Name="%C%Reserve3" Text="Reserviert" FunctionText="Reserviert" ObjectSize="1 Bit" DatapointType="DPST-1-1" ReadFlag="Disabled" WriteFlag="Disabled" CommunicationFlag="Disabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
               <ComObject Id="%AID%_O-%TT%%CC%073" Number="%K65%" Name="%C%Reserve4" Text="Reserviert" FunctionText="Reserviert" ObjectSize="1 Bit" DatapointType="DPST-1-1" ReadFlag="Disabled" WriteFlag="Disabled" CommunicationFlag="Disabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
@@ -745,6 +745,7 @@
               <ComObjectRef Id="%AID%_O-%TT%%CC%055_R-%TT%%CC%05501" RefId="%AID%_O-%TT%%CC%055" Text="{{0:%C%}}: Effektkette Sync" TextParameterRefId="%AID%_P-%TT%%CC%000_R-%TT%%CC%00001"/>
               <ComObjectRef Id="%AID%_O-%TT%%CC%056_R-%TT%%CC%05601" RefId="%AID%_O-%TT%%CC%056" Text="{{0:%C%}}: EM Pause/Resume" TextParameterRefId="%AID%_P-%TT%%CC%000_R-%TT%%CC%00001"/>
               <ComObjectRef Id="%AID%_O-%TT%%CC%057_R-%TT%%CC%05701" RefId="%AID%_O-%TT%%CC%057" Text="{{0:%C%}}: EM Zustand" TextParameterRefId="%AID%_P-%TT%%CC%000_R-%TT%%CC%00001"/>
+              <ComObjectRef Id="%AID%_O-%TT%%CC%070_R-%TT%%CC%07001" RefId="%AID%_O-%TT%%CC%070" Text="{{0:%C%}}: EM pausiert" TextParameterRefId="%AID%_P-%TT%%CC%000_R-%TT%%CC%00001"/>
 
               <ComObjectRef Id="%AID%_O-%TT%%CC%058_R-%TT%%CC%05801" RefId="%AID%_O-%TT%%CC%058" Text="Segment %C% Farbtemperatur dimmen"/>
               <ComObjectRef Id="%AID%_O-%TT%%CC%059_R-%TT%%CC%05901" RefId="%AID%_O-%TT%%CC%059" Text="Segment %C% Sekundärfarbe RGB"/>
@@ -1251,6 +1252,7 @@
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%055_R-%TT%%CC%05501" />
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%056_R-%TT%%CC%05601" />
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%057_R-%TT%%CC%05701" />
+                    <ComObjectRefRef RefId="%AID%_O-%TT%%CC%070_R-%TT%%CC%07001" />
                     <!-- R -->
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%005_R-%TT%%CC%00501" />
                     <!-- G -->

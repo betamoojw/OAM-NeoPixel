@@ -19,19 +19,19 @@ def check(variant):
         if element.tag.endswith('}ComObject'):
             number, name = int(element.get('Number')), element.get('Name')
             assert number not in objects, (variant, number, objects.get(number), name)
-            if re.fullmatch(r"NEO_\d+Reserve[1-8]", name):
+            if re.fullmatch(r"NEO_\d+Reserve[2-8]", name):
                 reserved[name] = dict(element.attrib)
             objects[number] = name
             names[name] = number
             attributes[name] = dict(element.attrib)
         element.clear()
-    expected = ['SegmentPower', 'SegmentPowerState', 'Lock', 'SegmentBrightness', 'BriRel', 'SegmentBrightnessState', 'RGB', 'RGBRel', 'RGBState', 'R', 'RRel', 'G', 'GRel', 'B', 'BRel', 'RGBW', 'RGBWRel', 'RGBWState', 'W', 'WRel', 'WW', 'WWRel', 'CW', 'CWRel', 'CCT', 'CCTRel', 'CCTState', 'CCTPercent', 'CCTPercentState', 'HCLState', 'H', 'HRel', 'HueState', 'S', 'SRel', 'SaturationState', 'V', 'VRel', 'ValueState', 'SecondaryRGB', 'SecondaryRGBState', 'SecondaryWW', 'SecondaryWWState', 'SecondaryCW', 'SecondaryCWState', 'Scene', 'SceneState', 'Fx', 'FxRel', 'FxState', 'EffectText', 'EffectTextAppend', 'EffectTextStatus', 'EmStart', 'EmStatus', 'EmStop', 'EmPause', 'EmRunState', 'EmCueSet', 'CueRel', 'EmCueStatus', 'SyncChain']
+    expected = ['SegmentPower', 'SegmentPowerState', 'Lock', 'SegmentBrightness', 'BriRel', 'SegmentBrightnessState', 'RGB', 'RGBRel', 'RGBState', 'R', 'RRel', 'G', 'GRel', 'B', 'BRel', 'RGBW', 'RGBWRel', 'RGBWState', 'W', 'WRel', 'WW', 'WWRel', 'CW', 'CWRel', 'CCT', 'CCTRel', 'CCTState', 'CCTPercent', 'CCTPercentState', 'HCLState', 'H', 'HRel', 'HueState', 'S', 'SRel', 'SaturationState', 'V', 'VRel', 'ValueState', 'SecondaryRGB', 'SecondaryRGBState', 'SecondaryWW', 'SecondaryWWState', 'SecondaryCW', 'SecondaryCWState', 'Scene', 'SceneState', 'Fx', 'FxRel', 'FxState', 'EffectText', 'EffectTextAppend', 'EffectTextStatus', 'EmStart', 'EmStatus', 'EmStop', 'EmPause', 'EmRunState', 'EmCueSet', 'CueRel', 'EmCueStatus', 'SyncChain', 'EmPaused']
     for segment in range(1, 17):
         first = 600 + (segment - 1) * 70
         for offset, suffix in enumerate(expected):
             assert names[f'NEO_{segment}{suffix}'] == first + offset
         assert all(objects[n].startswith(f'NEO_{segment}') for n in range(first, first + 70))
-        for reserve in range(1, 9):
+        for reserve in range(2, 9):
             name = f'NEO_{segment}Reserve{reserve}'
             assert names[name] == first + 61 + reserve
             assert all(attributes[name][flag] == 'Disabled' for flag in

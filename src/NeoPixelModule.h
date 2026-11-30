@@ -676,6 +676,7 @@ class NeoPixelBusModule : public OpenKNX::Module
         kSegSaturation,
         kSegValue,
         kSegScene,
+        kSegEmPaused,
         kSegmentStatusCount
     };
     static constexpr uint8_t kStatusSegmentMax = 16;   ///< segment KO channels in the KO table (NEO_ChannelCount)
