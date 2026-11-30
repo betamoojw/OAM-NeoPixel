@@ -1932,8 +1932,6 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
 
                 // Always update primary color so running effects can use it immediately
                 {
-                    const EffectConfig& pcW = targetSegment->getConfig();
-                    const uint8_t r = pcW.r(), g = pcW.g(), b = pcW.b();
                     // A generic white command is neutral white on an RGBCCT strip (WW + CW)
                     applyWhiteLevel(channel, white);
                     logInfoP("Segment %d: Updated primary color (White=%d)", channel, white);
