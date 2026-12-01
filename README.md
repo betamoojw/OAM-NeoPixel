@@ -13,7 +13,7 @@ Whether you want a discreet indirect-lighting glow behind the TV, a circadian wh
 - **It just speaks KNX.** Every colour, every effect, every brightness step is a Group Object. Drop it into your ETS project, link your group addresses, done. Visualisations, push-buttons, logic, time schedules — if it talks KNX, it can drive your light.
 - **Colour, the way you think about it.** RGB, HSV, white channels, or true colour temperature in Kelvin — pick whatever fits the moment. 5-channel RGBCCT strips get real warm/cool white mixing, not a faked tint.
 - **Light that follows the day.** Built-in **Human Centric Lighting** shifts the white point from energising cool daylight to cosy warm evening light, driven by the sun's position or a simple schedule. Set it once and forget it.
-- **Effects that actually look good.** A library of **40+ effects** — from elegant (Rainbow, Breathing, Comet, Fire) to playful — including a whole suite of **2D matrix effects** for LED panels.
+- **Effects that actually look good.** A library of **34 effects** — from elegant (Rainbow, Breathing, Comet, Fire) to playful — including a whole suite of **2D matrix effects** for LED panels.
 - **Scenes at your fingertips.** Store complete looks per segment and recall them with a single KNX scene telegram (DPT 18.001).
 - **It remembers.** Colours, brightness, the active effect and scene are persisted to flash, so your light comes back exactly the way you left it after any power cycle.
 - **One controller, many zones.** Carve a single strip into up to 16 independently controlled segments — hallway, shelf and cove, each doing its own thing.
@@ -27,13 +27,13 @@ Direct RGB control, intuitive HSV selection, dedicated warm-white and cool-white
 Automatic, circadian-friendly white-light tuning — globally or per segment. On RGBCCT strips it mixes WW/CW directly for pure, flicker-free white; on RGB/RGBW strips it applies a Kelvin-accurate tint. Choose sun-position curves or time-based scheduling.
 
 ### A serious effect engine
-40+ built-in effects, assignable per segment with adjustable speed and intensity, plus **2D/3D matrix support**: declare a segment as a width × height (× depth) matrix, pick a wiring topology, and run native 2D effects like Fire 2D, Plasma Nebula, TRON, Starfield Warp, Matrix rain, UFO Swarm, animated scrolling text and a digital clock.
+34 built-in effects, assignable per segment with adjustable speed and intensity, plus **2D/3D matrix support**: declare a segment as a width × height (× depth) matrix, pick a wiring topology, and run native 2D effects like Fire 2D, Plasma Nebula, TRON, Starfield Warp, Matrix rain, UFO Swarm, animated scrolling text and a digital clock.
 
 ### Effektmanager & Effektkette
 Sequence effects into automated, timed light shows with the **Effektmanager** (cue-based playback with fades, looping and chaining) — and stretch a single effect seamlessly across **multiple KNX devices** with the **Effektkette** (distributed rendering): one master, many slaves, each painting its own section of one continuous virtual strip.
 
 ### Built for real installations
-Support for **28+ LED protocols** (WS2812B, SK6812, APA102, WS2805/WS2814 RGBCCT and many more), 12 colour orders, 11 fine-grained timing presets for clean signals over long cables, intelligent power limiting (up to 65 A budgeting with per-LED modelling), live power monitoring in mA / % / W, and up to 4 external relay outputs for switching strip power supplies.
+Support for **28+ LED protocols** (WS2812B, SK6812, APA102, WS2805/WS2814 RGBCCT and many more), 14 colour orders, 16 selectable bit rates (default: the timing profile of the LED chip), intelligent power limiting (up to 65 A budgeting with per-LED modelling), live power monitoring in mA / % / W, and up to 4 external relay outputs for switching strip power supplies.
 
 > **Looking under the hood?** The heavy lifting — hardware-accelerated, stateless effect rendering, geometry mapping and power management — lives in the reusable **[OFM-NeoPixel](lib/OFM-NeoPixel/README.md)** library. Dive in if you want the deep technical story, the C++ API, or to build your own effects.
 
@@ -98,7 +98,7 @@ That said, the firmware is **developed and tuned on the OpenKNXiao KNeoPiX** —
 
 ## Effects
 
-The firmware ships with a continuously growing library of **40+ effects**, and new ones are added regularly. Rather than memorising IDs, just browse the live, always-up-to-date list directly in **ETS** (the effect dropdown per segment) or on the device console with `neo effects` — the firmware is the single source of truth, so the catalogue you see there is never out of date.
+The firmware ships with a growing library of **34 effects**, and new ones are added regularly. Rather than memorising IDs, just browse the live, always-up-to-date list directly in **ETS** (the effect dropdown per segment) or on the device console with `neo effects` — the firmware is the single source of truth, so the catalogue you see there is never out of date.
 
 To give you a feel for what's on board, the effects fall into a few families:
 
@@ -129,7 +129,7 @@ cd OAM-NeoPixel
 ```
 
 ### 2. Configure PlatformIO
-Select your target hardware environment in `platformio.custom.ini`. The release workflow currently covers the following standard targets — the **OpenKNXiao KNeoPiX** environments lead the list because they are the firmware's reference platform and the smoothest place to start:
+Select your target hardware environment in `platformio.custom.ini`. The release workflow builds these standard targets (tested hardware) — the **OpenKNXiao KNeoPiX** environments lead the list because they are the firmware's reference platform and the smoothest place to start:
 
 | Environment | Hardware |
 |-------------|----------|
@@ -137,15 +137,23 @@ Select your target hardware environment in `platformio.custom.ini`. The release 
 | `release_OKNXHW_OPENKNXIAO_KNEOPIX_RP2040_V1` | OpenKNXiao KNeoPiX RP2040 |
 | `release_OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V1` | OpenKNXiao KNeoPiX ESP32S3 |
 | `release_OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V1_IP` | OpenKNXiao KNeoPiX ESP32S3 (KNX IP) |
+| `release_OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V1_TPWIFI` | OpenKNXiao KNeoPiX V1.4 ESP32S3 (KNX TP, WiFi for web server, setup AP and OTA) |
 | `release_OKNXHW_OPENKNXIAO_KNEOPIX_RP2350_V15` | OpenKNXiao KNeoPiX V1.5 RP2350 |
 | `release_OKNXHW_OPENKNXIAO_KNEOPIX_RP2040_V15` | OpenKNXiao KNeoPiX V1.5 RP2040 |
 | `release_OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V15` | OpenKNXiao KNeoPiX V1.5 ESP32S3 |
 | `release_OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V15_IP` | OpenKNXiao KNeoPiX V1.5 ESP32S3 (KNX IP) |
-| `release_OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V1_TPWIFI` | OpenKNXiao KNeoPiX V1.4 ESP32S3 (KNX TP, WiFi for web server, setup AP and OTA) |
 | `release_OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V15_TPWIFI` | OpenKNXiao KNeoPiX V1.5 ESP32S3 (KNX TP, WiFi for web server, setup AP and OTA) |
 | `release_OKNXHW_OPENKNXIAO_RP2040_MINI_V1` | OpenKNXiao Mini RP2040 |
 | `release_OKNXHW_OPENKNXIAO_RP2350_MINI_V1` | OpenKNXiao Mini RP2350 |
+| `release_OKNXHW_OPENKNXIAO_ESP32S3_MINI_V1` | OpenKNXiao Mini ESP32S3 |
 | `release_OKNXHW_UP1_GW_UART` | OpenKNX UP1 GW-UART |
+
+The full build (`pwsh scripts/Build-Release.ps1 -Full`) adds targets on hardware that is not yet tested: the ESP32-C3, -C5 and -C6 variants of KNeoPiX (V1 and V1.5) and Mini, and these third-party boards:
+
+| Environment | Hardware |
+|-------------|----------|
+| `release_GLEDOPTO_GL_C_017WL` | Gledopto GL-C-017WL ESP32 |
+| `release_GLEDOPTO_GL_C_620WL` | Gledopto GL-C-620WL ESP32 |
 | `release_GLEDOPTO_ESP32_WLED_DIGITAL_UP` | Gledopto GL-C-309WL ESP32 |
 | `release_QUINLED_DIG2GO` | QuinLED Dig2Go |
 | `release_QUINLED_DIG_UNO_V3_WIFI` | QuinLED Dig-Uno V3 WiFi |
@@ -178,7 +186,7 @@ The versioned Octa environments are separate from the legacy 4 MB targets. V2 an
 
 > **Hardware support:** Only the **OpenKNX** targets (KNeoPiX, Mini, UP1) are developed, tested and supported — the **KNeoPiX** is the reference platform. The **Gledopto** and **QuinLED** targets are built for convenience but are **untested and not officially supported by OpenKNX**: use them at your own risk — if they work, great; if not, there is no support. For a reliable result, use OpenKNX hardware.
 
-Additional full-build targets are available through `pwsh scripts/Build-Release.ps1 -Full`, including ESP32C3, ESP32C5 and ESP32C6 variants of the OpenKNXiao KNeoPiX (V1 and V1.5) and Mini families. KNeoPiX V1.5 differs from V1 only in the level shifter (SN74LV8T245 instead of TXS0108E) and has its own hardware ID.
+KNeoPiX V1.5 differs from V1 only in the level shifter (SN74LV8T245 instead of TXS0108E) and has its own hardware ID.
 
 ### 3. Build & Upload
 ```bash
@@ -202,7 +210,7 @@ of the last run and stops when that header belongs to the other variant. `pwsh s
 - **LED Type**: Select your LED protocol (WS2812B, APA102, etc.)
 - **LED Count**: Enter total number of addressable LEDs (max 16384)
 - **Color Order**: Match your LED's byte order (GRB for WS2812B, BGR for APA102, etc.)
-- **Timing Mode**: Start with AUTO; switch to SLOW_5PCT-SLOW_20PCT if LEDs flicker or don't respond
+- **Timing**: keep the default (the timing profile of the LED chip); choose a lower bit rate only if LEDs flicker or don't respond
 - **GPIO Configuration**: Set data pin, clock pin (for SPI), MOSI pin
 - **Power Limiting**: Configure mode (global, per-LED) and mA limits
 - **Starting point**: import one of the [example configurations](doc/examples/README-Beispielkonfigurationen.md) via ConfigTransfer, or generate your own with the [configurator](doc/examples/index.html)
@@ -216,11 +224,11 @@ of the last run and stops when that header belongs to the other variant. `pwsh s
 ### Strip Level
 | Parameter | Type | Range | Default | Description |
 |-----------|------|-------|---------|-------------|
-| LED Type | Enum | 0-31, 99 | 0 (WS2812B) | Addressable LED protocol |
-| Color Order | Enum | 0-11 | 0 (GRB) | Byte sequence for color channels |
+| LED Type | Enum | 0-26, 30, 31, 99 | 0 (WS2812B) | Addressable LED protocol |
+| Color Order | Enum | 0-13 | 0 (GRB) | Byte sequence for color channels |
 | LED Count | Int | 1-16384 | 30 | Total addressable LEDs |
 | Skip First LEDs | Int | 0-65535 | 0 | Offset before segment 0 starts |
-| Timing Mode | Enum | 0-10 | 0 (AUTO) | Signal timing optimization |
+| Timing | Enum | 0-15 | 0 (timing profile of the LED chip) | LED bit rate |
 | Power Limit Mode | Enum | 0-3 | 1 (Global) | Disabled / Global / Custom-Fixed / Custom-Per-LED |
 | Power Limit Global (mA) | Int | 0-65535 | 1000 | Global current limit |
 | Power Limit Per LED (mA) | Int | 0-70 | 60 | Per-LED current limit |
@@ -249,60 +257,23 @@ of the last run and stops when that header belongs to the other variant. `pwsh s
 | 401 | Power Status | 1.011 | Output | Power state feedback |
 | 402 | Brightness | 5.001 | Input | Global brightness 0-100% |
 | 403 | Brightness Status | 5.001 | Output | Brightness state feedback |
-| 404 | Current Total | 7.600 | Output | Total current consumption (mA) |
+| 404 | Current Total | 7.012 | Output | Total current consumption (mA) |
 | 405 | Load Total | 5.001 | Output | Total power load (%) |
 | 406 | Power Watts Total | 14.056 | Output | Total power consumption (W) |
 | 407 | HCL Global State | 7.600 | Output | HCL color temperature state (K) |
 | 408-411 | Relay 1-4 | 1.001 | Input | External relay control |
 | 412-415 | Relay 1-4 Status | 1.011 | Output | External relay state feedback |
 
-### Per-Segment KOs (Block Size 40)
-For segment N (1-indexed), base KO = 600 + (N-1) x 40:
+### Per-Segment KOs (70 slots per segment)
+Segment N (1-indexed) starts at KO 600 + (N-1) x 70; segment 1 occupies 600-669, segment 16 1650-1719. Each segment has 63 objects grouped by function (power and lock, brightness, RGB, RGBW, native white, colour temperature, H/S/V, secondary colour, scenes, effects, effect text, Effektmanager, synchronisation, "Effektmanager pausiert") and seven reserved slots (63-69). "RGB dimmen" uses DPT 254.600 and "RGBW dimmen" DPT 252.600; the combined HSV objects are gone. Every slot with name and DPT: [Segment KO layout](doc/Segment-KO-Layout.md); v0.3 to 1.0 number mapping: [doc/ko-migration-v0.3-to-1.0.csv](doc/ko-migration-v0.3-to-1.0.csv).
 
-| Offset | Name | DPT | Direction | Description |
-|--------|------|-----|-----------|-------------|
-| +0 | Power | 1.001 | Input | Segment on/off |
-| +1 | Power Status | 1.011 | Output | Power state feedback |
-| +2 | Brightness | 5.001 | Input | Brightness 0-100% |
-| +3 | Brightness Status | 5.001 | Output | Brightness feedback |
-| +4 | R | 5.010 | Input | Red channel (0-255) |
-| +5 | G | 5.010 | Input | Green channel (0-255) |
-| +6 | B | 5.010 | Input | Blue channel (0-255) |
-| +7 | W | 5.010 | Input | White channel (0-255) |
-| +8 | CCT | 7.600 | Input | Color temperature (Kelvin) |
-| +9 | CCT Status | 7.600 | Output | Color temperature feedback |
-| +10 | WW | 5.010 | Input | Warm White (0-255) |
-| +11 | CW | 5.010 | Input | Cool White (0-255) |
-| +12 | H | 5.003 | Input | Hue (0-360) |
-| +13 | S | 5.001 | Input | Saturation (0-100%) |
-| +14 | V | 5.001 | Input | Value (0-100%) |
-| +15 | Effect | 5.010 | Input | Effect ID |
-| +16 | Effect Status | 5.010 | Output | Active effect feedback |
-| +17 | Scene | 18.001 | Input | Scene recall/learn |
-| +18 | Scene Status | 18.001 | Output | Active scene feedback |
-| +19 | RGB | 232.600 | Input | RGB combined (3 bytes) |
-| +20 | RGB Status | 232.600 | Output | RGB feedback |
-| +21 | HSV | 232.600 | Input | HSV combined (3 bytes) |
-| +22 | HSV Status | 232.600 | Output | HSV feedback |
-| +23 | RGBW | 251.600 | Input | RGBW combined (6 bytes) |
-| +24 | RGBW Status | 251.600 | Output | RGBW feedback |
-| +25 | Brightness Rel | 3.007 | Input | Relative dimming |
-| +26-28 | R/G/B Rel | 3.007 | Input | Relative R/G/B |
-| +29 | W Rel | 3.007 | Input | Relative White |
-| +30 | WW Rel | 3.007 | Input | Relative Warm White |
-| +31 | CW Rel | 3.007 | Input | Relative Cool White |
-| +32-34 | H/S/V Rel | 3.007 | Input | Relative H/S/V |
-| +35 | Effect Rel | 3.007 | Input | Relative effect switch |
-| +36 | RGB Rel | 232.600 | Input | Relative RGB |
-| +37 | HSV Rel | 232.600 | Input | Relative HSV |
-| +38 | RGBW Rel | 251.600 | Input | Relative RGBW |
-| +39 | HCL State | 7.600 | Output | Segment HCL temperature (K) |
+LightManager objects start at 2002, binary inputs at 2400 and virtual buttons at 2410.
 
 ## State Persistence
 
 The firmware persists the following segment state to flash memory for seamless restoration after power cycles:
 - **Power state** (on/off)
-- **Colors** (R, G, B, WW, CW values)
+- **Colors** (R, G, B, WW, CW values) and the Kelvin target of a colour-temperature command
 - **Brightness** (0-100%)
 - **Effect** (if changed via KO at runtime)
 - **Active scene number**
@@ -323,7 +294,7 @@ If the effect was not changed via KO during runtime, the ETS-configured default 
 ### LEDs Don't Respond
 1. Verify GPIO pins match ETS configuration
 2. Check power supply (5V stable, sufficient current)
-3. Try **Timing Mode = AUTO_LEGACY** in ETS
+3. Keep **Timing** at its default (timing profile of the LED chip), or try a lower bit rate
 4. Inspect data cable for shorts or poor contacts
 5. Reduce cable length or add a level shifter (3.3V to 5V)
 
@@ -395,26 +366,29 @@ OpenKNX NeoPixel runs on a wide range of OpenKNX-compatible controllers. The **O
 
 ### Standard Release Targets
 
-- OpenKNXiao KNeoPiX RP2040 and RP2350
-- OpenKNXiao Mini RP2040 and RP2350
+- OpenKNXiao KNeoPiX V1 and V1.5: RP2040, RP2350 and ESP32S3 (ESP32S3 also as KNX IP and as KNX TP with WiFi)
+- OpenKNXiao Mini RP2040, RP2350 and ESP32S3
 - OpenKNX UP1 GW-UART
-- Gledopto GL-C-309WL ESP32
+
+### Additional Full-Build Targets (not yet tested hardware)
+
+- OpenKNXiao KNeoPiX V1 and V1.5 ESP32C3, ESP32C5 and ESP32C6
+- OpenKNXiao Mini ESP32C3, ESP32C5 and ESP32C6
+- Gledopto GL-C-309WL, GL-C-017WL and GL-C-620WL
 - QuinLED Dig2Go
-- QuinLED Dig-Uno V3 in WiFi, Ethernet and WiFi AE Plus variants
-- QuinLED Dig-Quad V3 in WiFi, Ethernet and WiFi AE Plus variants
+- QuinLED Dig-Uno V3 and Dig-Quad V3 in WiFi, Ethernet and WiFi AE Plus variants
 - QuinLED Dig-Uno V4 and Dig-Quad V4 in WiFi and Ethernet variants (8 MB flash, 2 MB PSRAM)
 - QuinLED Dig-Octa-32-8L in WiFi and Ethernet variants
 - QuinLED Dig-Octa-32-8L V2 and V4 in WiFi and Ethernet variants (16 MB flash)
 - QuinLED Dig-Next-2 (8 MB flash, 2 MB PSRAM)
 
-### Additional Full-Build Targets
-
-- OpenKNXiao KNeoPiX ESP32C3, ESP32C5, ESP32C6 and ESP32S3
-- OpenKNXiao Mini ESP32C3, ESP32C5, ESP32C6 and ESP32S3
-
 > **Note:** The GPIO pins for LED data and clock lines can be configured in ETS for many hardware profiles. This makes the firmware adaptable to additional ESP32, RP2040 and RP2350 based boards beyond the release targets listed above, provided the selected firmware and ETS hardware profile match.
 
 ## Changelog
+
+### 1.0.0
+
+- First release after 0.3.0: ETS Release 1.0 / Dev 4.9. Release notes, update steps and known limitations: [CHANGELOG.md](CHANGELOG.md). The update from 0.3.0 changes the object numbers and the flash layout; read "Before updating from v0.3" there first.
 
 ### 0.3.0
 
