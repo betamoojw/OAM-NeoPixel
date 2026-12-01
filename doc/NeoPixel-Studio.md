@@ -295,7 +295,7 @@ KNX schema/ETS tooling. TP/WiFi currently has a separate existing multicast link
 in the checked-out network/KNX dependencies.
 
 
-From Dev 3.12 / Release 1.10, primary white/mixed edits carry an explicit Kelvin target on RGBCCT output. Each physical output uses its own hardware endpoints. A durable Studio save retains the target for runtime restoration. The ETS startup-colour export stores native channel values. Scenes also store native channel values. With different hardware endpoints on duplicated outputs, recalling those native values uses the same WW/CW ratio on each output.
+Primary white/mixed edits carry an explicit Kelvin target on RGBCCT output. Each physical output uses its own hardware endpoints. A durable Studio save retains the target for runtime restoration. The ETS startup-colour export stores native channel values. Scenes also store native channel values. With different hardware endpoints on duplicated outputs, recalling those native values uses the same WW/CW ratio on each output.
 
 Flash extension version 3 appends a two-byte Kelvin target per segment. Versions 1 and 2 remain readable.
 

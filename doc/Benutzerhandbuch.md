@@ -39,26 +39,30 @@ Ergänzend zum Anwendungsfall-Katalog (`doc/Anwendungsfaelle-KNX.md`).
 | Helligkeit | 5.1 | Eingang | alle Segmente dimmen (Zentral) — **stoppt keine Show** |
 
 ### Segment-KOs
+Segment n beginnt bei KO 600 + 70 × (n − 1). Alle Plätze mit Nummer und DPT: [Segment-KO-Layout](Segment-KO-Layout.md).
+
 | ETS-Name | DPT | Richtung | Zweck |
 |---|---|---|---|
 | Segment Ein/Aus | 1.1 | Eingang | Schalten |
-| Segment Helligkeit | 5.1 | Eingang | Helligkeit absolut (0–100 %) |
-| Dimmen | 3.7 | Eingang | relativ heller/dunkler |
+| Sperre | 1.1 | Eingang | 1 = alle steuernden KOs dieses Segments sperren, 0 = frei |
+| Segmenthelligkeit | 5.1 | Eingang | Helligkeit absolut (0–100 %) |
+| Segmenthelligkeit dimmen | 3.7 | Eingang | relativ heller/dunkler |
 | RGB | 232.600 | Eingang | Farbe (3 Byte) |
-| RGBW | 251.600 | Eingang | Farbe + Weiß |
-| HSV | 232.600 | Eingang | Farbton/Sättigung/Helligkeit |
-| Rot / Grün / Blau / Weiß | 5.10 | Eingang | Einzelkanal 0–255 |
-| Warmweiß / Kaltweiß | 5.10 | Eingang | Tunable-White-Kanäle |
-| Farbtemperatur | 7.600 | Eingang | Kelvin (WWCW) |
-| …dimmen (Rot/Grün/Blau/Weiß/Warmweiß/Kaltweiß/Farbton/Sättigung/Helligkeit (Value)) | 3.7 | Eingang | Einzelkanal relativ |
-| RGB dimmen / HSV dimmen | 232.600 | Eingang | Farbe relativ |
-| RGBW dimmen | 251.600 | Eingang | Farbe + Weiß relativ |
-| Effekt | 5.10 | Eingang | Effekt wählen (Effektnummer 0–32); eine Nummer, die die Firmware nicht enthält, läuft als „Solid" |
+| RGB dimmen | 254.600 | Eingang | Farbe relativ, je Kanal mit Maske |
+| Rot / Grün / Blau | 5.10 | Eingang | Einzelkanal 0–255 |
+| RGBW | 251.600 | Eingang | Farbe + Weiß mit Gültigkeitsmaske |
+| RGBW dimmen | 252.600 | Eingang | Farbe + Weiß relativ, je Kanal mit Maske |
+| Weiß / Warmweiß / Kaltweiß | 5.10 | Eingang | Weißkanäle 0–255 |
+| Farbtemperatur | 7.600 | Eingang | Kelvin |
+| Farbtemperatur (%) | 5.1 | Eingang | 0 % = warm, 100 % = kalt |
+| Farbton (Hue) / Sättigung / RGB-Helligkeit (HSV Value) | 5.3 / 5.1 / 5.1 | Eingang | HSV-Anteile der RGB-Farbe |
+| …dimmen (Rot/Grün/Blau/Weiß/Warmweiß/Kaltweiß/Farbtemperatur/Farbton/Sättigung/RGB-Helligkeit) | 3.7 | Eingang | Einzelwert relativ |
+| Sekundärfarbe RGB / Sekundärfarbe Weiß / Warmweiß / Sekundärfarbe Kaltweiß | 232.600 / 5.10 / 5.10 | Eingang | zweite Effektfarbe |
+| Szenensteuerung | 18.1 | Eingang | Szene abrufen / speichern (Lern-Bit) |
+| Effekt | 5.10 | Eingang | Effekt wählen (Effektnummer 0–33); eine Nummer, die die Firmware nicht enthält, läuft als „Solid" |
 | Effekt schalten | 3.7 | Eingang | nächster/vorheriger Effekt (DPT 3.7: hoch=nächster, runter=vorheriger), überspringt nicht gebaute Effekte |
 | Cue +/- | 3.7 | Eingang | nächste/vorherige Cue des laufenden EM (ohne Auto-Timer-Sprung) |
-| Sperre | 1.1 | Eingang | 1 = alle steuernden KOs dieses Segments sperren, 0 = frei |
-| Szenensteuerung | 18.1 | Eingang | Szene abrufen / speichern (Lern-Bit) |
-| …Status (Ein/Aus, Helligkeit, RGB, HSV, RGBW, Effekt, Farbtemp., Szene) | je DPT | Ausgang | Rückmeldung für Visu |
+| …Status (Ein/Aus, Segmenthelligkeit, RGB, RGBW, Farbtemperatur, Farbtemperatur (%), RGB-Farbton, RGB-Sättigung, RGB-Helligkeit (HSV Value), Sekundärfarben, Effekt, Szene) | je DPT | Ausgang | Rückmeldung für Visu |
 | HCL Zustand | 7.600 | Ausgang | Farbtemperatur des Lichtmanagers für dieses Segment |
 | Effektkette Sync | 16.1 | intern | Multi-Device-Synchronisation |
 
@@ -74,6 +78,7 @@ Ergänzend zum Anwendungsfall-Katalog (`doc/Anwendungsfaelle-KNX.md`).
 | Effektmanager Status | 5.10 | Ausgang | welcher EM läuft (0 = keiner) |
 | Aktive Cue | 5.10 | Ausgang | aktuelle Cue-Nummer |
 | Effektmanager Zustand | 5.10 | Ausgang | 0 = gestoppt, 1 = läuft, 2 = pausiert |
+| Effektmanager pausiert | 1.11 | Ausgang | 1 = pausiert, 0 = gestoppt oder läuft |
 | Effekt-Text Status | 16.1 | Ausgang | aktueller Text |
 
 ---
@@ -83,20 +88,20 @@ Ergänzend zum Anwendungsfall-Katalog (`doc/Anwendungsfaelle-KNX.md`).
 Jedes Rezept: **Ziel → KO(s) → Verknüpfung → Ergebnis.**
 
 ### R1 · Licht ein/aus + dimmen (1 Taster)
-- KOs: **Segment Ein/Aus** (1.1), **Dimmen** (3.7).
-- Taster „Dimmen" (1-Tasten/2-Tasten): kurz → *Segment Ein/Aus*, lang → *Dimmen*.
+- KOs: **Segment Ein/Aus** (1.1), **Segmenthelligkeit dimmen** (3.7).
+- Taster „Dimmen" (1-Tasten/2-Tasten): kurz → *Segment Ein/Aus*, lang → *Segmenthelligkeit dimmen*.
 - Ergebnis: Streifen schaltet und dimmt wie ein KNX-Dimmaktor.
 
 ### R2 · Helligkeit auf festen Wert
-- KO: **Segment Helligkeit** (5.1).
-- Taster „Wert senden" (z. B. 50 %) oder Visu-Schieberegler → *Segment Helligkeit*.
+- KO: **Segmenthelligkeit** (5.1).
+- Taster „Wert senden" (z. B. 50 %) oder Visu-Schieberegler → *Segmenthelligkeit*.
 
 ### R3 · Farbe setzen
-- KO: **RGB** (232.600) oder **HSV**; für RGBW-Streifen **RGBW** (251.600).
+- KO: **RGB** (232.600) oder **Farbton / Sättigung / RGB-Helligkeit**; für RGBW-Streifen **RGBW** (251.600).
 - Visu-Farbrad → *RGB*. Für feste Farbe per Taster: **Szene** (R10) oder Logik mit festem RGB-Wert.
 
 ### R4 · Weiß / Tunable White (WWCW)
-- Nur Weiß (SK6812): **Weiß** (5.10) auf 255, RGB auf 0 → reines Weiß; **Segment Helligkeit** dimmt.
+- Nur Weiß (SK6812): **Weiß** (5.10) auf 255, RGB auf 0 → reines Weiß; **Segmenthelligkeit** dimmt.
 - Warm/Kalt (WWCW): **Farbtemperatur** (7.600, Kelvin) – ein Wert-Taster pro Stufe, oder Visu/Lichtmanager (R15).
 
 ### R5 · Einen bestimmten Effekt anwerfen
@@ -166,24 +171,24 @@ Jedes Rezept: **Ziel → KO(s) → Verknüpfung → Ergebnis.**
 
 ## 5 · Status-KOs für die Visualisierung
 Für Rückmeldungen die **…Status**-Objekte (Ausgang) verknüpfen: *Segment Ein/Aus Status*,
-*Segment Helligkeit Status*, *RGB/HSV/Farbtemperatur Status*, *Effekt Status*, *Szenensteuerung
-Status*, sowie **Effektmanager Status** (welcher EM), **Aktive Cue**, **Effektmanager Zustand**
-(0/1/2) und **Effekt-Text Status**.
+*Segmenthelligkeit Status*, *RGB/RGBW/Farbtemperatur Status*, *RGB-Farbton/RGB-Sättigung/RGB-Helligkeit (HSV Value) Status*, *Effekt Status*,
+*Szenensteuerung Status*, sowie **Effektmanager Status** (welcher EM), **Aktive Cue**, **Effektmanager Zustand**
+(0/1/2), **Effektmanager pausiert** und **Effekt-Text Status**. Eine laufende Dimm-Rampe meldet ihren Status höchstens einmal pro Sekunde und einmal am Ende.
 
 ---
 
 ## 6 · Tipps & Fallstricke
-- **Nur ein Farbmodell pro Segment verknüpfen** (RGB *oder* HSV *oder* Einzelkanäle), sonst überschreiben sich Telegramme.
+- **Nur ein Farbmodell pro Segment verknüpfen** (RGB *oder* Farbton/Sättigung/RGB-Helligkeit *oder* Einzelkanäle), sonst überschreiben sich Telegramme.
 - **EM vs. Direkt:** Während eine Show läuft, holt ein Farb-/Effekt-/Szenen-KO das Segment sofort unter direkte Kontrolle. **EM-Stop** = zurück zum manuellen Licht.
-- **Helligkeit + laufende Show:** Helligkeits-Telegramme (**Segment Helligkeit** / **Dimmen** *und* das globale **Helligkeit**) **dimmen** eine laufende Show, ohne sie zu stoppen. Nur **Farbe/Effekt/Szene** holen das Segment unter direkte Kontrolle.
+- **Helligkeit + laufende Show:** Helligkeits-Telegramme (**Segmenthelligkeit** / **Segmenthelligkeit dimmen** *und* das globale **Helligkeit**) **dimmen** eine laufende Show, ohne sie zu stoppen. Nur **Farbe/Effekt/Szene** holen das Segment unter direkte Kontrolle.
 - **Zentral schalten/dimmen:** entweder das geräte-globale **Alle LEDs** / **Helligkeit**, oder eine gemeinsame GA auf den Segment-KOs mehrerer Segmente.
 - **„Effekt schalten" (FxRel)** und **„Cue +/-"** steppen relativ (DPT 3.7) — ein Taster für nächster/vorheriger Effekt bzw. Cue. **„Sperre"** (DPT 1) blockt alle steuernden KOs des Segments.
 - **Nach ETS-Update:** siehe `doc/Applikationsbeschreibung.md`, „Hinweise zu Firmware- und ETS-Updates", und die Migrationshinweise in `CHANGELOG.md`.
 
 
-## RGB-CCT und Effektfarben ab Dev 3.12 / Release 1.10
+## RGB-CCT und Effektfarben
 
-Ab Dev 3.15 / Release 1.13 benötigt die Firmware eine passende ETS-Applikation und einen vollständigen Applikationsdownload. Jedes Segment belegt 70 Kommunikationsobjekte: 62 funktionale, nach Funktion sortierte Objekte und acht unsichtbare, deaktivierte Reserveplätze. Segment 1 belegt 600–669 (Reserve 662–669), Segment 2 belegt 670–739 (Reserve 732–739), Segment 16 belegt 1650–1719 (Reserve 1712–1719). Befehle, relatives Dimmen und Status stehen funktionsweise zusammen. Der Bereich 1720–1999 bleibt frei. Die LightManager-Einzelobjekte beginnen bei 2000, die Kanalobjekte bei 2008. BI verwendet 2400–2401, BTN 2410–2457. Nach dem vollständigen Download müssen Gruppenadress-Verknüpfungen und BI/BTN-Eingangszuordnungen geprüft und gegebenenfalls neu zugeordnet werden. [Layout und vollständige Migrationstabelle](Segment-KO-Layout.md).
+Die Firmware benötigt die passende ETS-Applikation und einen vollständigen Applikationsdownload. Jedes Segment belegt 70 Kommunikationsobjekte: 63 nach Funktion sortierte Objekte und sieben unsichtbare, deaktivierte Reserveplätze. Segment 1 belegt 600–669 (Reserve 663–669), Segment 2 belegt 670–739 (Reserve 733–739), Segment 16 belegt 1650–1719 (Reserve 1713–1719). Befehle, relatives Dimmen und Status stehen funktionsweise zusammen. Der Bereich 1720–1999 bleibt frei. Die LightManager-Einzelobjekte beginnen bei 2002, die Kanalobjekte bei 2008. BI verwendet 2400–2401, BTN 2410–2457. Nach dem vollständigen Download müssen Gruppenadress-Verknüpfungen und BI/BTN-Eingangszuordnungen geprüft und gegebenenfalls neu zugeordnet werden. [Layout und vollständige Migrationstabelle](Segment-KO-Layout.md).
 
 ### Farbtemperatur
 
@@ -195,7 +200,7 @@ Das neue KO „Farbtemperatur dimmen“ verwendet DPT 3.007. Erhöhen bedeutet k
 
 ### Wechsel von CCT zu RGB
 
-„RGB/HSV löscht Weißkanäle“ ist eine Option je Segment. Standardmäßig erhalten RGB- und einzelne H/S/V-Telegramme die Weißkanäle. Mit aktivierter Option löschen angenommene absolute und relative RGB-/H/S/V-Befehle WW, CW und das Kelvin-Ziel. Bei Dimmen wird einmal am Start gelöscht; reine Stop-Telegramme löschen nichts. RGBW folgt seiner Weiß-Gültigkeitsmaske. Kombinierte Legacy-HSV-Objekte sind ab Dev 3.15 / Release 1.13 entfernt.
+„RGB/HSV löscht Weißkanäle“ ist eine Option je Segment. Standardmäßig erhalten RGB- und einzelne H/S/V-Telegramme die Weißkanäle. Mit aktivierter Option löschen angenommene absolute und relative RGB-/H/S/V-Befehle WW, CW und das Kelvin-Ziel. Bei Dimmen wird einmal am Start gelöscht; reine Stop-Telegramme löschen nichts. RGBW folgt seiner Weiß-Gültigkeitsmaske. Kombinierte HSV-Objekte gibt es nicht mehr.
 
 Ein RGBW-Telegramm mit W = 0 setzt ebenfalls reines RGB. Ein gemeinsamer W-Wert größer null wird auf RGB-CCT ungefähr hälftig auf WW und CW verteilt.
 
@@ -214,9 +219,9 @@ Das bestehende RGB-KO steuert die Primärfarbe eines direkt laufenden Effekts. D
 Der Kelvin-Zielwert wird für die Wiederherstellung des direkten Zustands mitgespeichert. Speicherstände ohne Kelvin-Metadaten werden weiterhin über ihre gespeicherten Farbkanäle wiederhergestellt.
 
 
-## KNX-Farbsteuerung ab Dev 3.14 / Release 1.12
+## KNX-Farbsteuerung
 
-Segmenthelligkeit, RGB HSV Value und native Weißhelligkeit werden getrennt gesteuert. CCT-Prozentstatus und einzelne HSV-Statusobjekte verwenden die fünf bisherigen Reserveplätze. Relative RGB/RGBW-Telegramme benötigen die neuen Standard-DPTs und passende Firmware. Details, Masken, Statusgültigkeit, Gruppenadressbeispiele und Download-Hinweise: [Migration der KNX-Farbsteuerung](KNX-Color-Migration.md).
+Segmenthelligkeit, RGB HSV Value und native Weißhelligkeit werden getrennt gesteuert. Relative RGB/RGBW-Telegramme benötigen die neuen Standard-DPTs und passende Firmware. Details, Masken, Statusgültigkeit, Gruppenadressbeispiele und Download-Hinweise: [Migration der KNX-Farbsteuerung](KNX-Color-Migration.md).
 
 
-Ab Dev 3.15 / Release 1.13 sind die Segment-KOs nach Funktion sortiert. Jedes Segment belegt 70 Plätze einschließlich acht deaktivierter Reserven. Lichtmanager und Eingangsblöcke wurden nach hinten verschoben. Nummernbereiche und Migration: [Segment-KO-Layout](Segment-KO-Layout.md).
+Die Segment-KOs sind nach Funktion sortiert. Jedes Segment belegt 70 Plätze einschließlich sieben deaktivierter Reserven. Lichtmanager und Eingangsblöcke liegen dahinter (ab 2002 bzw. 2400). Nummernbereiche und Migration: [Segment-KO-Layout](Segment-KO-Layout.md).

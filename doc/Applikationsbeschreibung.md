@@ -17,7 +17,7 @@ Je nach eingesetzter Hardware stehen zusätzlich Netzwerkfunktionen, OTA-Update,
 * Steuerung von bis zu 8 physischen LED-Streifen
 * Bildung eines virtuellen LED-Streifens zur freien Anordnung der physischen Streifen
 * Bis zu 16 unabhängige Segmente
-* 33 Effekte (Nummern 0–32) für statische und dynamische Lichtbilder, davon 14 reine **2D-Matrix-Effekte** (Laufschrift 19 und 20–32, z. B. Uhr, Matrix, Tetris, Plasma Nebula, Starfield Warp; in der Auswahl „2D ·“) und 3, die auf Streifen und Matrix laufen (Cylon, Fire, Noise; „1D/2D ·“); welche davon eine Firmware enthält, hängt von der Hardware ab (siehe „Effekte je Hardware“)
+* 34 Effekte (Nummern 0–33) für statische und dynamische Lichtbilder, davon 14 reine **2D-Matrix-Effekte** (Laufschrift 19 und 20–32, z. B. Uhr, Matrix, Tetris, Plasma Nebula, Starfield Warp; in der Auswahl „2D ·“) und 3, die auf Streifen und Matrix laufen (Cylon, Fire, Noise; „1D/2D ·“); welche davon eine Firmware enthält, hängt von der Hardware ab (siehe „Effekte je Hardware“)
 * Konfiguration von Segmenten als 2D-Matrix (Breite × Höhe, Topologie) für matrixfähige Effekte
 * **Effektmanager**: Cue-basierte Lichtsequenzen mit Überblendung, Loop und Verkettung mehrerer Effektmanager
 * **Effektkette**: ein Effekt nahtlos über mehrere KNX-Geräte (ein Master, mehrere Slaves)
@@ -36,8 +36,12 @@ Die Applikation wird für mehrere Hardwarefamilien bereitgestellt.
 **Von OpenKNX unterstützte Hardware** (hier wird entwickelt und getestet):
 
 * OpenKNXiao KNeoPiX V1/V1.5 und OpenKNXiao Mini auf RP2040- und RP2350-Basis — Referenzplattform, hier läuft es am rundesten
-* OpenKNXiao KNeoPiX V1/V1.5 und OpenKNXiao Mini mit ESP32-S3, -C3, -C5 und -C6
+* OpenKNXiao KNeoPiX V1/V1.5 und OpenKNXiao Mini mit ESP32-S3
 * OpenKNX UP1 UART Gateway
+
+**Von OpenKNX gebaut, auf Hardware noch nicht getestet** (vollständiger Build):
+
+* OpenKNXiao KNeoPiX V1/V1.5 und OpenKNXiao Mini mit ESP32-C3, -C5 und -C6
 
 **Weitere Hardware ohne Support** (Drittanbieter):
 
@@ -286,9 +290,9 @@ Einmalige Änderungen beim „Aktualisieren“:
 Die Änderungen je Version und die Migrationshinweise stehen in [CHANGELOG.md](../CHANGELOG.md).
 
 
-## KNX-Farbsteuerung ab Dev 3.14 / Release 1.12
+## KNX-Farbsteuerung
 
-Segmenthelligkeit, RGB HSV Value und native Weißhelligkeit werden getrennt gesteuert. CCT-Prozentstatus und einzelne HSV-Statusobjekte verwenden die fünf bisherigen Reserveplätze. Relative RGB/RGBW-Telegramme benötigen die neuen Standard-DPTs und passende Firmware. Details, Masken, Statusgültigkeit, Gruppenadressbeispiele und Download-Hinweise: [Migration der KNX-Farbsteuerung](KNX-Color-Migration.md).
+Segmenthelligkeit, RGB HSV Value und native Weißhelligkeit werden getrennt gesteuert. Relative RGB/RGBW-Telegramme benötigen die neuen Standard-DPTs und passende Firmware. Details, Masken, Statusgültigkeit, Gruppenadressbeispiele und Download-Hinweise: [Migration der KNX-Farbsteuerung](KNX-Color-Migration.md).
 
 
-Ab Dev 3.15 / Release 1.13 sind die Segment-KOs nach Funktion sortiert. Jedes Segment belegt 70 Plätze einschließlich acht deaktivierter Reserven. Lichtmanager und Eingangsblöcke wurden nach hinten verschoben. Nummernbereiche und Migration: [Segment-KO-Layout](Segment-KO-Layout.md).
+Die Segment-KOs sind nach Funktion sortiert. Jedes Segment belegt 70 Plätze einschließlich sieben deaktivierter Reserven. Lichtmanager und Eingangsblöcke liegen dahinter (ab 2002 bzw. 2400). Nummernbereiche und Migration: [Segment-KO-Layout](Segment-KO-Layout.md).
