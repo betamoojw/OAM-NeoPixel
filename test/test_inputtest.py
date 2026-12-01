@@ -53,15 +53,11 @@ class InputTestIntegration(unittest.TestCase):
                 cls.audit_rows = list(csv.DictReader(file))
 
     def test_existing_parameter_locations_preserved(self):
-        # Dev 3.4 from origin/v1dev (157ee88), generated with the same dependencies.
-        # Exclude the appended Twinklefox aliases, BI/BTN parameters and their enable bits.
-        current = stored_parameters(self.app, exclude_name="Twinklefox")
-        old = {key: value for key, value in current.items()
-               if not key.split("-")[1].startswith(("24", "50"))
-               and key not in {"UP-0099824", "UP-0099850"}}
-        self.assertEqual(len(old), 69436)
-        digest = hashlib.sha256(json.dumps(sorted(old.items()), separators=(",", ":")).encode()).hexdigest()
-        self.assertEqual(digest, "7f2b249f5e6c9fb6f6e0d4999d27c3247c02dd51ed421b10ad44502e10c33882")
+        # Release 1.0 / Dev 4.9 layout (LightManager 0.5), generated with the pins in dependencies.txt; every stored parameter.
+        current = stored_parameters(self.app)
+        self.assertEqual(len(current), 71527)
+        digest = hashlib.sha256(json.dumps(sorted(current.items()), separators=(",", ":")).encode()).hexdigest()
+        self.assertEqual(digest, "824201a2a681bf4c526797f66ba37fd141faa88c54270a8610405db98eab9a21")
 
     def test_no_ko_collisions_and_prototype_ranges(self):
         objects = self.app.findall(".//k:ComObjectTable/k:ComObject", NS)
