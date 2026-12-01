@@ -1111,7 +1111,13 @@ bool NeoPixelBusModule::syncSegmentStatusItem(size_t segmentIndex, uint8_t item,
             const uint16_t sum = uint16_t(seg->getConfig().ww()) + seg->getConfig().cw();
             if (!kelvin && sum) kelvin = warm + (uint32_t(cool - warm) * seg->getConfig().cw() + sum / 2) / sum;
             if (!kelvin)
-                break; // no white and no Kelvin target: Kelvin and percent keep their last valid value (DPT 7.600 has no "invalid")
+            {
+                // No white and no Kelvin target: keep the last valid value. A never-written Kelvin status gets 0 K
+                // without a telegram (as the HCL status), so a read is answered after startup.
+                if (item == kSegCct && mode == StatusMode::Seed && !KoNEO_CCTState.initialized())
+                    KoNEO_CCTState.valueNoSend(uint16_t(0), Dpt(7, 600));
+                break;
+            }
             kelvin = std::max(warm, std::min(cool, kelvin));
             if (item == kSegCct)
                 sent = writeStatus(KoNEO_CCTState, kelvin, Dpt(7, 600), mode);
