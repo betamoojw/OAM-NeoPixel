@@ -4,10 +4,10 @@ Segmenthelligkeit skaliert alle Kanäle. HSV Value steuert ausschließlich RGB. 
 
 Die Option „RGB/HSV löscht Weißkanäle“ gilt für absolute und relative RGB-/HSV-Befehle. Stop-Telegramme löschen nichts. RGBW folgt seiner Gültigkeitsmaske; Studio-RGB behält die Weißkanäle.
 
-Dimmzeit: Sekunden für 0–100 %, Standard 3, gültig 1–60. Verlorener Stop: Sicherheitsende nach Dimmzeit + 2 Sekunden. RGB relativ benötigt DPT 254.600, RGBW relativ DPT 252.600. H/S/V verwenden einzelne Steuer- und Statusobjekte; kombinierte Legacy-HSV-Objekte sind ab Dev 3.15 / Release 1.13 entfernt.
+Dimmzeit: Sekunden für 0–100 %, Standard 3, gültig 1–60. Verlorener Stop: Sicherheitsende nach Dimmzeit + 2 Sekunden. RGB relativ benötigt DPT 254.600, RGBW relativ DPT 252.600. H/S/V verwenden einzelne Steuer- und Statusobjekte; kombinierte HSV-Objekte gibt es nicht mehr.
 
-CCT-Prozent: 0 % = warm, 100 % = kalt. Kelvin 0 kennzeichnet unbekannte CCT; dann wird kein neuer Prozentwert gesendet. Der Prozent-Lesewert behält den letzten gültigen Sollwert. Ein nichtleerer nativer Weißmix liefert einen logischen Sollwert, keine optische Messung. HCL-Status ist getrennt.
+CCT-Prozent: 0 % = warm, 100 % = kalt. Ohne Weißanteil und ohne Kelvin-Ziel ist die Farbtemperatur unbekannt: Kelvin- und Prozent-Status senden dann nichts und behalten ihren letzten gültigen Wert. Nach einem Neustart ohne Farbtemperatur meldet der Kelvin-Status beim Lesen 0 K. Ein nichtleerer nativer Weißmix liefert einen logischen Sollwert, keine optische Messung. HCL-Status ist getrennt.
 
-Nach Wechsel auf Dev 3.14 / Release 1.12: passende Firmware und vollständiger ETS-Applikationsdownload, Gruppenadressen und Sender-DPTs prüfen und gegebenenfalls neu verknüpfen.
+Nach dem Update von v0.3: passende Firmware und vollständiger Download der Applikation, Gruppenadressen und Sender-DPTs prüfen und gegebenenfalls neu verknüpfen.
 
-Ab Dev 3.15 / Release 1.13: KOs je Segment nach Funktion sortiert, 70 Plätze mit acht deaktivierten Reserven. Segmentbasis 600 + 70 × (Segmentnummer − 1); Lichtmanager ab 2000, Eingänge/Taster ab 2400. Passende Firmware und vollständiger ETS-Download erforderlich.
+KOs je Segment nach Funktion sortiert, 70 Plätze: 63 Objekte und sieben deaktivierte Reserven (Plätze 63-69). Segmentbasis 600 + 70 × (Segmentnummer − 1); Lichtmanager ab 2002, Binäreingänge ab 2400, virtuelle Taster ab 2410.

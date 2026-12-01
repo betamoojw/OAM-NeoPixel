@@ -2012,7 +2012,7 @@
             <ParameterBlock Id="%AID%_PB-nnnn" Name="Basic" Text="Allgemein" Icon="cog-outline" HelpContext="NEO-NeoPixel">
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="OpenKNX NeoPixel &#8212; die professionelle LED-Engine für KNX" UIHint="Headline" Icon="neopixel_color" />
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Ein Streifen. Eine Matrix. Tausende Pixel. Volle KNX-Kontrolle über jeden einzelnen." />
-                <ParameterSeparator Id="%AID%_PS-nnn" Text="Über 40 Effekte, echte 2D-Animationen, Laufschrift und Szenen. Farbsteuerung für RGB, RGBW und RGBCCT, pixelgenau und in Echtzeit." />
+                <ParameterSeparator Id="%AID%_PS-nnn" Text="34 Effekte, echte 2D-Animationen, Laufschrift und Szenen. Farbsteuerung für RGB, RGBW und RGBCCT, pixelgenau und in Echtzeit." />
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Effektmanager mit Cue-Sequenzen, Human Centric Lighting und intelligente Strombegrenzung. Schaltbare Relais inklusive. Skaliert vom einzelnen Akzent bis zur ganzen Matrix-Wand." />
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Unterstützt nahezu alle gängigen LED-Chips: WS2812(B), WS2813/14/15, SK6812, SK9822, APA102, TM1814, UCS890x u.v.m. NeoPixel&#169; ist ein eingetragenes Markenzeichen der Adafruit Industries." />
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Version: %NEO_ProductVersion%" />
