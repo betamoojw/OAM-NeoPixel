@@ -4,7 +4,7 @@
 
 First public release after `v0.3` (2026-06-21, ETS Release 0.3 / Dev 0.4). ETS products: **Release 1.0** (`NeoPixel-Release`,
 application number 0) and **Dev 4.9** (`NeoPixel-Dev`, application number 1, with the developer views). The Release builds 1.0 made before this release and 1.1-1.13
-were internal test builds and never published. This section sums up everything since `v0.3`; the sections below list the
+were internal test builds and not released. This section sums up everything since `v0.3`; the sections below list the
 single development steps.
 
 **Before updating from v0.3**
