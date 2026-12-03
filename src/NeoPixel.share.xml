@@ -1401,6 +1401,8 @@
               <Parameter Id="%AID%_P-%TT%00418" Name="TopoPicDepthTile" ParameterType="%AID%_PT-TopoPicDepthTile" Text="" Access="Read" Value="" />
               <Parameter Id="%AID%_P-%TT%00419" Name="ChainPicMaster" ParameterType="%AID%_PT-ChainPicMaster" Text="" Access="Read" Value="" />
               <Parameter Id="%AID%_P-%TT%00420" Name="ChainPicSlave"  ParameterType="%AID%_PT-ChainPicSlave"  Text="" Access="Read" Value="" />
+              <!-- NeoPixel Studio import/compare in the segment page: 0 on hardware without Studio (HardwareManifest.xml Fix StudioOff) -->
+              <Parameter Id="%AID%_P-%TT%00421" Name="StudioAvailable" ParameterType="%AID%_PT-CheckBox" Text="NeoPixel Studio verfügbar" Access="None" Value="1" />
               <Parameter Id="%AID%_P-%TT%00000" Name="TriggerName" ParameterType="%AID%_PT-Text40Byte" Text="Beschreibung" Value="" />
               <!-- HCL / LightManager Parameters -->
               <Union SizeInBit="160">
@@ -1648,6 +1650,7 @@
               <ParameterRef Id="%AID%_P-%TT%00418_R-%TT%0041801" RefId="%AID%_P-%TT%00418" />
               <ParameterRef Id="%AID%_P-%TT%00419_R-%TT%0041901" RefId="%AID%_P-%TT%00419" />
               <ParameterRef Id="%AID%_P-%TT%00420_R-%TT%0042001" RefId="%AID%_P-%TT%00420" />
+              <ParameterRef Id="%AID%_P-%TT%00421_R-%TT%0042101" RefId="%AID%_P-%TT%00421" />
               <ParameterRef Id="%AID%_P-%TT%00000_R-%TT%0000001" RefId="%AID%_P-%TT%00000" />
               <!-- LightManager Parameter References -->
               <ParameterRef Id="%AID%_UP-%TT%00001_R-%TT%0000101" RefId="%AID%_UP-%TT%00001" />

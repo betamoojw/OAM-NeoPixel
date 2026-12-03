@@ -164,7 +164,8 @@ otherwise the ETS scenes apply.
 A filesystem invalidation marker prevents stale
 snapshots from being reused. A changed segment parameter hash also rejects old imports.
 
-On the segment's main ETS page, below Beschreibung:
+On the segment's main ETS page, below Beschreibung (only when a firmware of the selected device has NeoPixel Studio,
+i.e. web server with network; hidden on e.g. KNeoPiX RP2040/RP2350):
 
 1. **Gespeicherte Studio-Werte in ETS übernehmen** imports the last explicit Save:
    primary/secondary colours, brightness, effect, parameters, all scene data/count

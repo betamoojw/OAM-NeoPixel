@@ -26,6 +26,9 @@
   <Capability name="No2D" text="ohne 2D-Effekte" expr="defined(NEOPIXEL_DISABLE_2D)" merge="all" feature="2D-Effekte" featureInvert="true" />
   <!-- WiFi in the firmware (env build flag): the WiFi settings (NETW) are offered only there -->
   <Capability name="Wifi" text="WLAN" expr="defined(KNX_IP_WIFI)" feature="WLAN" featureNote="immer ein, KNX über IP" featureNoteWhen="KnxIp" />
+  <!-- NeoPixel Studio (web server with network, the condition of NeoPixelModule::processFunctionProperty 0x20) in some env of
+       the board: the Studio import/compare buttons of the segment page are offered only there (<Fix name="StudioOff">) -->
+  <Capability name="Studio" text="NeoPixel Studio" expr="defined(OPENKNX_WEBSERVER) &amp;&amp; (defined(KNX_IP_LAN) || defined(KNX_IP_WIFI))" />
   <!-- KNX over IP (mask 0x57B0) in every env of the board; in the device query: this firmware runs KNX over IP -->
   <Capability name="KnxIp" text="KNX über IP" expr="MASK_VERSION == 0x57B0" merge="all" feature="KNX" featureOn="IP" featureOff="TP" />
   <!-- relays offered in ETS (query="false": not part of the device query): relay r <= HW_RELAY_COUNT of the board header is
@@ -257,6 +260,9 @@
          others and while not selected no Assign (own value, default on). Block Fix_NetOff in the
          hardware page of the product XMLs -->
     <Fix name="NetOff" capability="!Network" ref="%AID%_UP-0099811_R-009981101" value="0" show="assign" />
+    <!-- "NeoPixel Studio verfügbar" (NEO_StudioAvailable, no memory, default 1): 0 on boards without Studio, which hides the Studio
+         buttons of every segment; while not selected no Assign (buttons shown). Block Fix_StudioOff in the hardware page -->
+    <Fix name="StudioOff" capability="!Studio" ref="%AID%_P-4000421_R-400042101" value="0" show="assign" />
   </Fixes>
 
   <!-- page "Info LEDs" of OGM-Common per device (OGM-HardwareConfig <PartRows>): copy of InfoLed.part.xml in which row "Info <n>"

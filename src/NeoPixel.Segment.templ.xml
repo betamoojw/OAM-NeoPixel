@@ -786,12 +786,17 @@
                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Segment-Einstellungen" UIHint="Headline" />
                     <!-- Segment Name -->
                     <ParameterRefRef RefId="%AID%_P-%TT%%CC%000_R-%TT%%CC%00001" IndentLevel="1" HelpContext="%DOC%" /> 
-                    <ParameterSeparator Id="%AID%_PS-nnn" Text="NeoPixel Studio: Import und Vergleich" UIHint="Headline"/>
-                    <Button Id="%AID%_B-%TT%%CC%920" Text="Gespeicherte Studio-Werte in ETS übernehmen" Name="ImportStudioSettings" EventHandler="NEO_importStudioSettings" EventHandlerParameters="{ &quot;segment&quot;:%C% }" EventHandlerOnline="ConnectionOriented"/>
-                    <Button Id="%AID%_B-%TT%%CC%921" Text="ETS mit aktuellen Gerätewerten vergleichen" Name="CompareStudioSettings" EventHandler="NEO_compareStudioSettings" EventHandlerParameters="{ &quot;segment&quot;:%C% }" EventHandlerOnline="ConnectionOriented"/>
-                    <!-- ETS limits each Text attribute to 255 characters. -->
-                    <ParameterSeparator Id="%AID%_PS-nnn" Text="Gilt nur für dieses Segment und die gemeinsamen LED-Streifendaten. Importiert Farben, Helligkeit, Effekt, alle Effektparameter, Szenen und LED-Konfiguration. Anschließend die ETS-Applikation laden."/>
-                    <ParameterSeparator Id="%AID%_PS-nnn" Text="Der Vergleich zeigt die Anzahl geprüfter Werte und alle Abweichungen mit ETS- und Gerätewerten. Vollständige Liste: ETS-Protokoll. Der Vergleich ändert keine ETS-Werte. Live-Ein/Aus und LED-Tests ändern das ETS-Startverhalten nicht."/>
+                    <!-- Studio readback (FP 158/10, 0x20) exists only in firmware with web server and network -->
+                    <choose ParamRefId="%AID%_P-%TT%00421_R-%TT%0042101">
+                      <when test="1">
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="NeoPixel Studio: Import und Vergleich" UIHint="Headline"/>
+                        <Button Id="%AID%_B-%TT%%CC%920" Text="Gespeicherte Studio-Werte in ETS übernehmen" Name="ImportStudioSettings" EventHandler="NEO_importStudioSettings" EventHandlerParameters="{ &quot;segment&quot;:%C% }" EventHandlerOnline="ConnectionOriented"/>
+                        <Button Id="%AID%_B-%TT%%CC%921" Text="ETS mit aktuellen Gerätewerten vergleichen" Name="CompareStudioSettings" EventHandler="NEO_compareStudioSettings" EventHandlerParameters="{ &quot;segment&quot;:%C% }" EventHandlerOnline="ConnectionOriented"/>
+                        <!-- ETS limits each Text attribute to 255 characters. -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Gilt nur für dieses Segment und die gemeinsamen LED-Streifendaten. Importiert Farben, Helligkeit, Effekt, alle Effektparameter, Szenen und LED-Konfiguration. Anschließend die ETS-Applikation laden."/>
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Der Vergleich zeigt die Anzahl geprüfter Werte und alle Abweichungen mit ETS- und Gerätewerten. Vollständige Liste: ETS-Protokoll. Der Vergleich ändert keine ETS-Werte. Live-Ein/Aus und LED-Tests ändern das ETS-Startverhalten nicht."/>
+                      </when>
+                    </choose>
                     <!-- ===== Sub node "Aufbau": topology + LED range + display ===== -->
                     <ParameterBlock Id="%AID%_PB-nnn" Name="SegAufbau" Text="Aufbau" Icon="neo_aufbau" HelpContext="NEO-NeoPixel" ShowInComObjectTree="true">
                     <!-- Topology (1D / 2D matrix) - first, it decides 1D/2D/3D -->
