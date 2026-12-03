@@ -1,4 +1,4 @@
-# Segment KO layout — Dev 4.9 / Release 1.0
+# Segment KO layout — Dev 4.10 / Release 1.0
 
 Each segment has **70 slots: 63 functional objects + seven disabled future slots**. Segment n starts at **600 + 70 × (n−1)**. Segment 1 occupies 600–669; segment 16 occupies 1650–1719. The three legacy combined HSV objects and their handlers have been removed. The other object IDs, symbolic names, DPTs, flags and parameter locations remain unchanged; individual H/S/V control and feedback remain available.
 
@@ -29,7 +29,7 @@ Commands, relative controls and feedback are adjacent within each function. Seco
 | Binary input allocation | 2400–2409 (objects 2400–2401) | 2000–2009 |
 | Virtual buttons | 2410–2457 | 2010–2057 |
 
-This is an ETS breaking change. Use matching Dev 4.9 / Release 1.0 firmware and application, perform a full application download and verify/relink group addresses for moved objects. Stable XML IDs assist ETS project migration, but do not guarantee that every existing link will migrate correctly. The replacement-version range stays available; physical ETS migration still needs acceptance.
+This is an ETS breaking change. Use matching Dev 4.10 / Release 1.0 firmware and application, perform a full application download and verify/relink group addresses for moved objects. Stable XML IDs assist ETS project migration, but do not guarantee that every existing link will migrate correctly. The replacement-version range stays available; physical ETS migration still needs acceptance.
 
 The input-to-button link enumerations move with the binary-input objects. The InputTest application inherits the new layout from Dev. No LED output or KNX bus is programmed by this change.
 

@@ -53,7 +53,7 @@ class InputTestIntegration(unittest.TestCase):
                 cls.audit_rows = list(csv.DictReader(file))
 
     def test_existing_parameter_locations_preserved(self):
-        # Release 1.0 / Dev 4.9 layout (LightManager 0.5), generated with the pins in dependencies.txt; every stored parameter.
+        # Release 1.0 / Dev 4.10 layout (LightManager 0.5.1), generated with the pins in dependencies.txt; every stored parameter.
         current = stored_parameters(self.app)
         self.assertEqual(len(current), 71527)
         digest = hashlib.sha256(json.dumps(sorted(current.items()), separators=(",", ":")).encode()).hexdigest()

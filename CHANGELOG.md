@@ -1,9 +1,9 @@
 # Changes
 
-## Release 1.0 / Dev 4.9
+## Release 1.0 / Dev 4.10
 
 First public release after `v0.3` (2026-06-21, ETS Release 0.3 / Dev 0.4). ETS products: **Release 1.0** (`NeoPixel-Release`,
-application number 0) and **Dev 4.9** (`NeoPixel-Dev`, application number 1, with the developer views). The Release builds 1.0 made before this release and 1.1-1.13
+application number 0) and **Dev 4.10** (`NeoPixel-Dev`, application number 1, with the developer views). The Release builds 1.0 made before this release and 1.1-1.13
 were internal test builds and not released. This section sums up everything since `v0.3`; the sections below list the
 single development steps.
 
@@ -12,7 +12,7 @@ single development steps.
 The parameter layout, the object numbers and the flash layout changed: update the firmware, import the new knxprod, update
 the device in ETS and download it completely.
 
-* ETS: update the device with „Aktualisieren", not „Applikationsprogramm ändern" (only the update takes the parameter values over). Release 1.0 replaces versions down to 0.1, so on a device on Release 0.3 the update takes the values over, except the ones listed below. Dev 4.9 replaces versions down to 0.14 only: a device on the Dev 0.4 of `v0.3` gets „Applikationsprogramm ändern", which resets every parameter and drops every link; configure it again
+* ETS: update the device with „Aktualisieren", not „Applikationsprogramm ändern" (only the update takes the parameter values over). Release 1.0 replaces versions down to 0.1, so on a device on Release 0.3 the update takes the values over, except the ones listed below. Dev 4.10 replaces versions down to 0.14 only: a device on the Dev 0.4 of `v0.3` gets „Applikationsprogramm ändern", which resets every parameter and drops every link; configure it again
 * ETS: a project with one of the internal test builds Release 1.1-1.13 cannot be updated to 1.0 (lower version): use „Applikationsprogramm ändern" and configure the device again. Internal builds 1.0 made before this release have the same application ID and version as this release with other content: delete them from the ETS catalog and from every project that uses them before importing this release
 * RP2040/RP2350 (KNeoPiX, OpenKNXiao Mini, UP1 UART Gateway): the KNX region moved to `0x0E0000` and the filesystem grew; after the firmware update the device needs the ETS download, „Letzter Zustand" and the filesystem content are gone
 * ESP32 (every target): `knx` moves to `0x290000` and grows from 64 to 100 KB, `nvs` stays at `0x2C0000` (the WiFi credentials are kept). OTA never rewrites the partition table: flash over USB with the factory image, then download with ETS
@@ -89,7 +89,7 @@ the device in ETS and download it completely.
 * File transfer: delta firmware update (`.okd`) on RP2040/RP2350 and the 8 MB ESP32 targets, gzip images on ESP32, access protection with password, transfers resume after a stall; a large file no longer reboots the device
 * Web (ESP32 IP firmware): web server with overview page, browser console and live values
 * Logic: RND function, user formulas precompiled at startup, invertible internal lock input; cyclic sending on one signal only (ON or OFF) is always stopped
-* LightManager 0.5: channel selection with „Suspendiert" in the channel head; HCL colour temperatures from 1000 to 20000 K (ETS before: 2000-6500 K; the NeoPixel output limits them to the strip's warm/cold range and to 2000-9000 K for RGB); setpoint brightness in 0.01 % steps (decimal number in ETS, same parameter IDs), „Verlauf" under „Übergang zwischen Stützpunkten" linear (default) or adapted to perception, object K20 status brightness in 0.01 % (DPT 8.010) per channel; a brightness above 0 is never sent as 0 on K00, K08 and K13
+* LightManager 0.5.1: channel selection with „Suspendiert" in the channel head; HCL colour temperatures from 1000 to 20000 K (ETS before: 2000-6500 K; the NeoPixel output limits them to the strip's warm/cold range and to 2000-9000 K for RGB); setpoint brightness in 0.01 % steps (decimal number in ETS, same parameter IDs), „Verlauf" under „Übergang zwischen Stützpunkten" linear (default) or adapted to perception, object K20 status brightness in 0.01 % (DPT 8.010) per channel; a brightness above 0 is never sent as 0 on K00, K08 and K13; the slew rates default to 0 (off) on a newly inserted device
 * Release package: `oknx` replaces `ftc-cli` (`setpa`, `ga read/write`, group monitor with names, knxOTA assistant, delta images, web console); `Prepare-Firmware.ps1` builds a full, gzip or delta image; the OTA upload refuses a firmware of another chip
 * ESP32: pioarduino 55.03.312-1 (Arduino 3.3.12, ESP-IDF 5.5.5); building needs PlatformIO Core 6.2.0
 
@@ -111,8 +111,9 @@ the device in ETS and download it completely.
 * LPD6803 / P9813 on ESP32: the ESP32 SPI driver has no packing for them yet, the strip stays dark
 * Examples (`doc/examples`) are made for Dev 1.2 / Release 0.12 and not updated: the object numbers and the cue settings changed, and their device line (`NEOHW`) can no longer be imported (select the device by hand)
 
-## Dev 3.13 - 4.9: development steps
+## Dev 3.13 - 4.10: development steps
 
+* Dev 4.10: LightManager 0.5.1 (OFM-LightManager): the default of the slew rates is 0 (off) instead of 10 K/min and 20 %/min. A newly inserted device gets 0; „Aktualisieren“ takes the values of an existing device over (also 10 and 20), set them to 0 by hand if wanted (not measured in ETS).
 * Dev 4.9: LightManager HCL colour temperatures from 1000 to 20000 K (OFM-LightManager): setpoints and scalar 0/255 in ETS before 2000-6500 K, external colour temperature and mix in the firmware before 1500-10000 K; existing values stay valid. The NeoPixel output still limits HCL to the warm/cold range of the strip (white channels) and to 2000-9000 K (RGB).
 * Dev 4.9: LightManager 0.5 (OFM-LightManager): setpoint brightness as a float in 0.01 % steps, a setpoint takes 17 instead of 14 bytes and a channel 1000 instead of 879; the parameter memory grows from 44 900 to 46 836 bytes and every parameter behind the LightManager moves, object numbers stay. New channel parameters „Verlauf" (under „Übergang zwischen Stützpunkten", default „Linear") and „Helligkeit zusätzlich in 0,01-%-Schritten senden (DPT 8.010)" (K20, default off). Migration: „Aktualisieren" and a complete download; firmware and application must match.
 * Dev 4.9: `dependencies.txt` lists the library commits this release is built with.

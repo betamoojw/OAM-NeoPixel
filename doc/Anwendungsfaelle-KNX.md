@@ -2,7 +2,7 @@
 
 Adressierbare LED-Streifen (WS2812B, SK6812 RGBW, WWCW, APA102 …) über KNX. Dieses Dokument listet die
 Anwendungsfälle, zeigt je Fall die Wege (welches KO, welcher Mechanismus) und das Beispiel in `doc/examples/`, das
-ihn zeigt. Stand: Release 1.0 / Dev 4.9 (die Beispiele in `doc/examples/` sind noch für Dev 1.2 / Release 0.12).
+ihn zeigt. Stand: Release 1.0 / Dev 4.10 (die Beispiele in `doc/examples/` sind noch für Dev 1.2 / Release 0.12).
 
 Schritt-für-Schritt-Anleitungen mit den ETS-Namen der KOs: `doc/Benutzerhandbuch.md`. Parameter und Funktionen der
 Applikation: `doc/Applikationsbeschreibung.md`. Offene Lücken: `doc/TODO.md`, Punkt „Lücken aus den Beispielen und dem

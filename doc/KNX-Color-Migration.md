@@ -1,6 +1,6 @@
 # KNX colour control — DPTs and semantics
 
-Object numbers of Release 1.0 / Dev 4.9: [70-slot segment layout and KO mapping](Segment-KO-Layout.md). The combined HSV objects are removed; individual H/S/V control remains. The 65-slot numbers below belong to an internal development step (Dev 3.14) and do not apply to Release 1.0; the DPTs and semantics do.
+Object numbers of Release 1.0 / Dev 4.10: [70-slot segment layout and KO mapping](Segment-KO-Layout.md). The combined HSV objects are removed; individual H/S/V control remains. The 65-slot numbers below belong to an internal development step (Dev 3.14) and do not apply to Release 1.0; the DPTs and semantics do.
 
 Use matching firmware and ETS application, then perform a full application download. Recheck group-address links; remove and relink addresses where ETS retains an incompatible DPT. The replacement-version range remains available for ETS project migration; it does not make old telegram formats compatible. Actual ETS upgrade/download behaviour requires tester acceptance.
 
