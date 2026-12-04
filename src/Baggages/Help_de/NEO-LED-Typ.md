@@ -6,7 +6,7 @@ Wählen Sie den passenden LED-Typ für Ihren LED-Streifen aus. Verschiedene LED-
 
 - **WS2812/WS2812B**: Standard RGB LEDs (800kHz)
 - **WS2815**: 12V RGB LEDs mit Backup-Datenleitung
-- **SK6812**: RGB/RGBW LEDs mit verbesserter Farbqualität
+- **SK6812**: RGB/RGBW LEDs mit verbesserter Farbqualität. Die Farbordnung entscheidet: ohne Weiß (z. B. GRB) 3 Kanäle mit den Bitzeiten des WS2812B, mit Weiß (z. B. GRBW) 4 Kanäle
 - **APA102/SK9822**: SPI-basierte LEDs mit separater Clock-Leitung
 - **WS2814 (RGBW, 4ch)**: Vier Kanäle mit eigenem WS2814-Timing. Die Voreinstellung RGBW kann passend zum Streifen geändert werden, bei BTF-FCOB gegebenenfalls auf WRGB. Der Eintrag SK6812/WS2814 (RGBW) verwendet das bisherige SK6812-Timing.
 - **WS2805**: RGBCCT (5-Kanal) LEDs

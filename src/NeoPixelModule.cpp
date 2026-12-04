@@ -3717,7 +3717,7 @@ void NeoPixelBusModule::configureFromETS(bool physicalOnly)
         _channelIndex = i;
 
         const uint8_t ledTypeParam = (uint8_t)ParamNEOSTRIP_NEOLEDType;
-        const LedProtocol proto = StripConfiguration::mapProtocol(ledTypeParam);
+        LedProtocol proto = StripConfiguration::mapProtocol(ledTypeParam);
 
         // Get color order from ETS setting for all protocols
         ColorOrder order = StripConfiguration::mapColorOrder((uint8_t)ParamNEOSTRIP_NEOColourOrder);
@@ -3725,6 +3725,10 @@ void NeoPixelBusModule::configureFromETS(bool physicalOnly)
         // example ships W first. Without this ETS always overwrites it.
         if (order == ColorOrder::NONE)
             order = ProtocolHelper::getColorOrder(proto);
+        // Type "SK6812" with an order without white is the 3-channel SK6812: WS2812B has its bit timing and sends 3 bytes
+        // per LED; the SK6812 protocol always sends 4. With a white order it stays the RGBW SK6812.
+        if (ledTypeParam == 4 && !ProtocolHelper::hasWhiteChannel(order))
+            proto = LedProtocol::WS2812B;
         const uint8_t ledType = (uint8_t)ParamNEOSTRIP_NEOLEDType;
         const uint8_t dataGpio = (uint8_t)ParamNEOSTRIP_NEODataGPIO;
         const uint16_t pixels = configuredStripLength(_channelIndex);
