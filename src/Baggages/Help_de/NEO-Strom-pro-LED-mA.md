@@ -15,11 +15,11 @@ Global: der Stromverbrauch einer einzelnen LED, wenn alle ihre Kanäle auf 255 s
 
 **Wirkung des globalen Werts:**
 
-- Er ist die Grundlage der Strommessung in allen Modi, auch bei „Fester Wert (mA)“ und bei global „Deaktiviert“ für Streifen mit eigener Grenze; angezeigt wird er in der ETS nur bei „Pro LED (automatisch)“.
+- Er ist die Grundlage der Strommessung in allen Modi, auch bei „Fester Wert (mA)“ und bei global „Deaktiviert“ für Streifen mit eigener Grenze; darum ist er in jedem Modus einstellbar.
 - Bei „Pro LED (automatisch)“ ist er für Streifen mit „Global verwenden“ zusätzlich die Grenze: LED-Anzahl × Wert (bei 0 keine Grenze).
 
 **Wirkung am Streifen („Pro LED“):**
 
-- Der Wert legt nur die Grenze dieses Streifens fest: LED-Anzahl × Wert (bei 0 keine Grenze). Gemessen wird weiterhin mit dem globalen Wert, auch wenn er in der ETS ausgeblendet ist.
+- Der Wert legt nur die Grenze dieses Streifens fest: LED-Anzahl × Wert (bei 0 keine Grenze). Gemessen wird weiterhin mit dem globalen Wert.
 
 Ein höherer Wert rechnet mehr Strom bzw. setzt eine höhere Grenze; ein höherer Messwert lässt die Begrenzung früher greifen.

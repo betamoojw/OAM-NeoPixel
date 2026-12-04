@@ -2286,6 +2286,8 @@
                   <ParameterSeparator Id="%AID%_PS-nnn" Text="Intelligente Strombegrenzung mit automatischer Helligkeitsreduktion (ABL) schützt Netzteil und LED-Streifen vor Überlastung. Die Helligkeit wird dynamisch an den berechneten Stromverbrauch angepasst." />
                   <!-- Combined UI Dropdown -->
                   <ParameterRefRef RefId="%AID%_UP-%TT%00081_R-%TT%0008101" IndentLevel="1" HelpContext="%DOC%"/>
+                  <!-- Current per LED: limit at "Pro LED", and in every mode the value the firmware measures with -->
+                  <ParameterRefRef RefId="%AID%_UP-%TT%00069_R-%TT%0006901" IndentLevel="2" HelpContext="%DOC%"/>
                   <choose ParamRefId="%AID%_UP-%TT%00081_R-%TT%0008101">
                     <when test="!=0">
                       <!-- Not disabled -->
@@ -2294,10 +2296,6 @@
                         <when test="1"> 
                           <!-- Fixed value (mA) -->
                           <ParameterRefRef RefId="%AID%_UP-%TT%00068_R-%TT%0006801" IndentLevel="2" HelpContext="%DOC%"/>
-                        </when>
-                        <when test="2"> 
-                          <!-- Per LED (automatic) -->
-                          <ParameterRefRef RefId="%AID%_UP-%TT%00069_R-%TT%0006901" IndentLevel="2" HelpContext="%DOC%"/>
                         </when>
                       </choose>
                       <!-- Common parameters when enabled -->
