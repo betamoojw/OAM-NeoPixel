@@ -450,7 +450,10 @@ void NeoPixelBusModule::showVirtualStripIfIdle()
     }
 
     _virtualShowPending = false;
-    _virtualStrip->show();
+    // updateAll() limits the current between sync and send; VirtualStrip::show() alone sent one unlimited frame.
+    // A frame it leaves in flight is finished by NeoPixel::loop().
+    if (manager) manager->updateAll();
+    else _virtualStrip->show();
 }
 
 uint16_t NeoPixelBusModule::relayMinOffSeconds(uint8_t relayIndex) const
