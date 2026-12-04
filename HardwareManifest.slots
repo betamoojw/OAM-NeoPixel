@@ -55,5 +55,5 @@ filter RelayCount value:2 = 2
 filter SceneFx capability:No2D = 0
 filter SegmentFx capability:No2D = 0
 # ETS content per product XML: ets "<file>" <ApplicationVersion> <fingerprint>; kept until the version changes
-ets "NeoPixel-Dev.xml" 4.10 3AAB82F9D422A01A
+ets "NeoPixel-Dev.xml" 4.11 5D50C5D14E52F303
 ets "NeoPixel-Release.xml" 1.0 74C665D2AF60362E
