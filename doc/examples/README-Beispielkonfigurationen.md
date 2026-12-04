@@ -49,7 +49,7 @@ Ein Transfer-String enthält die Parameter genau eines Moduls und Kanals, zum Be
 
 ## LED-Typen: RGB und RGBW
 
-Die Beispiele nutzen beide Familien: Küchenzeile, Garage und Matrix-Panel WS2812B (RGB, Farbordnung GRB), Wintergarten und Terrasse SK6812 RGBW (Farbordnung GRBW). Im Konfigurator lässt sich jede Vorlage auf den anderen Typ umstellen; die Farbordnung folgt dem Typ. Sie steht im String, wenn sie vom Standard GRB abweicht (SK6812 RGBW: GRBW); fehlt sie, setzt der Import GRB, was für WS2812B richtig ist. Die ETS-Typen „SK6812“ (4), „TM1914“ (14) und „FW1906“ (15) werden nicht angeboten: bei ihnen passt die Farbordnung der ETS nicht zur Kanalzahl, mit der die Firmware rechnet.
+Die Beispiele nutzen beide Familien: Küchenzeile, Garage und Matrix-Panel WS2812B (RGB, Farbordnung GRB), Wintergarten und Terrasse SK6812 RGBW (Farbordnung GRBW). Im Konfigurator lässt sich jede Vorlage auf den anderen Typ umstellen; die Farbordnung folgt dem Typ. Sie steht im String, wenn sie vom Standard GRB abweicht (SK6812 RGBW: GRBW); fehlt sie, setzt der Import GRB, was für WS2812B richtig ist. Die ETS-Typen „SK6812“ (4), „TM1914“ (14) und „FW1906“ (15) bietet der Konfigurator nicht an.
 
 Ein RGB-Streifen hat keine weiße LED: die Firmware verwirft den W-Anteil für solche Streifen. Weiß entsteht dort aus der RGB-Farbe (z. B. #FFB46B für Warmweiß), ein W-Wert wird nicht geschrieben. Bei RGBW kommt Weiß über W (z. B. RGB #000000 + W 255); der Farbton des Weiß hängt von der weißen LED des Streifens ab.
 
