@@ -388,7 +388,7 @@ OpenKNX NeoPixel runs on a wide range of OpenKNX-compatible controllers. The **O
 
 ### 1.0.0
 
-- First release after 0.3.0: ETS Release 1.0 / Dev 4.10. Release notes, update steps and known limitations: [CHANGELOG.md](CHANGELOG.md). The update from 0.3.0 changes the object numbers and the flash layout; read "Before updating from v0.3" there first.
+- First release after 0.3.0: ETS Release 1.0 / Dev 4.11. Release notes, update steps and known limitations: [CHANGELOG.md](CHANGELOG.md). The update from 0.3.0 changes the object numbers and the flash layout; read "Before updating from v0.3" there first.
 
 ### 0.3.0
 

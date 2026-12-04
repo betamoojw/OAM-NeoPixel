@@ -1,9 +1,9 @@
 # Changes
 
-## Release 1.0 / Dev 4.10
+## Release 1.0 / Dev 4.11
 
 First public release after `v0.3` (2026-06-21, ETS Release 0.3 / Dev 0.4). ETS products: **Release 1.0** (`NeoPixel-Release`,
-application number 0) and **Dev 4.10** (`NeoPixel-Dev`, application number 1, with the developer views). The Release builds 1.0 made before this release and 1.1-1.13
+application number 0) and **Dev 4.11** (`NeoPixel-Dev`, application number 1, with the developer views). The Release builds 1.0 made before this release and 1.1-1.13
 were internal test builds and not released. This section sums up everything since `v0.3`; the sections below list the
 single development steps.
 
@@ -12,7 +12,7 @@ single development steps.
 The parameter layout, the object numbers and the flash layout changed: update the firmware, import the new knxprod, update
 the device in ETS and download it completely.
 
-* ETS: update the device with „Aktualisieren", not „Applikationsprogramm ändern" (only the update takes the parameter values over). Release 1.0 replaces versions down to 0.1, so on a device on Release 0.3 the update takes the values over, except the ones listed below. Dev 4.10 replaces versions down to 0.14 only: a device on the Dev 0.4 of `v0.3` gets „Applikationsprogramm ändern", which resets every parameter and drops every link; configure it again
+* ETS: update the device with „Aktualisieren", not „Applikationsprogramm ändern" (only the update takes the parameter values over). Release 1.0 replaces versions down to 0.1, so on a device on Release 0.3 the update takes the values over, except the ones listed below. Dev 4.11 replaces versions down to 0.14 only: a device on the Dev 0.4 of `v0.3` gets „Applikationsprogramm ändern", which resets every parameter and drops every link; configure it again
 * ETS: a project with one of the internal test builds Release 1.1-1.13 cannot be updated to 1.0 (lower version): use „Applikationsprogramm ändern" and configure the device again. Internal builds 1.0 made before this release have the same application ID and version as this release with other content: delete them from the ETS catalog and from every project that uses them before importing this release
 * RP2040/RP2350 (KNeoPiX, OpenKNXiao Mini, UP1 UART Gateway): the KNX region moved to `0x0E0000` and the filesystem grew; after the firmware update the device needs the ETS download, „Letzter Zustand" and the filesystem content are gone
 * ESP32 (every target): `knx` moves to `0x290000` and grows from 64 to 100 KB, `nvs` stays at `0x2C0000` (the WiFi credentials are kept). OTA never rewrites the partition table: flash over USB with the factory image, then download with ETS
@@ -69,6 +69,10 @@ the device in ETS and download it completely.
 * Fire: „Geschwindigkeit" and „Richtung umkehren" had no effect
 * LED driver: a frame no longer blocks the loop, the module keeps running when only some strips start, Fire covers segments longer than 512 LEDs
 * Shutdown blanks the LEDs without stalling the download; telegrams of the startup delay are processed after the flash restore
+* A 2D-only effect on a 1D segment (also from a scene or a cue) shows the segment colour like „Solid“ instead of staying dark
+* Power: after a reduction the brightness of a strip limited on its own rises by its „Anstiegszeit ABL“ (before at once); the frame sent while no effect runs is power-limited; ETS accepts at most 16383 LEDs (16384 was stored as 0)
+* LED type „SK6812“ with a colour order without white drives a 3-channel SK6812 (3 bytes per LED; before 4, which shifts the colours); with a white order it stays RGBW
+* TM1914: the type sets GRB (was GRBW); with a white colour order on a chip without white, a white mode no longer moves the white share of a colour into a channel that is not sent
 
 **Shared libraries since v0.3** (the changes a user notices; versions in `dependencies.txt`)
 
@@ -105,14 +109,15 @@ the device in ETS and download it completely.
 * The ETS update from Release 0.3 to 1.0 is not yet run in a real ETS end to end
 * ESP32 targets with 4 MB flash (Gledopto, QuinLED V3 and Octa V1, Dig2Go, OpenKNXiao C3/C6 Mini, KNeoPiX C3/C6) have no firmware update over KNX or WiFi: the partition table has one app slot; update them over USB
 * ESP32: one RMT channel per serial strip; ESP32-C3/C5/C6 have 2, ESP32-S3 4, ESP32 8. A strip beyond that stays dark (only a log error), not measured on hardware
-* Power measurement: the offset overflows above ~13 107 LEDs at 5 bytes per pixel (ETS accepts up to 16 384); SPI strips count in the budget but are not dimmed
+* Power measurement: SPI strips count in the budget but are not dimmed
 * KNeoPiX S3 _TPWIFI: run on a KNeoPiX S3 V1 (TP, WiFi, `/neo`); the web group monitor is off in these envs
 * `/neo` control has no access protection (OFM-Network has no login yet)
 * LPD6803 / P9813 on ESP32: the ESP32 SPI driver has no packing for them yet, the strip stays dark
 * Examples (`doc/examples`) are made for Dev 1.2 / Release 0.12 and not updated: the object numbers and the cue settings changed, and their device line (`NEOHW`) can no longer be imported (select the device by hand)
 
-## Dev 3.13 - 4.10: development steps
+## Dev 3.13 - 4.11: development steps
 
+* Dev 4.11: „Strom pro LED (mA)“ is shown in every power-limiting mode (the firmware measures with it in every mode; before it was shown only at „Pro LED (automatisch)“); timing value 0 is named „Chip-Profil (Standard)“ (before „800 kHz (Standard)“, the value always used the chip profile); LED count, Start-LED and Ende-LED accept at most 16383 (16384 was accepted and stored as 0 in the 14-bit parameter); LED type „TM1914“ sets the colour order GRB instead of GRBW (the chip has 3 channels, the wire bytes stay the same). Firmware: a strip with its own power limit raises its brightness after a reduction by its „Anstiegszeit ABL“, a strip with „Global verwenden“ in mode „Pro LED“ by the global value (before both at once); the frame sent while no effect runs is power-limited (it went out unlimited); a colour order with white on a chip without a white channel (GRBW on TM1914) is driven as RGB, a 4-channel chip with a 5-channel order (e.g. SK6812 RGBW with GRBCCT) drives its white LED with WW + CW (before WW only), the LED type „SK6812“ with a colour order without white sends 3 bytes per LED with the WS2812B bit timing (it sent the 4 bytes of the RGBW SK6812, wrong colours on a 3-channel SK6812; with a white order it stays RGBW), the white mode no longer moves white into a channel the chip does not have; the strip power objects skip a strip not measured yet instead of sending a value against the fixed strip limit; a 2D-only effect on a 1D segment renders „Solid“ instead of nothing; the console reports an unknown effect name as „not found or not built in this firmware“, „Max Current“ shows the global limit, „Global Limit“ and „Global Load“ show a value only while global limiting is on, every LED type has its name and on RP2040/RP2350 every SPI type shows its clock and data pin. Help: „Start LED“ and „Ende LED“ count from 1 with both ends in the segment (it described 0-based values with an exclusive end) and describe overlapping segments; „Anstiegszeit ABL“ names which value acts on which strip.
 * Dev 4.10: the segment buttons „Gespeicherte Studio-Werte in ETS übernehmen“ and „ETS mit aktuellen Gerätewerten vergleichen“ are offered only when one of the firmwares of the selected device has NeoPixel Studio (web server with network); on the other devices (e.g. KNeoPiX RP2040/RP2350) the firmware answers them with „not supported“. The device selection does not tell the firmware: on a KNeoPiX ESP32-S3 with the TP-only firmware the buttons stay visible and get „not supported“.
 * Dev 4.10: LightManager 0.5.1 (OFM-LightManager): the default of the slew rates is 0 (off) instead of 10 K/min and 20 %/min. A newly inserted device gets 0; „Aktualisieren“ takes the values of an existing device over (also 10 and 20), set them to 0 by hand if wanted (not measured in ETS).
 * Dev 4.9: LightManager HCL colour temperatures from 1000 to 20000 K (OFM-LightManager): setpoints and scalar 0/255 in ETS before 2000-6500 K, external colour temperature and mix in the firmware before 1500-10000 K; existing values stay valid. The NeoPixel output still limits HCL to the warm/cold range of the strip (white channels) and to 2000-9000 K (RGB).
