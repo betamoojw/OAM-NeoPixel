@@ -1,18 +1,16 @@
 # Ende-LED
 
-Definiert den ersten LED-Index nach dem Segment (exklusiv).
-
-**Wert:** 0-basierter LED-Index (exklusiv)
-
-**Beispiel:** Ende=313 bedeutet, dass das Segment bei LED-Index 312 endet (LED 313 gehört nicht mehr zum Segment).
-
-**Berechnung:** Die Anzahl der LEDs im Segment = Ende − Start
+Letzte LED des Segments, gezählt ab 1 auf dem virtuellen Gesamtstreifen (die LED-Streifen in der eingestellten Reihenfolge). Die
+Ende-LED gehört zum Segment.
 
 ## Beispiele
 
-- **Start=0, Ende=313** → LEDs 0..312 (313 LEDs insgesamt)
-- **Start=10, Ende=50** → LEDs 10..49 (40 LEDs insgesamt)
+Die Anzahl der LEDs im Segment ist Ende − Start + 1:
 
-**Wichtig:** Der Ende-Wert ist exklusiv, d.h. die LED mit diesem Index gehört NICHT mehr zum Segment.
+- **Start = 1, Ende = 30** → LEDs 1 bis 30, 30 LEDs
+- **Start = 10, Ende = 50** → LEDs 10 bis 50, 41 LEDs
 
-**Tipp:** Um ein Segment zu erstellen, das wirklich bei LED 313 (inklusive) endet, setzen Sie Ende = 314.
+Liegt Ende hinter der letzten LED, endet das Segment bei der letzten LED. Ist Start größer als Ende, werden beide
+getauscht.
+
+Überlappen sich Segmente, gilt auf den gemeinsamen LEDs das Segment mit der höheren Nummer (siehe Start-LED).

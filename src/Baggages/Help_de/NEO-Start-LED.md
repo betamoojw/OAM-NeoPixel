@@ -1,18 +1,22 @@
 # Start-LED
 
-Definiert den ersten LED-Index für das Segment.
+Erste LED des Segments, gezählt ab 1 auf dem virtuellen Gesamtstreifen (die LED-Streifen in der eingestellten Reihenfolge). Die
+Start-LED gehört zum Segment.
 
-**Wert:** 0-basierter LED-Index (inklusive)
+## Zusammen mit der Ende-LED
 
-**Beispiel:** Start=0 bedeutet, dass das Segment bei der ersten LED (Index 0) beginnt.
+Start und Ende gehören beide zum Segment, die Anzahl ist Ende − Start + 1:
 
-**Hinweis:** Der Start-Wert ist inklusive, d.h. die LED mit diesem Index gehört zum Segment dazu.
+- **Start = 1, Ende = 30** → LEDs 1 bis 30, 30 LEDs
+- **Start = 31, Ende = 60** → LEDs 31 bis 60, 30 LEDs (schließt lückenlos an)
 
-## Verwendung mit Ende-LED
+Ist Start größer als Ende, werden beide getauscht. Liegt Start hinter der letzten LED, beginnt das Segment bei LED 1;
+liegt Ende dahinter, endet es bei der letzten LED.
 
-Zusammen mit der Ende-LED definiert der Start-Wert den physischen LED-Bereich für das Segment:
+## Überlappende Segmente
 
-- **Start = 0, Ende = 313** → LEDs 0..312 (313 LEDs insgesamt)
-- Die Anzeige "313 LEDs" zeigt die Anzahl = Ende − Start
-
-**Tipp:** Um ein Segment zu erstellen, das wirklich bei LED 313 (inklusive) endet, setzen Sie Ende = 314, da der Ende-Wert exklusiv ist.
+Segmente dürfen sich überlappen. Auf den gemeinsamen LEDs gilt das Segment mit der höheren Nummer: die Segmente werden
+der Reihe nach gezeichnet, das spätere überschreibt das frühere. Ausnahme sind Effekte mit Nachleuchten (Comet, Cylon,
+Juggle, Sparkle, Theater Chase): sie blenden das vorhandene Bild aus, dort scheint das niedrigere Segment abgedunkelt
+durch. Wird das höhere Segment ausgeschaltet, löscht es seinen Bereich einmal; ein eingeschaltetes niedrigeres Segment
+zeichnet ihn danach wieder.

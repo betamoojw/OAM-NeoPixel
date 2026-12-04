@@ -4,7 +4,7 @@ Steuert, wie schnell die Helligkeit nach einer Reduzierung durch die automatisch
 
 **Wert:** 1-100% (1 = sehr langsam, 100 = sofort)
 
-**Gültigkeit:** Der Wert wirkt auf den gemeinsamen Faktor der Streifen mit „Global verwenden“ bei der globalen Einstellung „Fester Wert (mA)“. Eine Reduzierung wirkt sofort; beim Wiederansteigen steigt die Helligkeit um den eingestellten Wert in Prozent pro Sekunde (100 = sofort). Der Wert am einzelnen Streifen wird gespeichert, hat aber keine Wirkung; Streifen mit eigener Grenze werden ohne zeitlichen Übergang begrenzt.
+**Gültigkeit:** Der globale Wert wirkt auf die Streifen mit „Global verwenden“: bei „Fester Wert (mA)“ auf ihren gemeinsamen Faktor, bei „Pro LED“ auf jeden Streifen einzeln. Der Wert am Streifen wirkt auf einen Streifen mit eigener Grenze („Fester Wert“ oder „Pro LED“ am Streifen), auch wenn die globale Begrenzung deaktiviert ist. Eine Reduzierung wirkt sofort; beim Wiederansteigen steigt die Helligkeit um den eingestellten Wert in Prozent pro Sekunde (100 = sofort).
 
 **Funktionsweise:**
 
