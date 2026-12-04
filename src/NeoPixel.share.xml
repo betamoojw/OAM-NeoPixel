@@ -98,7 +98,7 @@
               </ParameterType>
               <!-- Min/Max Value Type 14bit-->
               <ParameterType Id="%AID%_PT-MinMaxValue14Bit" Name="MinMaxValue14Bit">
-                <TypeNumber SizeInBit="14" Type="unsignedInt" minInclusive="1" maxInclusive="16384" />
+                <TypeNumber SizeInBit="14" Type="unsignedInt" minInclusive="1" maxInclusive="16383" />
               </ParameterType>
               <!-- ablSlewRate -->
               <ParameterType Id="%AID%_PT-ablSlewRatePercent" Name="ablSlewRatePercent">
@@ -351,7 +351,7 @@
                   <Enumeration Text="780 kHz"            Value="13" Id="%ENID%" op:headerName="F780" />
                   <Enumeration Text="785 kHz"            Value="14" Id="%ENID%" op:headerName="F785" />
                   <Enumeration Text="790 kHz"            Value="15" Id="%ENID%" op:headerName="F790" />
-                  <Enumeration Text="800 kHz (Standard)" Value="0"  Id="%ENID%" op:headerName="F800" />
+                  <Enumeration Text="Chip-Profil (Standard)" Value="0"  Id="%ENID%" op:headerName="F800" />
                   <Enumeration Text="840 kHz"            Value="6"  Id="%ENID%" op:headerName="F840" />
                   <Enumeration Text="880 kHz"            Value="7"  Id="%ENID%" op:headerName="F880" />
                   <Enumeration Text="920 kHz"            Value="8"  Id="%ENID%" op:headerName="F920" />

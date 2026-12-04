@@ -4,7 +4,7 @@ Bestimmt, welche **Bitzeiten** zum LED-Streifen gesendet werden.
 
 **Wichtig:** Das ist **Signal-Feintuning, keine Chip-Auswahl.** Den LED-Chip wählst du oben bei **„LED Typ"**. Dieses Feld verändert nur die Geschwindigkeit des Signals.
 
-## Standard: „800 kHz (Standard)" = Chip-Profil
+## Standard: „Chip-Profil (Standard)"
 
 Auf diesem Wert benutzt die Firmware das **Timing-Profil des gewählten LED-Chips** — die Pulsbreiten aus dem Datenblatt, nicht einfach eine Frequenz. Für SK6812 sind das andere Werte als für WS2811 oder TM1814, auch wenn beide „800 kHz" heißen.
 

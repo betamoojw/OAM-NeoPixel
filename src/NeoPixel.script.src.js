@@ -50,6 +50,7 @@ function NEO_LedTypeToRGB_Impl(input, output, context, stripKey) {
   map[11] = CO_RGB;    // TM1829 - RGB
   map[12] = CO_RGB;    // UCS8903 - RGB
   map[13] = CO_RGB;    // APA106/PL9823 - RGB
+  map[14] = CO_GRB;    // TM1914 - 3 channels; GRB = the bytes the driver sent for the former GRBW
 
   // ---- SPI Protocols (3-channel) ----
   map[5]  = CO_BGR;    // APA102 - BGR standard
@@ -63,7 +64,6 @@ function NEO_LedTypeToRGB_Impl(input, output, context, stripKey) {
   // ---- 1-Wire RGBW Protocols (4-channel) ----
   map[8]  = CO_GRBW;   // SK6812/WS2814 (RGBW) - GRBW standard
   map[9]  = CO_WRGB;   // TM1814 - Datenblatt-Rahmenformat ist W R G B, nicht GRBW
-  map[14] = CO_GRBW;   // TM1914 - GRBW
   map[16] = CO_RGBW;   // UCS8904 - RGBW
   map[26] = CO_RGBW;   // WS2814 (4ch), Worldsemi WS2814 frame order
 

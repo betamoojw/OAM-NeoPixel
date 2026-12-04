@@ -208,7 +208,7 @@ of the last run and stops when that header belongs to the other variant. `pwsh s
 
 ### 4. Configure in ETS
 - **LED Type**: Select your LED protocol (WS2812B, APA102, etc.)
-- **LED Count**: Enter total number of addressable LEDs (max 16384)
+- **LED Count**: Enter total number of addressable LEDs (max 16383)
 - **Color Order**: Match your LED's byte order (GRB for WS2812B, BGR for APA102, etc.)
 - **Timing**: keep the default (the timing profile of the LED chip); choose a lower bit rate only if LEDs flicker or don't respond
 - **GPIO Configuration**: Set data pin, clock pin (for SPI), MOSI pin
@@ -226,7 +226,7 @@ of the last run and stops when that header belongs to the other variant. `pwsh s
 |-----------|------|-------|---------|-------------|
 | LED Type | Enum | 0-26, 30, 31, 99 | 0 (WS2812B) | Addressable LED protocol |
 | Color Order | Enum | 0-13 | 0 (GRB) | Byte sequence for color channels |
-| LED Count | Int | 1-16384 | 30 | Total addressable LEDs |
+| LED Count | Int | 1-16383 | 30 | Total addressable LEDs |
 | Skip First LEDs | Int | 0-65535 | 0 | Offset before segment 0 starts |
 | Timing | Enum | 0-15 | 0 (timing profile of the LED chip) | LED bit rate |
 | Power Limit Mode | Enum | 0-3 | 1 (Global) | Disabled / Global / Custom-Fixed / Custom-Per-LED |
