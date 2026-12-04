@@ -5316,7 +5316,7 @@ void NeoPixelBusModule::debugShowConfiguration()
     logInfoP("  Global Power:     %d (%s)", globalPowerMode, globalPowerModeName);
     if (globalPowerMode == 1)
     {
-        uint16_t maxCurrent = (uint16_t)ParamNEO_NEOcurrentPerChannel;
+        uint16_t maxCurrent = (uint16_t)ParamNEO_NEOpowerLimitGlobal; // "Fester Wert" limits to this (PowerLimitMode::GLOBAL)
         logInfoP("    Max Current:    %d mA", maxCurrent);
     }
     else if (globalPowerMode == 2)
@@ -5585,14 +5585,6 @@ void NeoPixelBusModule::setupEffectConfiguration(Segment* segment)
 // Power Monitoring Implementation
 // =============================================================================
 
-/** @brief Load in percent of the limit, clamped to 100 (DPT 5.001 range). */
-static uint8_t loadPercentClamped(uint32_t currentMa, uint32_t limitMa)
-{
-    if (limitMa == 0) return 0;
-    const uint32_t pct = (currentMa * 100) / limitMa;
-    return (uint8_t)(pct > 100 ? 100 : pct);
-}
-
 /**
  * @brief End an active ABL warning; the warning it took over is shown again (errors stay untouched).
  */
@@ -5719,24 +5711,11 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
             auto* cfg = phys->getConfig();
             if (!cfg) continue;
 
-            // CRITICAL: Use cached values from applyPowerLimit() to avoid race condition
-            // Direct buffer access is unsafe (show() thread may be writing simultaneously)
+            // Values of the last applyPowerLimit(); a strip not measured yet (first round, just added) is skipped
             uint32_t stripCurrent = 0;
             uint32_t stripLimit = 0;
             uint8_t stripLoad = 0;
-            if (!mgr->getStripPowerStats(phys, stripCurrent, stripLimit, stripLoad))
-            {
-                // Fallback: calculate from buffer (should rarely happen)
-                stripCurrent = mgr->getPowerManager()->calculateStripCurrent(
-                    phys->getBuffer(), phys->getLedCount(),
-                    phys->getProtocol(), phys->getColorOrder(), true);
-
-                // Calculate load percentage (if limit configured)
-                uint16_t limit = cfg->getMaxCurrentMa();
-                stripLimit = limit;
-                if (limit > 0)
-                    stripLoad = loadPercentClamped(stripCurrent, limit);
-            }
+            if (!mgr->getStripPowerStats(phys, stripCurrent, stripLimit, stripLoad) && !_powerKoDark) continue;
 
             float stripWatts = phys->getPowerWatts(stripCurrent);
 
@@ -5770,21 +5749,10 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
             auto* phys = _physicalStrips[i];
             if (!phys) continue;
 
-            // Use cached current from applyPowerLimit (requested current BEFORE ABL scaling)
+            // Current of the last applyPowerLimit() (after limiting); a strip not measured yet adds nothing, as its objects
             uint32_t stripCurrent = 0;
             if (mgr->getStripPowerStats(phys, stripCurrent, limitMa, loadPercent))
-            {
-                // Got cached value - requested current before ABL scaling
                 totalWatts += phys->getPowerWatts(stripCurrent);
-            }
-            else
-            {
-                // Fallback: calculate from buffer (shouldn't happen in normal operation)
-                stripCurrent = mgr->getPowerManager()->calculateStripCurrent(
-                    phys->getBuffer(), phys->getLedCount(),
-                    phys->getProtocol(), phys->getColorOrder(), true);
-                totalWatts += phys->getPowerWatts(stripCurrent);
-            }
         }
 
         queuePowerKo(KoNEO_PowerWattsTotal, totalWatts, DPT_Value_Power, kPowerWattsMinDelta);
@@ -5798,28 +5766,11 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
             auto* cfg = phys->getConfig();
             if (!cfg) continue;
 
-            // Use cached values from applyPowerLimit (requested current BEFORE ABL scaling)
+            // Values of the last applyPowerLimit() (current after limiting); a strip not measured yet is skipped
             uint32_t stripCurrent = 0;
-            if (!mgr->getStripPowerStats(phys, currentMa, limitMa, loadPercent))
-            {
-                // Fallback: calculate from buffer if cache miss
-                stripCurrent = mgr->getPowerManager()->calculateStripCurrent(
-                    phys->getBuffer(), phys->getLedCount(),
-                    phys->getProtocol(), phys->getColorOrder(), true);
-
-                // Fallback load calculation
-                uint16_t stripLimit = cfg->getMaxCurrentMa();
-                limitMa = stripLimit;
-                if (stripLimit > 0)
-                    loadPercent = loadPercentClamped(stripCurrent, stripLimit);
-                else
-                    loadPercent = 0;
-            }
-            else
-            {
-                // Use cached current (requested BEFORE ABL scaling)
-                stripCurrent = currentMa;
-            }
+            limitMa = 0;
+            loadPercent = 0;
+            if (!mgr->getStripPowerStats(phys, stripCurrent, limitMa, loadPercent) && !_powerKoDark) continue;
 
             float stripWatts = phys->getPowerWatts(stripCurrent);
 
@@ -5853,21 +5804,10 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
             auto* phys = _physicalStrips[i];
             if (!phys) continue;
 
-            // Use cached current from applyPowerLimit (requested current BEFORE ABL scaling)
+            // Current of the last applyPowerLimit() (after limiting); a strip not measured yet adds nothing, as its objects
             uint32_t stripCurrent = 0;
             if (mgr->getStripPowerStats(phys, stripCurrent, limitMa, loadPercent))
-            {
-                // Got cached value - requested current before ABL scaling
                 totalWatts += phys->getPowerWatts(stripCurrent);
-            }
-            else
-            {
-                // Fallback: calculate from buffer (shouldn't happen in normal operation)
-                stripCurrent = mgr->getPowerManager()->calculateStripCurrent(
-                    phys->getBuffer(), phys->getLedCount(),
-                    phys->getProtocol(), phys->getColorOrder(), true);
-                totalWatts += phys->getPowerWatts(stripCurrent);
-            }
         }
 
         queuePowerKo(KoNEO_PowerWattsTotal, totalWatts, DPT_Value_Power, kPowerWattsMinDelta);
@@ -5881,28 +5821,11 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
             auto* cfg = phys->getConfig();
             if (!cfg) continue;
 
-            // Use cached values from applyPowerLimit (requested current BEFORE ABL scaling)
+            // Values of the last applyPowerLimit() (current after limiting); a strip not measured yet is skipped
             uint32_t stripCurrent = 0;
-            if (!mgr->getStripPowerStats(phys, currentMa, limitMa, loadPercent))
-            {
-                // Fallback: calculate from buffer if cache miss
-                stripCurrent = mgr->getPowerManager()->calculateStripCurrent(
-                    phys->getBuffer(), phys->getLedCount(),
-                    phys->getProtocol(), phys->getColorOrder(), true);
-
-                // Fallback load calculation
-                uint16_t stripLimit = cfg->getMaxCurrentMa();
-                limitMa = stripLimit;
-                if (stripLimit > 0)
-                    loadPercent = loadPercentClamped(stripCurrent, stripLimit);
-                else
-                    loadPercent = 0;
-            }
-            else
-            {
-                // Use cached current (requested BEFORE ABL scaling)
-                stripCurrent = currentMa;
-            }
+            limitMa = 0;
+            loadPercent = 0;
+            if (!mgr->getStripPowerStats(phys, stripCurrent, limitMa, loadPercent) && !_powerKoDark) continue;
 
             float stripWatts = phys->getPowerWatts(stripCurrent);
 
