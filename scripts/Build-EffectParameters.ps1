@@ -694,7 +694,8 @@ function Assert-EffectIdNamespace {
 
 # @brief Aborts when two parameters of NeoPixel.Segment.templ.xml or NeoPixel.EM.templ.xml use one literal 3-digit ID
 #        number (UP- and P- count as one space: the ParameterRef suffixes would collide); macro-based numbers
-#        (%CUE_PPP+k%, %PPP+k%, ...) and the part and share files are not checked here
+#        (%CUE_PPP+k%, %PPP+k%, ...) and the part and share files are checked by the OpenKNXproducer
+#        "Id-Uniqueness" check on the expanded XML, which stops the build
 function Assert-ChannelIdNumbers {
   foreach ($rel in @($script:Config.SegmentTemplate, "src/NeoPixel.EM.templ.xml")) {
     $text = [System.IO.File]::ReadAllText((Resolve-RepoPath $rel))
@@ -4373,7 +4374,15 @@ function Get-CueTypedParamPlan {
         $offsetMacro = "%CUE_OFF+$($i + 1)%"
       }
       else {
-        # Beyond the available cue slots -> intentionally truncated (see AGENTS.md).
+        # Beyond the available cue slots -> intentionally truncated (see AGENTS.md); reported once per effect,
+        # the three Cue generators each build this plan
+        if (-not (Get-Variable -Name CueSlotOverflowReported -Scope Script -ErrorAction SilentlyContinue)) {
+          $script:CueSlotOverflowReported = @{}
+        }
+        if (-not $script:CueSlotOverflowReported.ContainsKey([string]$effect.EffectID)) {
+          $script:CueSlotOverflowReported[[string]$effect.EffectID] = $true
+          Write-Warning ("Effect {0} ({1}): parameters from index {2} have no cue slot ({3} slots), the cue does not offer them." -f $effect.EffectID, $effect.NameDE, $i, $script:Config.CueGenericSlotCount)
+        }
         continue
       }
 
