@@ -76,4 +76,6 @@ Ein Effektmanager wird einem **virtuellen Segment** zugewiesen. Das Segment legt
 
 ## Hinweis zur Effektkette
 
-Wenn auf einem Segment die **Effektkette** aktiv ist (mehrere Geräte spielen synchron), wird die Effektkette beim Start eines Effektmanagers automatisch pausiert. Nach dem Stop des Effektmanagers wird die Effektkette wieder aufgenommen. Ein Master sendet während seines EM den direkten Zustand von vor dem EM weiter (Effekt, Farbe, Geschwindigkeit); Ein/Aus und Helligkeit bleiben aktuell. Ein Slave mit eigenem EM (laufend oder pausiert) ignoriert die Telegramme des Masters.
+Auf einem **Master** der Effektkette läuft der Effektmanager über das ganze Band: der Master sendet den aktiven Cue, und jeder Slave zeigt seinen eigenen Cue mit derselben Effektmanager- und Cue-Nummer (ohne diesen Cue: Effekt und Farbe des Masters). Die Effektmanager deshalb auf allen Geräten der Kette gleich einstellen. Überblendung und Pause laufen nur auf dem Master.
+
+Auf einem **Slave** pausiert ein eigener Effektmanager die Effektkette: er läuft nur auf den LEDs dieses Geräts, die Telegramme des Masters werden ignoriert (laufend oder pausiert). Nach dem Stop des Effektmanagers wird die Effektkette wieder aufgenommen.

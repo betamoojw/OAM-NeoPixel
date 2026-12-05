@@ -159,7 +159,7 @@ Ein Effektmanager ist nicht fest an ein Segment gebunden: Jedes Segment hat eige
 
 ## Effektkette
 
-Mit der Effektkette lassen sich mehrere Geräte als **ein zusammenhängendes LED-Band** steuern: ein Segment ist Master und sendet den Effektzustand, weitere Segmente auf anderen Geräten sind Slaves und stellen jeweils ihren Abschnitt des Gesamtbandes dar. Der Master sitzt am Bandanfang (Offset 0); jeder Slave kennt die Gesamtlänge und seinen eigenen Offset im Band. So läuft ein Effekt nahtlos über Gerätegrenzen hinweg. Ein Watchdog schaltet ein Slave-Segment bei ausbleibender Synchronisation ab.
+Mit der Effektkette lassen sich mehrere Geräte als **ein zusammenhängendes LED-Band** steuern: ein Segment ist Master und sendet den Effektzustand, weitere Segmente auf anderen Geräten sind Slaves und stellen jeweils ihren Abschnitt des Gesamtbandes dar. Der Master sitzt am Bandanfang (Offset 0); jeder Slave kennt die Gesamtlänge und seinen eigenen Offset im Band. So läuft ein Effekt nahtlos über Gerätegrenzen hinweg. Ein Effektmanager auf dem Master läuft ebenfalls über das ganze Band: jeder Slave zeigt seinen eigenen Cue mit derselben Effektmanager- und Cue-Nummer, die Effektmanager werden deshalb auf allen Geräten gleich eingestellt. Ein Watchdog schaltet ein Slave-Segment bei ausbleibender Synchronisation ab.
 
 ## Szenen
 
