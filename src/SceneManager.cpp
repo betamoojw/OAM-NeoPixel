@@ -123,7 +123,12 @@ bool SceneManager::deleteScene(uint8_t channel, uint8_t scene)
     if (!scene || scene != getSceneCount(channel)) return false;
     _cache[channel].scenes[scene - 1] = SceneData{};
     --_cache[channel].count;
-    if (channel < _module->getSegments().size() && _module->getSegments()[channel].savedSceneNumber == scene) _module->getSegments()[channel].savedSceneNumber = 0;
+    if (channel < _module->getSegments().size())
+    {
+        auto& cfg = _module->getSegments()[channel];
+        if (cfg.savedSceneNumber == scene) cfg.savedSceneNumber = 0;
+        if (cfg.chainOwn.scene == scene) cfg.chainOwn.scene = 0; // kept own state of a chain slave
+    }
     return true;
 }
 

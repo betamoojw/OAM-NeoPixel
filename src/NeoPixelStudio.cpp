@@ -291,9 +291,7 @@ std::string NeoPixelStudio::applyDoc(const Reader& doc, bool validateOnly, uint8
             cfg.savedBrightness = intent;
             const uint8_t effective = uint16_t(intent) * _module._globalBrightness / 255;
             segment->setMasterBrightness(effective);
-            if (cfg.emController.isRunning()) cfg.emController.reapplyMasterBrightness(segment);
-            else
-                segment->setBrightness(effective);
+            _module.renderFromMaster(cfg);
         }
         else
             _module.segmentOff(index, true);
@@ -443,9 +441,7 @@ std::string NeoPixelStudio::applyDoc(const Reader& doc, bool validateOnly, uint8
         cfg.savedBrightness = number;
         const uint8_t effective = uint16_t(number) * _module._globalBrightness / 255;
         segment->setMasterBrightness(effective);
-        if (cfg.emController.isRunning()) cfg.emController.reapplyMasterBrightness(segment);
-        else
-            segment->setBrightness(effective);
+        _module.renderFromMaster(cfg);
     }
     else if (action == "parameter")
     {

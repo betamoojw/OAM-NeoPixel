@@ -1529,12 +1529,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 case NEO_KoEmStop:
                 {
                     logInfoP("Segment %d: EffektManager Stop", emChannel);
-                    const bool emWasRunning = _segments[emChannel].emController.isRunning();
                     stopEffektManager((size_t)emChannel);
-                    // A stopped EM-action scene is not replayed at boot; a static scene marker stays.
-                    if (emWasRunning && _sceneManager &&
-                        _sceneManager->isEmActionScene((uint8_t)emChannel, _segments[emChannel].savedSceneNumber))
-                        _segments[emChannel].savedSceneNumber = 0;
                     break;
                 }
     #ifdef NEO_KoEmPause
@@ -1612,11 +1607,12 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                     // Effektkette: slave receives sync telegram from master
                     if ((size_t)emChannel < _segments.size() && _segments[emChannel].syncMode == 2)
                     {
-                        uint8_t raw[9] = {};
+                        uint8_t raw[kSyncPayloadLen] = {};
                         const uint8_t* dpt = ko.valueRef();
-                        for (uint8_t b = 0; b < 9 && b < ko.valueSize(); b++)
-                            raw[b] = dpt[b];
-                        receiveSyncTelegram((size_t)emChannel, raw, 9);
+                        uint8_t n = 0;
+                        for (; n < kSyncPayloadLen && n < ko.valueSize(); n++)
+                            raw[n] = dpt[n];
+                        receiveSyncTelegram((size_t)emChannel, raw, n);
                     }
                     break;
                 }
@@ -2388,12 +2384,8 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 // Master brightness = user/KO intent (after global scaling). The Effektmanager
                 // renders cues at master*cue/255, so dimming via this KO survives cue switches.
                 targetSegment->setMasterBrightness(effectiveBrightness);
-                if (cfgB.emController.isRunning())
-                    // EM owns the render brightness — re-derive it from the new master immediately.
-                    cfgB.emController.reapplyMasterBrightness(targetSegment);
-                else
-                    // No EM: master and render brightness are the same.
-                    targetSegment->setBrightness(effectiveBrightness);
+                // EM or followed master cue: render = master x cue; otherwise render = master.
+                renderFromMaster(cfgB);
 
                 break;
             }
@@ -2558,11 +2550,11 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
 // ============================================================================
 
 /**
- * @brief Compose the 9-byte sync telegram of a master segment.
+ * @brief Compose the sync telegram of a master segment (kSyncPayloadLen bytes).
  *
  * Payload layout:
  *   Byte 0: Flags  (bit0 = power on/off)
- *   Byte 1: EffectType
+ *   Byte 1: Effect number (while the EM runs: the effect of the active cue)
  *   Byte 2: Speed
  *   Byte 3: R (primary colour)
  *   Byte 4: G
@@ -2570,46 +2562,19 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
  *   Byte 6: W  (warm white / single white)
  *   Byte 7: Brightness intent (before the global factor)
  *   Byte 8: CW (cool white, RGBCCT)
- *
- * While the master's own EM runs, bytes 1-6 and 8 carry the direct state frozen at the EM start
- * (without a freeze: saved effect, else the live one, saved colour, live speed); the power bit stays live.
+ *   Byte 9: Running EM (0 = none)
+ *   Byte 10: Cue number of that EM (1-based)
+ *   Byte 11: Cue brightness (render = intent x cue / 255), 0 without an EM
+ * KO bytes 12-13 are 0. A 9-byte telegram of an older master reads as "no EM" on the slave.
  */
 void NeoPixelBusModule::composeSyncPayload(size_t segmentIndex, uint8_t* payload)
 {
     auto& cfg = _segments[segmentIndex];
-    if (cfg.emController.isRunning())
-    {
-        if (cfg.syncFreezeValid)
-        {
-            memcpy(payload, cfg.syncFreezePayload, sizeof(cfg.syncFreezePayload));
-        }
-        else
-        {
-            // No capture: the console switched the segment to master while its EM runs.
-            const auto& ecfg = cfg.segment->getConfig();
-            payload[1] = cfg.savedEffectValid ? cfg.savedEffectType : ecfg.effectType;
-            payload[2] = ecfg.speed;
-            payload[3] = cfg.savedR;
-            payload[4] = cfg.savedG;
-            payload[5] = cfg.savedB;
-            payload[6] = cfg.savedWW;
-            payload[8] = (_virtualStrip && _virtualStrip->hasDualWhiteChannel()) ? cfg.savedCW : 0; // CW only on RGBCCT
-        }
-    }
-    else
-    {
-        composeLiveSyncPayload(segmentIndex, payload);
-    }
-    payload[0] = isSegmentVisible(cfg) ? 0x01 : 0x00; // power
-    payload[7] = cfg.savedBrightness;
-}
-
-void NeoPixelBusModule::composeLiveSyncPayload(size_t segmentIndex, uint8_t* payload)
-{
-    auto& cfg = _segments[segmentIndex];
     const auto& ecfg = cfg.segment->getConfig();
+    const bool emRunning = cfg.emController.isRunning();
     payload[0] = isSegmentVisible(cfg) ? 0x01 : 0x00;
-    payload[1] = ecfg.effectType;
+    // A cue does not set ecfg.effectType: while the EM runs the segment's effect is sent.
+    payload[1] = emRunning ? getTypeFromEffect(cfg.segment->getEffect()) : ecfg.effectType;
     payload[2] = ecfg.speed;
     payload[3] = ecfg.r();
     payload[4] = ecfg.g();
@@ -2617,15 +2582,7 @@ void NeoPixelBusModule::composeLiveSyncPayload(size_t segmentIndex, uint8_t* pay
     payload[6] = ecfg.ww();
     payload[7] = cfg.savedBrightness;
     payload[8] = (_virtualStrip && _virtualStrip->hasDualWhiteChannel()) ? ecfg.cw() : 0; // CW only on RGBCCT
-}
-
-void NeoPixelBusModule::captureSyncFreeze(size_t segmentIndex)
-{
-    if (segmentIndex >= _segments.size()) return;
-    auto& cfg = _segments[segmentIndex];
-    if (cfg.syncMode != 1 || !cfg.segment) return;
-    composeLiveSyncPayload(segmentIndex, cfg.syncFreezePayload);
-    cfg.syncFreezeValid = true;
+    EffektketteSync::writeEmState(cfg.emController, payload); // bytes 9-11
 }
 
 void NeoPixelBusModule::sendSyncTelegram(size_t segmentIndex)
@@ -2640,15 +2597,14 @@ void NeoPixelBusModule::sendSyncTelegram(size_t segmentIndex)
     uint8_t oldCh = _channelIndex;
     _channelIndex = (uint8_t)segmentIndex;
 
-    uint8_t payload[9];
+    uint8_t payload[kSyncPayloadLen];
     composeSyncPayload(segmentIndex, payload);
 
     auto& ko = KoNEO_SyncChain;
     uint8_t* ref = ko.valueRef();
-    for (uint8_t b = 0; b < 9; b++)
-        ref[b] = payload[b];
-    for (uint8_t b = 9; b < ko.valueSize(); b++)
-        ref[b] = 0;
+    const uint8_t size = ko.valueSize();
+    for (uint8_t b = 0; b < size; b++)
+        ref[b] = b < kSyncPayloadLen ? payload[b] : 0;
     ko.objectWritten();
 
     // Remember what we sent for change detection in loopSyncMaster()
@@ -2656,31 +2612,37 @@ void NeoPixelBusModule::sendSyncTelegram(size_t segmentIndex)
     cfg.syncPayloadValid = true;
     cfg.lastSyncSentMs = millis();
 
-    logInfoP("Effektkette [%zu]: sent sync power=%d effect=%d speed=%d rgb=(%d,%d,%d) w=%d bri=%d cw=%d",
+    logInfoP("Effektkette [%zu]: sent sync power=%d effect=%d speed=%d rgb=(%d,%d,%d) w=%d bri=%d cw=%d em=%d cue=%d cueBri=%d",
              segmentIndex, payload[0], payload[1], payload[2], payload[3], payload[4], payload[5],
-             payload[6], payload[7], payload[8]);
+             payload[6], payload[7], payload[8], payload[9], payload[10], payload[11]);
 
     _channelIndex = oldCh;
 #endif
 }
 
 /**
- * @brief Apply an incoming 9-byte sync telegram to a slave segment.
+ * @brief Apply an incoming sync telegram to a slave segment (9 bytes from an older master, else kSyncPayloadLen).
  *
- * Effect, colour, speed and brightness first, then the power bit. Policy 0 applies the master's
- * power as a level on every telegram, policy 1 only on a change (a local command overrides).
+ * While the master runs an EM, the slave shows its own cue with the same EM and cue number; without
+ * that cue it shows the master's effect and colour with its own effect parameters. Then brightness
+ * (intent x cue brightness) and the power bit. Policy 0 applies the master's power as a level on
+ * every telegram, policy 1 only on a change (a local command overrides).
  */
 void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
                                             const uint8_t* payload, uint8_t len)
 {
-    if (segmentIndex >= _segments.size() || len < 9) return;
+    if (segmentIndex >= _segments.size()) return;
     auto& cfg = _segments[segmentIndex];
     if (cfg.syncMode != 2 || !cfg.segment) return; // only slaves receive
+
+    // Bytes an older master does not send stay 0 (no EM); shorter than 9 bytes: ignored.
+    uint8_t p[kSyncPayloadLen];
+    if (!EffektketteSync::readPayload(payload, len, p)) return;
 
     // Any telegram proves the master is alive, also when it is not applied.
     cfg.lastSyncMs = millis();
     cfg.lastSyncRxMs = cfg.lastSyncMs | 1;
-    memcpy(cfg.lastRxPayload, payload, sizeof(cfg.lastRxPayload)); // len >= 9 checked above
+    memcpy(cfg.lastRxPayload, p, sizeof(cfg.lastRxPayload));
     cfg.rxPayloadValid = true;
 
     if (cfg.locked) return;
@@ -2690,11 +2652,12 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
     if (cfg.syncOverridePolicy == 1 && cfg.localOverride) return;
     cfg.cancelDimming();
 
-    bool powerOn = (payload[0] & 0x01) != 0;
-    uint8_t effectId = payload[1];
-    uint8_t speed = payload[2];
-    uint8_t r = payload[3], g = payload[4], b = payload[5];
-    uint8_t w = payload[6], brightness = payload[7], cw = payload[8];
+    bool powerOn = (p[0] & 0x01) != 0;
+    uint8_t effectId = p[1];
+    uint8_t speed = p[2];
+    uint8_t r = p[3], g = p[4], b = p[5];
+    uint8_t w = p[6], brightness = p[7], cw = p[8];
+    const uint8_t emId = p[EffektketteSync::kEmByte], cueNum = p[EffektketteSync::kCueByte];
     // A slave without RGBCCT shows the master's white as one value (WW + CW, as the W status)
     if (!(_virtualStrip && _virtualStrip->hasDualWhiteChannel()))
     {
@@ -2702,39 +2665,85 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
         cw = 0;
     }
 
-    // Apply colour + speed to segment config
     auto& ecfg = cfg.segment->getConfig();
-    ecfg.speed = speed;
-    cfg.segment->setPrimaryColor(r, g, b, w, cw);
 
-    // Apply effect only when it actually changed (re-applying resets the effect each telegram)
-    bool effectChanged = !cfg.segment->getEffect() || getTypeFromEffect(cfg.segment->getEffect()) != effectId;
-    if (effectChanged)
+    // While the master runs an EM the slave shows its state: its own saved* state is kept aside (and persisted),
+    // a local command lasts until the next telegram; leaving the master EM writes the own state back.
+    const bool masterEm = emId != EM_NONE;
+    EffektketteSync::noteMasterEm(cfg, masterEm);
+
+    bool effectChanged;
+    const EffektCue* cue = EffektketteSync::followCue(_emData, emId, cueNum);
+    if (cue)
     {
-        uint8_t oldCh = _channelIndex;
-        _channelIndex = (uint8_t)segmentIndex;
-        applyEffectToSegment(cfg.segment, effectId);
-        if (cfg.segment->getEffect() && getTypeFromEffect(cfg.segment->getEffect()) == effectId)
+        // The own cue sets speed and effect parameters; its brightness scales the render.
+        cfg.chainCueBri = cue->brightness;
+        // A cue change, or a local effect command since the last telegram, starts the cue again.
+        effectChanged = EffektketteSync::cueNeedsApply(cfg.followEmId, cfg.followCueNum, emId, cueNum,
+                                                       cfg.segment->getEffect(), EffectPool::getEffectOrSolid(cue->effectId));
+        if (effectChanged)
+        {
+            cfg.emController.applyCue(*cue, cfg.segment);
+            cfg.followEmId = emId;
+            cfg.followCueNum = cueNum;
+            // A cue does not set effectType: keep it on the shown effect (Studio, sync byte 1 as master)
+            if (cfg.segment->getEffect()) ecfg.effectType = getTypeFromEffect(cfg.segment->getEffect());
+            hideIfNotVisible(segmentIndex);
+        }
+        else
+        {
+            // Same cue: restore the cue colours a local command may have changed, the effect keeps running.
+            const VirtualStrip* vstrip = cfg.segment->getVirtualStrip();
+            const bool dualWhite = vstrip && vstrip->hasDualWhiteChannel();
+            cfg.segment->setPrimaryColor(cue->primary.r, cue->primary.g, cue->primary.b, cue->primary.ww,
+                                         dualWhite ? cue->primary.cw : 0);
+            cfg.segment->setSecondaryColor(cue->secondary.r, cue->secondary.g, cue->secondary.b, cue->secondary.ww,
+                                           dualWhite ? cue->secondary.cw : 0);
+        }
+    }
+    else
+    {
+        // Leaving a cue: load the effect again with the slave's own parameters and its direct secondary colour.
+        const bool leftCue = cfg.followEmId != EM_NONE;
+        cfg.followEmId = EM_NONE;
+        cfg.followCueNum = 0;
+        cfg.chainCueBri = EffektketteSync::cueBrightnessOf(p); // master EM without own cue: its cue brightness
+        ecfg.speed = speed;
+        if (leftCue && cfg.savedValid)
+            cfg.segment->setSecondaryColor(cfg.savedSecondaryR, cfg.savedSecondaryG, cfg.savedSecondaryB,
+                                           cfg.savedSecondaryWW, cfg.savedSecondaryCW);
+        cfg.segment->setPrimaryColor(r, g, b, w, cw);
+
+        // Apply effect only when it actually changed (re-applying resets the effect each telegram)
+        effectChanged = leftCue || !cfg.segment->getEffect() || getTypeFromEffect(cfg.segment->getEffect()) != effectId;
+        if (effectChanged)
+        {
+            uint8_t oldCh = _channelIndex;
+            _channelIndex = (uint8_t)segmentIndex;
+            applyEffectToSegment(cfg.segment, effectId);
+            // Effect selection loads either the configured ETS parameters or built-in defaults,
+            // both of which include speed. The synchronized value is authoritative here.
+            ecfg.speed = speed;
+            // Colour was set before the effect clear — re-apply it
+            cfg.segment->setPrimaryColor(r, g, b, w, cw);
+            _channelIndex = oldCh;
+            hideIfNotVisible(segmentIndex);
+        }
+        // Without a master EM the shown effect and colour are the slave's direct state (no-op during a master EM)
+        if (!masterEm && cfg.segment->getEffect() && getTypeFromEffect(cfg.segment->getEffect()) == effectId)
         {
             cfg.savedEffectType = effectId;
             cfg.savedEffectValid = true;
             cfg.savedLastWasEffect = true;
         }
-        // Effect selection loads either the configured ETS parameters or built-in defaults,
-        // both of which include speed. The synchronized value is authoritative here.
-        ecfg.speed = speed;
-        // Colour was set before the effect clear — re-apply it
-        cfg.segment->setPrimaryColor(r, g, b, w, cw);
-        _channelIndex = oldCh;
-        hideIfNotVisible(segmentIndex);
+        captureDirectColor(segmentIndex);
     }
-    captureDirectColor(segmentIndex);
 
-    // Brightness byte = master intent; the slave's own global factor applies on top.
-    const uint8_t effective = (uint8_t)((uint16_t)brightness * _globalBrightness / 255);
+    // Brightness byte = master intent; the slave's own global factor applies on top, the cue brightness last.
+    const uint8_t effective = EffektketteSync::masterBrightness(brightness, _globalBrightness);
     cfg.savedBrightness = brightness;
     cfg.segment->setMasterBrightness(effective);
-    cfg.segment->setBrightness(effective);
+    renderFromMaster(cfg);
 
     const bool applyPower = cfg.syncOverridePolicy == 0 || cfg.lastRxPower != (powerOn ? 1 : 0);
     cfg.lastRxPower = powerOn ? 1 : 0;
@@ -2746,7 +2755,7 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
             // segmentOn() lifts a 0 intent to full; the slave follows the master's value.
             cfg.savedBrightness = brightness;
             cfg.segment->setMasterBrightness(effective);
-            cfg.segment->setBrightness(effective);
+            renderFromMaster(cfg);
         }
         else if (!powerOn && (cfg.savedPower != 0 || !cfg.segment->isPaused()))
         {
@@ -2754,8 +2763,9 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
         }
     }
 
-    logInfoP("Effektkette [%zu]: received sync power=%d effect=%d speed=%d bri=%d%s",
-             segmentIndex, powerOn ? 1 : 0, effectId, speed, brightness, effectChanged ? " (effect applied)" : "");
+    logInfoP("Effektkette [%zu]: received sync power=%d effect=%d speed=%d bri=%d em=%d cue=%d%s%s",
+             segmentIndex, powerOn ? 1 : 0, effectId, speed, brightness, emId, cueNum,
+             cue ? " (own cue)" : "", effectChanged ? " (effect applied)" : "");
 }
 
 /**
@@ -2773,7 +2783,7 @@ void NeoPixelBusModule::loopSyncMaster()
         auto& cfg = _segments[i];
         if (cfg.syncMode != 1 || !cfg.segment) continue; // only masters
 
-        uint8_t payload[9];
+        uint8_t payload[kSyncPayloadLen];
         composeSyncPayload(i, payload);
 
         const bool changed = !cfg.syncPayloadValid || memcmp(payload, cfg.lastSyncPayload, sizeof(payload)) != 0;
@@ -2797,6 +2807,15 @@ void NeoPixelBusModule::loopSyncWatchdog()
     {
         auto& cfg = _segments[i];
         if (cfg.syncMode != 2 || !cfg.segment) continue; // only slaves
+        // Master silent while the slave shows a state of its EM: back to the own state (also without a timeout).
+        // A locked segment or the slave's own EM keeps the state; the return follows once that ends.
+        if (!cfg.locked && !cfg.emController.isRunning() &&
+            EffektketteSync::masterEmLost(cfg.masterEmShown, cfg.lastSyncRxMs, now))
+        {
+            leaveMasterEm(i);
+            logInfoP("Effektkette [%zu]: no sync for %lu ms, back to the own state", i,
+                     (unsigned long)EffektketteSync::kFollowLostMs);
+        }
         if (cfg.syncTimeoutSteps == 0) continue;         // no timeout configured
         if (cfg.lastSyncMs == 0) continue;               // not armed (fired already)
 
@@ -3120,11 +3139,7 @@ bool NeoPixelBusModule::executeEmChainAction(uint8_t action, int arg1, int arg2)
         }
         case NEO_EM_STOP:
         {
-            const bool emWasRunning = _segments[seg].emController.isRunning();
             stopEffektManager(seg);
-            // A stopped EM-action scene is not replayed at boot; a static scene marker stays.
-            if (emWasRunning && _sceneManager && _sceneManager->isEmActionScene((uint8_t)seg, _segments[seg].savedSceneNumber))
-                _segments[seg].savedSceneNumber = 0;
             return true;
         }
         case NEO_EM_CUE:
@@ -3155,7 +3170,10 @@ bool NeoPixelBusModule::executeEmChainAction(uint8_t action, int arg1, int arg2)
                 return false;
             }
             auto& cfg = _segments[seg];
+            if (arg2 != 2) leaveMasterEm(seg); // no longer a slave: back to the own state (reads the slave mode)
             cfg.syncMode = (uint8_t)arg2;
+            cfg.emController.setKeepVirtualBand(arg2 == 1); // a master's EM runs over the band
+            cfg.followCueNum = 0; // slave: the next telegram applies the master cue again (followEmId marks the cue left)
             cfg.localOverride = false;
             cfg.lastRxPower = 0xFF; // the next telegram applies its power again
             if (arg2 != 2) cfg.lastSyncMs = 0;
@@ -3164,8 +3182,11 @@ bool NeoPixelBusModule::executeEmChainAction(uint8_t action, int arg1, int arg2)
         case NEO_CHAIN_OVERRIDE:
         {
             if (arg2 != 0 && arg2 != 1) return false;
+            // "Lokal hat Vorrang": the follow state changes; own state back, the next telegram keeps it aside again
+            if (_segments[seg].syncOverridePolicy == 1) EffektketteSync::endMasterEm(_segments[seg]);
             _segments[seg].localOverride = (arg2 == 1);
             _segments[seg].lastRxPower = 0xFF;
+            _segments[seg].followCueNum = 0; // the next telegram applies the master cue again (followEmId marks the cue left)
             return true;
         }
         case NEO_CHAIN_TRIGGER:
@@ -4946,6 +4967,8 @@ void NeoPixelBusModule::applySegmentConfiguration()
         }
 
         // Apply Effektkette (virtual band)
+        // A master's EM keeps the band: its cues run over the whole chain (slaves follow via the sync)
+        config.emController.setKeepVirtualBand(config.syncMode == 1);
         if (config.syncMode != 0 && config.virtualTotalLength > 0)
         {
             config.segment->setVirtualBand(config.virtualTotalLength, config.virtualOffset);
@@ -6005,9 +6028,7 @@ void NeoPixelBusModule::loopEffektManager()
         cfg.emController.tick(cfg.segment, _emData);
         if (wasRunning && !cfg.emController.isRunning())
         {
-            // A finished one-shot EM-action scene is not replayed at boot; a static scene marker stays.
-            if (_sceneManager && _sceneManager->isEmActionScene((uint8_t)i, cfg.savedSceneNumber))
-                cfg.savedSceneNumber = 0;
+            clearEmActionScene(i);
             finishEmStop(i, cfg.emStopReturnMode);
         }
 
@@ -6116,9 +6137,7 @@ void NeoPixelBusModule::startEffektManagerFresh(size_t segmentIndex, uint8_t emI
                     (int)header.cueCount);
     }
 
-    // Effektkette master: keep sending the direct state while the EM runs.
     const bool wasRunning = cfg.emController.isRunning();
-    if (!wasRunning) captureSyncFreeze(segmentIndex);
 
     // The first cue renders and enters its effect at master x cue: master = (intent, 0 -> full)
     // x global before the restart; a refused start keeps the old master.
@@ -6144,6 +6163,11 @@ void NeoPixelBusModule::startEffektManagerFresh(size_t segmentIndex, uint8_t emI
         cfg.suspendedByPower = false;
         cfg.hiddenEffectChange = false; // the first cue was entered just now
         cfg.savedBrightness = startIntent;
+        // Effektkette slave: its own EM owns the segment and is its own state (saved* = own state again). After it
+        // the next telegram applies the master cue again, or (master without EM) reloads the master effect:
+        // followEmId stays as the "cue left" mark.
+        EffektketteSync::ownEmStarts(cfg, wasRunning);
+        cfg.followCueNum = 0;
         // A colour ramp would keep changing the cue colour; a brightness ramp dims the EM and stays,
         // unless the start lifted intent 0 (the ramp would dim it again, like applyBrightnessIntent).
         for (unsigned c = SegmentConfig::RED; c <= SegmentConfig::CCT; ++c) cfg.ramps[c].active = false;
@@ -6186,6 +6210,7 @@ void NeoPixelBusModule::stopEffektManager(size_t segmentIndex)
     // segment — otherwise it would clobber a manual color/effect/brightness the user just set.
     // isRunning() is also true for a paused EM.
     const bool wasRunning = cfg.emController.isRunning();
+    if (wasRunning) clearEmActionScene(segmentIndex);
     cfg.emController.stop(cfg.segment, EM_STOP_LAST);
     if (wasRunning) finishEmStop(segmentIndex, mode);
     sendEmStatusKOs(segmentIndex);
@@ -6196,14 +6221,39 @@ void NeoPixelBusModule::stopEffektManager(size_t segmentIndex)
  * OFF, an EM started on a switched-off segment, or own power OFF end dark; otherwise the effect
  * restarts (dark until global ON while suspended by global power).
  */
+/**
+ * @brief An EM that stops, finishes or is replaced: an EM-action scene marker is dropped (not replayed at boot), a
+ *        static scene marker stays.
+ * @note Called before the EM ends: a chain slave keeps saved* aside when its own EM ends (ownEmEnds()).
+ */
+void NeoPixelBusModule::clearEmActionScene(size_t segmentIndex)
+{
+    if (segmentIndex >= _segments.size() || !_sceneManager) return;
+    auto& cfg = _segments[segmentIndex];
+    if (_sceneManager->isEmActionScene(static_cast<uint8_t>(segmentIndex), cfg.savedSceneNumber)) cfg.savedSceneNumber = 0;
+}
+
 void NeoPixelBusModule::finishEmStop(size_t segmentIndex, uint8_t mode)
 {
     if (segmentIndex >= _segments.size()) return;
     auto& cfg = _segments[segmentIndex];
     if (!cfg.segment) return;
 
-    cfg.syncFreezeValid = false;
-    if (mode == EM_STOP_DEFAULT) applySegmentDefaultState(segmentIndex);
+    if (mode == EM_STOP_DEFAULT)
+    {
+        // A following slave shows (and stores) the ETS defaults now, until the master overrides them
+        cfg.followEmId = EM_NONE;
+        cfg.followCueNum = 0;
+        cfg.chainCueBri = 255;
+        EffektketteSync::endMasterEm(cfg);
+        cfg.masterEmBehindOwnEm = false; // shows the ETS defaults, not the master EM state
+        applySegmentDefaultState(segmentIndex);
+    }
+    else
+    {
+        // "Letzter Zustand" shows the state from the EM start again, "Aus" keeps it under the OFF
+        EffektketteSync::ownEmEnds(cfg);
+    }
 
     if (mode == EM_STOP_OFF || cfg.emStartedFromOff || cfg.savedPower == 0)
     {
@@ -6215,6 +6265,7 @@ void NeoPixelBusModule::finishEmStop(size_t segmentIndex, uint8_t mode)
     }
     else
     {
+        renderFromMaster(cfg); // restoreDirectState() renders at master; a following slave scales by its cue
         cfg.segment->resume();
         reEnterEffect(segmentIndex);
     }
@@ -6249,7 +6300,9 @@ void NeoPixelBusModule::interruptEmIfRunning(size_t segmentIndex)
     auto& cfg = _segments[segmentIndex];
     if (!cfg.segment || !cfg.emController.isRunning()) return;
     // Halt the EM without restoring the pre-EM state — the triggering direct KO sets the new visual.
+    clearEmActionScene(segmentIndex);
     cfg.emController.stop(cfg.segment, EM_STOP_LEAVE);
+    EffektketteSync::ownEmEnds(cfg); // chain slave: the command lasts until the next telegram, as under a master EM
     // The cue's colour and effect stay: they are the segment's direct state from now on.
     captureDirectColor(segmentIndex);
     // A direct effect renders at the master (intent x global), like the "Letzter Zustand" return.
@@ -6262,7 +6315,6 @@ void NeoPixelBusModule::interruptEmIfRunning(size_t segmentIndex)
     cfg.suspendedByPower = false;
     cfg.emStartedFromOff = false;
     cfg.pendingPowerOnRestart = false;
-    cfg.syncFreezeValid = false;
     // A manually paused EM froze the segment; the direct command shows on a visible segment.
     // A dark segment stays stopped: the command is recorded and shown at the next ON.
     if (isSegmentVisible(cfg) && cfg.segment->isPaused())
@@ -6339,8 +6391,8 @@ void NeoPixelBusModule::segmentOff(size_t segmentIndex, bool show)
     cfg.cancelDimming(); // OFF freezes every channel at its last committed target
 
 
-    // Direct state for power-on and flash; under an EM the segment shows the cue instead.
-    if (!emRunning && cfg.savedPower != 0)
+    // Direct state for power-on and flash; under an own or the chain master's EM the segment shows a cue instead.
+    if (!emRunning && !showsMasterEm(cfg) && cfg.savedPower != 0)
     {
         captureDirectColor(segmentIndex);
         Effect* effect = seg->getEffect();
@@ -6362,7 +6414,8 @@ void NeoPixelBusModule::captureDirectColor(size_t segmentIndex)
 {
     if (segmentIndex >= _segments.size()) return;
     auto& cfg = _segments[segmentIndex];
-    if (!cfg.segment || cfg.emController.isRunning()) return;
+    // Under an own or the chain master's EM the segment shows a cue, not its direct state.
+    if (!cfg.segment || cfg.emController.isRunning() || showsMasterEm(cfg)) return;
     const uint32_t primary = cfg.segment->getPrimaryColor(); // 0xRRGGBBWW
     cfg.savedR = (primary >> 24) & 0xFF;
     cfg.savedG = (primary >> 16) & 0xFF;
@@ -6580,10 +6633,65 @@ void NeoPixelBusModule::applyBrightnessIntent(size_t segmentIndex)
     }
     const uint8_t effective = (uint8_t)((uint16_t)cfg.savedBrightness * _globalBrightness / 255);
     seg->setMasterBrightness(effective);
+    renderFromMaster(cfg);
+}
+
+/**
+ * @brief Render brightness from the segment master: a running EM re-derives it (master x cue, not during a
+ *        crossfade), a slave following a master EM scales by that cue brightness, otherwise render = master.
+ */
+void NeoPixelBusModule::renderFromMaster(SegmentConfig& cfg)
+{
+    Segment* seg = cfg.segment;
+    if (!seg) return;
     if (cfg.emController.isRunning())
         cfg.emController.reapplyMasterBrightness(seg);
-    else
-        seg->setBrightness(effective);
+    else // cue brightness 255 (no master EM, not a following slave): render = master
+        seg->setBrightness(EffektketteSync::renderBrightness(
+            seg->getMasterBrightness(),
+            EffektketteSync::slaveCueBrightness(cfg.syncMode, cfg.syncOverridePolicy, cfg.localOverride, cfg.chainCueBri)));
+}
+
+/**
+ * @brief Slave leaves a state of the master's EM (master silent, segment no longer a slave): the shown state is
+ *        replaced by the slave's own direct state (saved effect and colours, else the ETS ones), render = master.
+ * @note "Lokal hat Vorrang" after a local command or a locked segment already shows its own state: fields only.
+ */
+void NeoPixelBusModule::leaveMasterEm(size_t segmentIndex)
+{
+    if (segmentIndex >= _segments.size()) return;
+    auto& cfg = _segments[segmentIndex];
+    Segment* seg = cfg.segment;
+    if (!seg) return;
+    const bool showsEm = showsMasterEm(cfg) && !cfg.locked && !cfg.emController.isRunning();
+    cfg.followEmId = EM_NONE;
+    cfg.followCueNum = 0;
+    cfg.chainCueBri = 255;
+    EffektketteSync::endMasterEm(cfg); // saved* = own state again
+    cfg.masterEmBehindOwnEm = false;
+    if (showsEm)
+    {
+        const uint8_t prevChannel = _channelIndex;
+        _channelIndex = static_cast<uint8_t>(segmentIndex);
+        if (cfg.savedEffectValid)
+            applyEffectToSegment(seg, cfg.savedEffectType);
+        else if (segmentIndex < kStatusSegmentMax) // ETS parameters exist only for the KO channels
+            applyEffectToSegment(seg, static_cast<uint8_t>(ParamNEO_NEONEOEffectType));
+        if (cfg.savedValid)
+        {
+            seg->setPrimaryColor(cfg.savedR, cfg.savedG, cfg.savedB, cfg.savedWW, cfg.savedCW);
+            seg->getConfig().primaryKelvin = cfg.savedKelvin;
+            seg->setSecondaryColor(cfg.savedSecondaryR, cfg.savedSecondaryG, cfg.savedSecondaryB,
+                                   cfg.savedSecondaryWW, cfg.savedSecondaryCW);
+        }
+        else if (segmentIndex < kStatusSegmentMax)
+        {
+            applyStartupColors(seg);
+        }
+        _channelIndex = prevChannel;
+        hideIfNotVisible(segmentIndex);
+    }
+    renderFromMaster(cfg);
 }
 
 /**

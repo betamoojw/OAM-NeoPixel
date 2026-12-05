@@ -6,6 +6,7 @@
 #include "versions.h" // Generated module versions (MODULE_NeoPixel_Version)
 
 #include "EffektManager.h"      // Effektmanager sequencer
+#include "EffektketteSync.h"    // Effektkette sync telegram: EM bytes, cue follow
 #include "HclPixelTransform.h"  // HCL pixel transformation callback
 #include "NeoPixel.h"           // from https://github.com/OpenKNX/OFM-NeoPixel
 #include "NeoPixelEmConsole.h"  // Console bridge (OFM rendering, OAM data/actions)
@@ -79,6 +80,9 @@ class NeoPixelBusModule : public OpenKNX::Module
     friend class NeoPixelStudio;
 
   public:
+    /// Effektkette sync telegram bytes in use (KO "Effektkette Sync", 14 bytes): layout at composeSyncPayload()
+    static constexpr uint8_t kSyncPayloadLen = EffektketteSync::kPayloadLen;
+
     // Segment Configuration Structure
     struct SegmentConfig
     {
@@ -108,14 +112,18 @@ class NeoPixelBusModule : public OpenKNX::Module
         // ── Effektkette runtime state (not persisted) ─────────────────────
         uint32_t lastSyncMs = 0;         ///< millis() when last sync was received
         uint32_t lastSyncRxMs = 0;       ///< millis() of the last received sync telegram (0 = none since boot)
-        uint8_t lastRxPayload[9] = {};   ///< slave: payload of the last received sync telegram (status page)
+        uint8_t lastRxPayload[kSyncPayloadLen] = {}; ///< slave: payload of the last received sync telegram (status page)
         bool rxPayloadValid = false;     ///< lastRxPayload holds a received payload
         bool localOverride = false;      ///< local KO has overridden sync state
-        uint8_t lastSyncPayload[9] = {}; ///< last payload sent by master (change detection)
+        uint8_t lastSyncPayload[kSyncPayloadLen] = {}; ///< last payload sent by master (change detection)
         uint32_t lastSyncSentMs = 0;     ///< millis() when master last sent a sync telegram
         bool syncPayloadValid = false;   ///< lastSyncPayload contains a sent payload
-        uint8_t syncFreezePayload[9] = {}; ///< master: direct state captured at EM start, sent while the EM runs
-        bool syncFreezeValid = false;      ///< syncFreezePayload holds the state of the current EM run
+        uint8_t followEmId = 0;            ///< slave: master EM whose cue this segment shows (0 = none)
+        uint8_t followCueNum = 0;          ///< slave: master cue (1-based) this segment shows
+        uint8_t chainCueBri = 255;         ///< slave: cue brightness of the master EM it renders at (255 = no EM)
+        bool masterEmShown = false;        ///< slave: last applied telegram had a master EM
+        EffektketteSync::OwnState chainOwn = {}; ///< slave: own saved* state while masterEmShown (persisted instead of saved*)
+        bool masterEmBehindOwnEm = false;  ///< slave: the running own EM started over a master EM state
         uint8_t lastRxPower = 0xFF;        ///< slave: power bit of the last applied telegram (0xFF = unknown)
 
         // ── Effektmanager ─────────────────────────────────────────────────
@@ -508,8 +516,12 @@ class NeoPixelBusModule : public OpenKNX::Module
     // ── Effektkette ──────────────────────────────────────────────────────
     static constexpr uint32_t kSyncHeartbeatMs = 3000; ///< master re-sends an unchanged payload after this time
     static constexpr uint32_t kSyncMinGapMs = 300;     ///< master: minimum gap between change telegrams
-    void composeSyncPayload(size_t segmentIndex, uint8_t* payload); ///< 9-byte master state snapshot
-    void composeLiveSyncPayload(size_t segmentIndex, uint8_t* payload); ///< bytes 1..8 from the live segment
+    void composeSyncPayload(size_t segmentIndex, uint8_t* payload); ///< master state, kSyncPayloadLen bytes
+    /// Slave shows a state of the master's EM, not its direct state ("Lokal hat Vorrang" after a local command: direct)
+    static bool showsMasterEm(const SegmentConfig& cfg)
+    {
+        return EffektketteSync::showsMasterEmOf(cfg);
+    }
     void sendSyncTelegram(size_t segmentIndex);
     void receiveSyncTelegram(size_t segmentIndex, const uint8_t* payload, uint8_t len);
     void loopSyncMaster(); ///< Master: detect state changes (colour/speed/brightness/power) and send sync
@@ -556,10 +568,12 @@ class NeoPixelBusModule : public OpenKNX::Module
     bool startPowerOnEm(size_t segmentIndex, uint8_t emId); ///< fresh start of the power-on EM; false if refused
     void reEnterEffect(size_t segmentIndex);         ///< restart the current effect (nullptr: saved or ETS effect)
     void applyBrightnessIntent(size_t segmentIndex); ///< master = (intent, 0 -> 255) x global; render or EM re-derive
+    void renderFromMaster(SegmentConfig& cfg);       ///< render = master, x cue under a running EM or a followed master cue
+    void clearEmActionScene(size_t segmentIndex);   ///< before an EM ends: drop an EM-action scene marker
+    void leaveMasterEm(size_t segmentIndex);         ///< slave: back to its own direct state from a master EM state
     void hideIfNotVisible(size_t segmentIndex);      ///< after an effect/cue change: keep a hidden segment dark
     void globalSuspendSegment(size_t segmentIndex);  ///< global OFF step for one segment (no show)
     void globalResumeSegment(size_t segmentIndex);   ///< global ON step for one segment
-    void captureSyncFreeze(size_t segmentIndex);     ///< Effektkette master: freeze the direct state before an EM run
     uint8_t effectiveStartupBehavior(size_t segmentIndex); ///< 0=Aus, 1=Letzter Zustand, 2=An (ETS-Werte) (segment overrides global)
     void sendEmStatusKOs(size_t segmentIndex);
     void sendEffectTextStatusKO(size_t segmentIndex);

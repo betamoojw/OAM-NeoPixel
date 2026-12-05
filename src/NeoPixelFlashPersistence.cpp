@@ -137,13 +137,15 @@ void NeoPixelFlashPersistence::writeToFlash()
             secondary[2] = c.b2();
             secondary[3] = c.ww2();
             secondary[4] = c.cw2();
-            if (cfg.emController.isRunning())
+            // Under an own EM or the chain master's EM the live secondary is the cue's: the own one instead
+            const EffektketteSync::OwnState own = EffektketteSync::ownState(cfg);
+            if (cfg.emController.isRunning() || (NeoPixelBusModule::showsMasterEm(cfg) && own.valid))
             {
-                secondary[0] = cfg.savedSecondaryR;
-                secondary[1] = cfg.savedSecondaryG;
-                secondary[2] = cfg.savedSecondaryB;
-                secondary[3] = cfg.savedSecondaryWW;
-                secondary[4] = cfg.savedSecondaryCW;
+                secondary[0] = own.r2;
+                secondary[1] = own.g2;
+                secondary[2] = own.b2;
+                secondary[3] = own.ww2;
+                secondary[4] = own.cw2;
             }
         }
         openknx.flash.write(secondary, sizeof(secondary));
@@ -480,8 +482,8 @@ void NeoPixelFlashPersistence::restoreStatesAfterStartup()
             const uint8_t globalB = _module->getGlobalBrightness();
             auto scaled = [globalB](uint8_t intent) { return (uint8_t)((uint16_t)intent * globalB / 255); };
 
-            // A scene or EM start snapshots the live direct state (EM return "Letzter Zustand",
-            // Effektkette freeze): put the saved one on the segment first, not the ETS boot state.
+            // A scene or EM start snapshots the live direct state (EM return "Letzter Zustand"):
+            // put the saved one on the segment first, not the ETS boot state.
             if (cfg.savedSceneNumber > 0 || cfg.emController.lastEmId() != EM_NONE)
             {
                 if (cfg.savedEffectValid) _module->applyEffectToSegment(seg, cfg.savedEffectType);
@@ -540,7 +542,6 @@ void NeoPixelFlashPersistence::restoreStatesAfterStartup()
                 // must be honoured, matching the non-EM restore branch below. savedBrightness is always
                 // a valid value here (flash field is always written / boot-seeded).
                 seg->setMasterBrightness(scaled(cfg.savedBrightness));
-                _module->captureSyncFreeze(i); // Effektkette master: the state the segment returns to after the EM
                 cfg.emController.restoreState(seg, _module->_emData);
                 if (flashPower == 0) _module->segmentOff(i, false); // paused, the next ON resumes it
 #ifdef OPENKNX_DEBUG
@@ -711,16 +712,17 @@ bool NeoPixelFlashPersistence::saveSegmentState(uint8_t segmentIndex, SegmentFla
 
     // Save color: the live primary colour, which follows every colour path (direct, relative,
     // dimming, presets, scenes) and is kept while the segment is off. The saved snapshot instead
-    // while an EM runs (the primary is the cue colour). Never the pixel buffer: it holds the
-    // rendered, brightness-scaled output and is blanked by prepareLedShutdown() before Common
-    // saves on restart / ETS download.
-    if (cfg.savedValid && cfg.emController.isRunning())
+    // while an EM runs (the primary is the cue colour); a chain slave showing the master's EM saves
+    // its own state kept aside. Never the pixel buffer: it holds the rendered, brightness-scaled
+    // output and is blanked by prepareLedShutdown() before Common saves on restart / ETS download.
+    const EffektketteSync::OwnState own = EffektketteSync::ownState(cfg);
+    if (own.valid && (cfg.emController.isRunning() || NeoPixelBusModule::showsMasterEm(cfg)))
     {
-        state.r = cfg.savedR;
-        state.g = cfg.savedG;
-        state.b = cfg.savedB;
-        state.ww = cfg.savedWW;
-        state.cw = cfg.savedCW;
+        state.r = own.r;
+        state.g = own.g;
+        state.b = own.b;
+        state.ww = own.ww;
+        state.cw = own.cw;
     }
     else
     {
@@ -741,10 +743,10 @@ bool NeoPixelFlashPersistence::saveSegmentState(uint8_t segmentIndex, SegmentFla
     state.validFlags |= 0x04;
 
     // NEW: Save effect state if changed via KO
-    if (cfg.savedEffectValid || cfg.savedLastWasEffect)
+    if (own.effectValid || own.lastWasEffect)
     {
-        state.effectType = cfg.savedEffectType;
-        state.effectFlags = (cfg.savedEffectValid ? 0x01 : 0) | (cfg.savedLastWasEffect ? 0x02 : 0);
+        state.effectType = own.effectType;
+        state.effectFlags = (own.effectValid ? 0x01 : 0) | (own.lastWasEffect ? 0x02 : 0);
         state.validFlags |= 0x08 | 0x10; // Mark effect fields as valid
     }
     else
@@ -754,7 +756,7 @@ bool NeoPixelFlashPersistence::saveSegmentState(uint8_t segmentIndex, SegmentFla
     }
 
     // reserved[0] = last active scene number (0 = no scene)
-    state.reserved[0] = cfg.savedSceneNumber;
+    state.reserved[0] = own.scene;
     // reserved[1] = last active Effektmanager ID (0 = none)
     // Before the startup restore no EM runs yet: keep the EM loaded from flash
     if (_module->_startupRestoreDone) cfg.emController.saveState();

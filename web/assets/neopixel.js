@@ -81,7 +81,7 @@
       return { a: s.a, b: s.b, geo: is1D(s.geo) ? [0] : s.geo.slice(0, 4), st: !start ? 'wait' : s.lock && s.vis ? 'lock' : s.vis ? 'on' : 'off', locked: s.lock, bri: s.bri,
         c1: s.c, w: s.w, cw: layout === 'RGBCCT' ? s.cw : 0, c2: s.c2 ? hex6(s.c2) : '', fx: fxName(s.fx), fxId: s.fx,
         em: s.rs ? s.em : 0, cue: s.cue, ems: s.rs === 1 ? 'run' : s.rs === 2 ? (s.susp ? 'susp' : 'pause') : 'stop', cueEl: s.el / 1000, stopRet: s.ret === 2 ? 'Aus' : s.ret === 1 ? 'Default' : 'Letzter Zustand',
-        ch: c.m ? { m: c.m, pol: c.pol, to: c.to, total: c.total, off: c.off, age: Math.max(0, c.m === 2 ? c.rx : c.tx), none: (c.m === 2 ? c.rx : c.tx) < 0, timeout: !!c.tmo, wait: !start, override: !!c.ov, pl: c.pl } : { m: 0 },
+        ch: c.m ? { m: c.m, pol: c.pol, to: c.to, total: c.total, off: c.off, age: Math.max(0, c.m === 2 ? c.rx : c.tx), none: (c.m === 2 ? c.rx : c.tx) < 0, timeout: !!c.tmo, wait: !start, override: !!c.ov, bs: !!c.bs, pl: c.pl } : { m: 0 },
         hcl: s.hcl, hclSrc: s.hm === 1 ? 'Lichtmanager ' + s.hl + ' (global)' : s.hm === 2 ? 'eigener Lichtmanager-Kanal ' + s.hl : '', scenes: scenes.length ? scenes : null, scene: s.scene, gs: s.gs };
     });
     L.ems = (ems || []).filter(function (e) { return e.id <= L.emCount; }).map(function (e) {
@@ -160,7 +160,7 @@
   function emOn(s) { return !!s.em && /run|pause/.test(s.ems || ''); }
   // What a segment shows now: the active cue while an EM runs, else the direct state.
   function lookOf(s) { return { fx: s.fx, c1: s.c1, w: s.w, cw: s.cw, bri: s.bri }; } // the device reports the cue state as the segment state
-  function bandSuspended(s) { return !!(s.ch.m && emOn(s)); } // EffektManager pauses the virtual band while an EM runs
+  function bandSuspended(s) { return !!(s.ch.m && s.ch.bs); } // firmware: an EM of this segment paused its band (a master's EM keeps it)
   // li = LED index inside the panel, po = where that panel starts in the chain band (own offset for this device).
   // Returns [R,G,B shown (white mixed in), intensity, r,g,b,w,cw as in the buffer] or null; other chain devices are not visible from here.
   function segPx(s, li, t, po) { return po === own(s) && li <= s.b - s.a ? livePx(s.a + li) : null; }
@@ -733,13 +733,13 @@
     var s = sc.segs[ch.seg], me = ch.nodes.filter(function (n) { return n.me; })[0], H2 = is2D(s.geo) && ch.total % s.geo[1] === 0 ? s.geo[1] : 0, h = '', susp = bandSuspended(s);
     if (!me) { setH($('chain'), '<div class="np-empty">Kettendaten unvollständig.</div>'); return; }
     if (susp) h += '<div class="np-note warn"><b>Kette ausgesetzt:</b> EM ' + s.em + ' läuft auf diesem Gerät. Es zeigt den EM nur auf seiner eigenen ' + (H2 ? 'Matrix ' + s.geo[0] + ' × ' + s.geo[1] + ', nicht auf der gemeinsamen Fläche ' + ch.total / H2 + ' × ' + H2 : 'LED-Reihe') + '. ' +
-      (me.role === 'Master' ? 'Die Slaves bekommen weiter den Zustand von vor dem EM-Start; ohne eigenen EM zeigen sie diesen Zustand auf der gemeinsamen Fläche.' : 'Sync-Telegramme vom Master werden ignoriert, halten aber die Timeout-Überwachung am Leben.') + '</div>';
+      'Sync-Telegramme vom Master werden ignoriert, halten aber die Timeout-Überwachung am Leben.</div>';
     if (me.wait) h += '<div class="np-note info"><b>Startphase:</b> Die Sync-Überwachung beginnt erst nach der Startverzögerung; bis dahin zählt kein Timeout.</div>';
     if (me.timeout) h += '<div class="np-note bad"><b>Kein Sync vom Master ' + (s.ch.none ? 'seit dem Start' : 'seit ' + s.ch.age + ' s') + '</b> (Timeout ' + s.ch.to * 10 + ' s). Das Segment „' + segLabel(ch.seg) + '“ wurde ausgeschaltet; das nächste Sync-Telegramm schaltet es wieder nach Vorgabe des Masters.</div>';
     h += '<div class="np-card"><div class="np-card-h"><h3>' + segLabel(ch.seg) + ' · ' + me.role + '</h3>' + (me.timeout ? pill('bad', 'Timeout') : me.wait ? pill('idle', 'Startphase') : me.link === 'wait' ? pill('idle', me.role === 'Master' ? 'noch nichts gesendet' : 'noch kein Sync') : me.link === 'late' ? pill('warn', 'Sync verspätet') : susp ? pill('warn', 'ausgesetzt (EM ' + s.em + ')') : pill('ok', me.role === 'Master' ? 'sendet' : 'empfängt')) + '<span class="np-sp"></span><span class="np-f">Namen und Lage der anderen Geräte stammen aus der Anordnung</span></div><canvas class="np-stage" id="chaincv"></canvas>' +
       '<div class="np-cap">' + ledLegend() + '</div><div class="np-cap"><span class="np-key"><i style="background:' + GREEN + '"></i>Sync-Telegramm alle 3 s (Lebenszeichen), bei Änderung sofort</span><span>grün umrandet = dieses Gerät</span><span>gestrichelt = andere Geräte, von hier nicht überwacht</span></div></div>';
-    var pl = s.ch.pl, plTxt = pl ? fxName(pl[1]) + ' ' + hex6(pl[3] << 16 | pl[4] << 8 | pl[5]).toUpperCase() + (pl[6] ? ' + W ' + pl[6] : '') + (pl[8] ? ' + CW ' + pl[8] : '') + ', ' + (pl[0] & 1 ? 'Ein' : 'Aus') + ' · ' + Math.round(pl[7] * 100 / 255) + ' %' : '';
-    var sent = me.role === 'Master' ? (s.ch.none ? 'noch nichts gesendet' : 'vor ' + s.ch.age + ' s · ' + (susp ? 'Zustand vor dem EM-Start: ' : '') + plTxt) : '';
+    var pl = s.ch.pl, plTxt = pl ? fxName(pl[1]) + ' ' + hex6(pl[3] << 16 | pl[4] << 8 | pl[5]).toUpperCase() + (pl[6] ? ' + W ' + pl[6] : '') + (pl[8] ? ' + CW ' + pl[8] : '') + ', ' + (pl[0] & 1 ? 'Ein' : 'Aus') + ' · ' + Math.round(pl[7] * 100 / 255) + ' %' + (pl[9] ? ' · EM ' + pl[9] + ' Cue ' + pl[10] : '') : '';
+    var sent = me.role === 'Master' ? (s.ch.none ? 'noch nichts gesendet' : 'vor ' + s.ch.age + ' s · ' + plTxt) : '';
     h += '<div class="np-two"><div class="np-card"><div class="np-card-h"><h3>Was dieses Gerät weiß</h3></div><div class="np-card-b np-kv">' +
       '<i>Rolle</i><b>' + me.role + (me.role === 'Slave' ? ' · ' + ['Sync übernimmt immer', 'Lokal hat Vorrang'][s.ch.pol] : '') + '</b>' +
       '<i>Gesamtlänge (konfiguriert)</i><b>' + fmt(ch.total) + ' LEDs</b><i>Eigener Versatz (konfiguriert)</i><b>' + s.ch.off + ' · Teil ' + s.ch.off + '–' + (s.ch.off + s.b - s.a) + '</b>' +

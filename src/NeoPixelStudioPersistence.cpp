@@ -56,9 +56,9 @@ std::string NeoPixelStudio::exportSegment(size_t index, bool forSave, std::strin
         error = "Segment hat keinen aktiven Effekt";
         return {};
     }
-    if (forSave && cfg.emController.isRunning())
+    if (forSave && (cfg.emController.isRunning() || NeoPixelBusModule::showsMasterEm(cfg)))
     {
-        error = "Vor dem Speichern einen direkten Effekt wählen; ein Effektmanager läuft";
+        error = "Vor dem Speichern einen direkten Effekt wählen; ein Effektmanager läuft oder das Segment zeigt den Effektmanager des Ketten-Masters";
         return {};
     }
     const auto& c = segment->getConfig();

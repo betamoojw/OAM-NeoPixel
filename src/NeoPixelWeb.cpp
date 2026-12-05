@@ -555,17 +555,21 @@ void NeoPixelWeb::appendSegment(std::string& j, size_t i)
     addf(j, ",\"sc\":%u,\"scene\":%u,\"hcl\":%u,\"hm\":%u,\"hl\":%u", (unsigned)scenes, (unsigned)cfg.savedSceneNumber,
          i < NeoPixelBusModule::kStatusSegmentMax ? (unsigned)m._hclSegmentStatusKelvin[i] : 0u, (unsigned)hm, (unsigned)hl);
 
-    // Effektkette: rx/tx = seconds since the last received/sent telegram, -1 = none since boot
+    // Effektkette: rx/tx = seconds since the last received/sent telegram, -1 = none since boot;
+    // bs = band suspended: a configured band paused by an EM of this segment (a master's EM keeps it)
+    const bool bandSuspended = seg && cfg.virtualTotalLength > 0 && cfg.emController.isRunning() && !seg->isVirtualBand();
     const bool timeout = cfg.syncMode == 2 && cfg.syncTimeoutSteps > 0 && cfg.lastSyncMs == 0 && m._startupRestoreDone;
     addf(j, ",\"ch\":{\"m\":%u,\"pol\":%u,\"to\":%u,\"total\":%u,\"off\":%u,\"rx\":%ld,\"tx\":%ld,\"tmo\":%u,\"ov\":%u",
          (unsigned)cfg.syncMode, (unsigned)cfg.syncOverridePolicy, (unsigned)cfg.syncTimeoutSteps, (unsigned)cfg.virtualTotalLength,
          (unsigned)cfg.virtualOffset, cfg.lastSyncRxMs ? (long)((now - cfg.lastSyncRxMs) / 1000) : -1L,
          cfg.lastSyncSentMs ? (long)((now - cfg.lastSyncSentMs) / 1000) : -1L, timeout ? 1 : 0, cfg.localOverride ? 1 : 0);
-    // master: payload of the last telegram (while an EM runs: the frozen pre-EM state it sends); slave: last received
-    const uint8_t* pl = cfg.syncFreezeValid && cfg.emController.isRunning() ? cfg.syncFreezePayload : cfg.syncPayloadValid ? cfg.lastSyncPayload : nullptr;
+    addf(j, ",\"bs\":%u", bandSuspended ? 1 : 0);
+    // master: payload of the last telegram; slave: last received (layout: NeoPixelBusModule::composeSyncPayload)
+    const uint8_t* pl = cfg.syncPayloadValid ? cfg.lastSyncPayload : nullptr;
     if (cfg.syncMode == 2 && cfg.rxPayloadValid) pl = cfg.lastRxPayload; // slave: what the master sent last
     if (pl && (cfg.syncMode == 1 || cfg.syncMode == 2))
-        addf(j, ",\"pl\":[%u,%u,%u,%u,%u,%u,%u,%u,%u]", pl[0], pl[1], pl[2], pl[3], pl[4], pl[5], pl[6], pl[7], pl[8]);
+        addf(j, ",\"pl\":[%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u]", pl[0], pl[1], pl[2], pl[3], pl[4], pl[5], pl[6], pl[7], pl[8],
+             pl[9], pl[10], pl[11]);
     j += "}}";
 }
 

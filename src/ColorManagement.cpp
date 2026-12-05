@@ -48,10 +48,7 @@ void ColorManagement::applyGlobalBrightness(uint8_t brightness)
             // (master x cue/255) via reapplyMasterBrightness; a non-EM effect uses master directly.
             // Single-pathed to avoid double-scaling the EM.
             cfg.segment->setMasterBrightness(effectiveBrightness);
-            if (cfg.emController.isRunning())
-                cfg.emController.reapplyMasterBrightness(cfg.segment);
-            else
-                cfg.segment->setBrightness(effectiveBrightness);
+            _module->renderFromMaster(cfg); // EM or followed master cue: x cue
 
             logDebugP("Segment %zu brightness: saved=%d%%, global=%d%%, effective=%d%%",
                       i,
@@ -86,10 +83,7 @@ void ColorManagement::restoreOriginalBrightness()
 
             // Route through master so a running EM picks it up (see applyGlobalBrightness)
             cfg.segment->setMasterBrightness(originalBrightness);
-            if (cfg.emController.isRunning())
-                cfg.emController.reapplyMasterBrightness(cfg.segment);
-            else
-                cfg.segment->setBrightness(originalBrightness);
+            _module->renderFromMaster(cfg); // EM or followed master cue: x cue
 
             logDebugP("Restored segment %zu brightness to saved: %d%%",
                       i, (originalBrightness * 100 + 127) / 255);

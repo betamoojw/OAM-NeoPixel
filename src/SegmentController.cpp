@@ -55,11 +55,8 @@ void SegmentController::processActiveDimming()
 
                 stepDone = stepDone || newDesired == 0 || newDesired == 255;
                 seg->setMasterBrightness(effective);
-                if (segConfig.emController.isRunning())
-                    // EM owns the render brightness — re-derive it from the new master immediately.
-                    segConfig.emController.reapplyMasterBrightness(seg);
-                else
-                    seg->setBrightness(effective);
+                // EM or followed master cue: render = master x cue; otherwise render = master.
+                _module->renderFromMaster(segConfig);
                 break;
             }
 
