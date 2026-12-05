@@ -17,7 +17,7 @@
     ApplicationVersion="1.0"
     ReplacesVersionsDownTo="0.1"
     ApplicationRevision="0"
-    ProductName="OpenKNX NeoPixel"
+    ProductName="NeoPixel"
     BusCurrent="30"
     BuildSuffix=""
     BuildSuffixText=""
