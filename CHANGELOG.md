@@ -110,7 +110,7 @@ the device in ETS and download it completely.
 * ESP32 targets with 4 MB flash (Gledopto, QuinLED V3 and Octa V1, Dig2Go, OpenKNXiao C3/C6 Mini, KNeoPiX C3/C6) have no firmware update over KNX or WiFi: the partition table has one app slot; update them over USB
 * ESP32: one RMT channel per serial strip; ESP32-C3/C5/C6 have 2, ESP32-S3 4, ESP32 8. A strip beyond that stays dark (only a log error), not measured on hardware
 * Power measurement: SPI strips count in the budget but are not dimmed
-* KNeoPiX S3 _TPWIFI: run on a KNeoPiX S3 V1 (TP, WiFi, `/neo`); the web group monitor is off in these envs
+* KNeoPiX S3 _TPWIFI: run on a KNeoPiX S3 V1 (TP, WiFi, `/neo`)
 * `/neo` control has no access protection (OFM-Network has no login yet)
 * LPD6803 / P9813 on ESP32: the ESP32 SPI driver has no packing for them yet, the strip stays dark
 * Examples (`doc/examples`) are made for Dev 1.2 / Release 0.12 and not updated: the object numbers and the cue settings changed, and their device line (`NEOHW`) can no longer be imported (select the device by hand)
