@@ -2844,7 +2844,7 @@ void NeoPixelBusModule::showHelp()
     openknx.console.printHelpLine("neo led error <1-5>", "Test error blink code on STATUS LED");
     openknx.console.printHelpLine("neo led warn <1-3>", "Test warning pulsing on STATUS LED");
     openknx.console.printHelpLine("neo led clear", "Clear all NeoPixel blink codes");
-    openknx.console.printHelpLine("neo flash [seg]", "Show persisted flash contents (scene/EM/color/effect per segment)");
+    openknx.console.printHelpLine("neo flash [seg]", "Show the state the next flash save writes (scene/EM/color/effect per segment)");
 #ifdef OPENKNX_DEBUG
     // Add NeoPixel-specific debug commands
     openknx.console.printHelpLine("neoa", "Show NeoPixel ETS configuration analysis");
@@ -2966,7 +2966,7 @@ bool NeoPixelBusModule::processCommand(const std::string command, bool diagnose)
         std::string sub = (command.length() > 10) ? command.substr(10) : "";
         if (sub == "?")
         {
-            logInfoP("Usage: neo flash [seg]  — show persisted flash contents (all segments or one, seg=0-based)");
+            logInfoP("Usage: neo flash [seg]  — show the state the next flash save writes (all segments or one, seg=0-based)");
             return true;
         }
         int onlySeg = sub.empty() ? -1 : atoi(sub.c_str());
@@ -3031,17 +3031,14 @@ bool NeoPixelBusModule::emConsoleGetChainStatus(uint8_t seg, NeoChainSegStatus& 
 
 void NeoPixelBusModule::printFlashStateTable(int onlySeg)
 {
-    // The saved* fields are the decoded SegmentFlashState as restored at boot
-    // (see NeoPixelFlashPersistence::readFromFlash). The repurposed flash bytes
-    // map as: Scene = reserved[0] (savedSceneNumber), EM = reserved[1]
-    // (emController.lastEmId()). Output uses the shared console logger (no module
-    // prefix) to stay visually consistent with neo phys / neo seg / neo em.
+    // Shows the SegmentFlashState the next flash save writes (NeoPixelFlashPersistence::previewSegmentState),
+    // not the saved* working fields: under an own or the chain master's EM those differ from what is stored.
     const char* SEP = "═════════════════════════════════════════════════════════════════════════════";
 
     openknx.logger.log("");
     openknx.logger.color(CONSOLE_HEADLINE_COLOR);
     openknx.logger.log(SEP);
-    openknx.logger.log("  Flash Persistence Contents (restored at boot)");
+    openknx.logger.log("  Flash Persistence (state the next save writes, restored at boot)");
     openknx.logger.log(SEP);
     openknx.logger.color(0);
 
@@ -3051,31 +3048,31 @@ void NeoPixelBusModule::printFlashStateTable(int onlySeg)
     }
     else
     {
-        openknx.logger.log("Seg │ Valid │ Pwr │  R  │  G  │  B  │ WW  │ CW  │ Bri │ Fx │ LastFx │ Scene │ EM");
+        openknx.logger.log("Seg │ Flags │ Pwr │  R  │  G  │  B  │ WW  │ CW  │ Bri │ Fx │ LastFx │ Scene │ EM");
         openknx.logger.log("────┼───────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼────┼────────┼───────┼────");
 
         for (size_t i = 0; i < _segments.size(); i++)
         {
             if (onlySeg >= 0 && (int)i != onlySeg) continue;
 
-            const auto& cfg = _segments[i];
-            if (cfg.segment == nullptr)
+            NeoPixelFlashPersistence::SegmentFlashState st;
+            if (_flashPersistence == nullptr || !_flashPersistence->previewSegmentState((uint8_t)i, st))
             {
                 openknx.logger.logWithValues("%3d │ %-5s │ <no segment>", (int)i, "-");
                 continue;
             }
 
-            openknx.logger.logWithValues("%3d │ %-5s │ %-3s │ %3d │ %3d │ %3d │ %3d │ %3d │ %3d │ %2d │ %-6s │ %5d │ %3d",
+            openknx.logger.logWithValues("%3d │  0x%02X │ %-3s │ %3d │ %3d │ %3d │ %3d │ %3d │ %3d │ %2d │ %-6s │ %5d │ %3d",
                                          (int)i,
-                                         cfg.savedValid ? "yes" : "no",
-                                         cfg.savedPower ? "on" : "off",
-                                         (int)cfg.savedR, (int)cfg.savedG, (int)cfg.savedB,
-                                         (int)cfg.savedWW, (int)cfg.savedCW,
-                                         (int)cfg.savedBrightness,
-                                         (int)cfg.savedEffectType,
-                                         cfg.savedEffectValid ? (cfg.savedLastWasEffect ? "effect" : "color") : "-",
-                                         (int)cfg.savedSceneNumber,
-                                         (int)cfg.emController.lastEmId());
+                                         (int)st.validFlags,
+                                         st.power ? "on" : "off",
+                                         (int)st.r, (int)st.g, (int)st.b,
+                                         (int)st.ww, (int)st.cw,
+                                         (int)st.brightness,
+                                         (int)st.effectType,
+                                         (st.effectFlags & 0x01) ? ((st.effectFlags & 0x02) ? "effect" : "color") : "-",
+                                         (int)st.reserved[0],
+                                         (int)st.reserved[1]);
         }
     }
 
@@ -3083,7 +3080,7 @@ void NeoPixelBusModule::printFlashStateTable(int onlySeg)
     openknx.logger.log(SEP);
     openknx.logger.color(0);
     openknx.logger.log("Legend: Scene=reserved[0] (0=none), EM=reserved[1] (0=none), Fx=effect ID (0=none),");
-    openknx.logger.log("        LastFx=last output kind, Valid=flash held data for this segment.");
+    openknx.logger.log("        LastFx=last output kind, Flags=validFlags (01 power, 02 colour, 04 brightness, 08|10 effect).");
     openknx.logger.log("");
 }
 

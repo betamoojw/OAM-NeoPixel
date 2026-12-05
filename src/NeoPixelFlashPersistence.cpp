@@ -684,7 +684,7 @@ void NeoPixelFlashPersistence::restoreRelaysAfterStartup()
 // Private Helper Functions
 // ============================================================================
 
-bool NeoPixelFlashPersistence::saveSegmentState(uint8_t segmentIndex, SegmentFlashState& state)
+bool NeoPixelFlashPersistence::saveSegmentState(uint8_t segmentIndex, SegmentFlashState& state, bool commitEm)
 {
     if (!_module) return false;
 
@@ -759,8 +759,14 @@ bool NeoPixelFlashPersistence::saveSegmentState(uint8_t segmentIndex, SegmentFla
     state.reserved[0] = own.scene;
     // reserved[1] = last active Effektmanager ID (0 = none)
     // Before the startup restore no EM runs yet: keep the EM loaded from flash
-    if (_module->_startupRestoreDone) cfg.emController.saveState();
-    state.reserved[1] = cfg.emController.lastEmId();
+    // saveState() copies activeEmId into lastEmId; the preview reports that value without the copy
+    if (!commitEm)
+        state.reserved[1] = _module->_startupRestoreDone ? cfg.emController.activeEmId() : cfg.emController.lastEmId();
+    else
+    {
+        if (_module->_startupRestoreDone) cfg.emController.saveState();
+        state.reserved[1] = cfg.emController.lastEmId();
+    }
     // reserved[2] bit0 = the saved EM was started on a switched-off segment; its stop switches off
     state.reserved[2] = (state.reserved[1] != EM_NONE && cfg.emStartedFromOff) ? 0x01 : 0;
 

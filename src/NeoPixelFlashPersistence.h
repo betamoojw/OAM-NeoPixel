@@ -109,6 +109,12 @@ class NeoPixelFlashPersistence
     void writeToFlash();
     bool hasSceneSnapshot() const { return _hasSceneSnapshot; }
 
+    /**
+     * @brief Fill the state the next flash save writes for a segment, without changing runtime state.
+     * @return false for an invalid index (state untouched) or a segment without strip (state zeroed)
+     */
+    bool previewSegmentState(uint8_t segmentIndex, SegmentFlashState& state) { return saveSegmentState(segmentIndex, state, false); }
+
     // Extension after the relay record: header "NSC", version, segment count, reserved byte; then per
     // segment the secondary colour (5), the ETS scene signature (4, v2 only) and the scene cache (361), followed by Kelvin (2, v3 only)
     static constexpr uint8_t kExtVersion = 3;
@@ -148,9 +154,10 @@ class NeoPixelFlashPersistence
      * @brief Save current segment state to flash structure
      * @param segmentIndex Segment index (0-based)
      * @param state Output structure to fill
+     * @param commitEm false = preview: leave the EM's lastEmId untouched, report what the save would store
      * @return true if state was saved successfully
      */
-    bool saveSegmentState(uint8_t segmentIndex, SegmentFlashState& state);
+    bool saveSegmentState(uint8_t segmentIndex, SegmentFlashState& state, bool commitEm = true);
 
     /**
      * @brief Restore segment state after startup
