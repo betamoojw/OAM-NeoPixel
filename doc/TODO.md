@@ -3,7 +3,7 @@
 **Die eine Liste.** Alles Offene steht hier; wo ein Punkt eine lange Herleitung hat, verweist er auf das
 Dokument, das sie trägt. Erledigtes wird gelöscht, nicht abgehakt — was hier steht, steht noch aus.
 
-Stand: **2026-12-04** (Release 1.0 / Dev 4.11) · **15 offene Punkte**. Nummeriert nach Priorität, Prio 1
+Stand: **2026-12-04** (Release 1.0 / Dev 4.11) · **13 offene Punkte**. Nummeriert nach Priorität, Prio 1
 zuerst; kommt ein Punkt dazu oder fällt einer weg, wird neu nummeriert.
 
 Regeln: ETS-/Generator-Änderungen gehen in `scripts/Build-*.ps1` bzw. `HardwareManifest.xml` und `src/hw/` (Hardware-Generator in
@@ -19,18 +19,16 @@ Prio 1 = zuerst (bekannte Einschränkungen von Release 1.0), 2 = als Nächstes, 
 | 1 | knxOTA auf den 4-MB-ESP32-Zielen | 1 | hoch | M | Release-Entscheidung (USB-Flash) |
 | 2 | ESP32: zu wenige RMT-Sendekanäle für die Ports — C3/C5/C6 2, S3 4, ESP32 8 (nicht gemessen) | 1 | hoch | M-L | Treiber in OFM-NeoPixel |
 | 3 | Strommessung / Strombegrenzung: SPI-Streifen, Status-Burst, Standard „Strom pro LED“ | 1 | mittel | M | OFM-Lib, besprechen |
-| 4 | GPIO-Regressionswächter im Generator | 2 | mittel | M |  |
-| 5 | TP + WiFi: Gruppenmonitor, IP-LED, Setup-AP, Hardware-Test | 2 | mittel | M | Monitor bis zur Lib-Absicherung aus |
-| 6 | Konfigurator ausbauen | 2 | niedrig | L | Katalog zuerst |
-| 7 | /neo: Steuerung ohne Schutz | 3 | mittel | S | wartet auf Anmeldung in OFM-Network |
-| 8 | Effektkette: Konzeptlücken | 3 | mittel | L |  |
-| 9 | Lücken aus den Beispielen und dem Anwendungsfall-Katalog | 3 | niedrig | M |  |
-| 10 | Kanal-Tabellen nach dem Muster „Kanalauswahl" | 3 | niedrig | L | Konzept zuerst |
-| 11 | Effektzustand je Segment: Restpunkte | 3 | niedrig | M | Speicherstrategie entscheiden |
-| 12 | OFM-relevante Teile nach OFM-NeoPixel umziehen | 3 | schlafend | L | erst mit v2.0 |
-| 13 | LPD6803 / P9813 vervollständigen (ESP32, Farbreihenfolge, Latch) | 3 | niedrig | M |  |
-| 14 | Tests und Skripte im Repo, die nicht PowerShell sind | 3 | niedrig | M |  |
-| 15 | Device-Registry: Board-Header als einzige Quelle oder JSON von Hand | 3 | niedrig | M | entscheiden, mit Dom abstimmen |
+| 4 | TP + WiFi: IP-LED, Setup-AP, Hardware-Test | 2 | mittel | M |  |
+| 5 | Konfigurator ausbauen | 2 | niedrig | L | Katalog zuerst |
+| 6 | /neo: Steuerung ohne Schutz | 3 | mittel | S | wartet auf Anmeldung in OFM-Network |
+| 7 | Effektkette: gemeinsame Zeit und verteiltes 2D | 3 | mittel | L | vor v2.0 |
+| 8 | Lücken aus den Beispielen und dem Anwendungsfall-Katalog | 3 | niedrig | M |  |
+| 9 | Kanal-Tabellen nach dem Muster „Kanalauswahl" | 3 | niedrig | L | Konzept zuerst |
+| 10 | Effektzustand je Segment: Restpunkte | 3 | niedrig | M | Speicherstrategie entscheiden |
+| 11 | OFM-relevante Teile nach OFM-NeoPixel umziehen | 3 | schlafend | L | erst mit v2.0 |
+| 12 | LPD6803 / P9813 vervollständigen (ESP32, Farbreihenfolge, Latch) | 3 | niedrig | M |  |
+| 13 | Tests und Skripte im Repo, die nicht PowerShell sind | 3 | niedrig | M |  |
 
 ---
 
@@ -107,32 +105,15 @@ Der RMT-Treiber liegt in `OFM-NeoPixel` (Shared-Lib).
 
 ## Prio 2 — als Nächstes, wenn klein
 
-### 4 — GPIO-Regressionswächter im Generator
-
-Der gespeicherte Port-Wert ist die **Hardware-Portnummer − 1** (`HW_PORT_<n>` des Board-Headers,
-OGM-HardwareConfig `generator/templates/PortListTypes.xml`); das Label steckt nur in `Text=`. Label umbenennen ist
-unkritisch, **die `HW_PORT_<n>` im Header umnummerieren oder mittendrin einfügen verschiebt die Bedeutung** bei gleicher
-HW-ID → bestehende Installationen zeigen still auf einen anderen Pin. Regel bis dahin: neue Ports ans Ende.
-
-- **Wächter A (umsetzen):** vor dem Überschreiben die bestehende `src/NeoPixel.hw.types.gen.xml` einlesen, pro
-  DEVICE_HW_ID Wert→Label rekonstruieren und mit der neuen Liste vergleichen; Abbruch, wenn sich die Bedeutung eines
-  Werts ändert.
-- **Wächter B (optional):** mehrdeutige Indizes (LED- und Relais-Ausgang) ausgeben; betrifft nur den Hardware-Wechsel.
-
-Reine Generator-Logik, kein Versions-Bump.
-
-### 5 — TP + WiFi (`..._ESP32S3_V1_TPWIFI`, `..._ESP32S3_V15_TPWIFI`)
+### 4 — TP + WiFi (`..._ESP32S3_V1_TPWIFI`, `..._ESP32S3_V15_TPWIFI`)
 
 - **Hardware-Test:** `..._V1_TPWIFI` lief auf einem KNeoPiX S3 V1 (TP, WiFi, `/neo`); `..._V15_TPWIFI` ist nur gebaut.
-- **Web-Gruppenmonitor:** der Busmonitor-Schalter (OFM-Network `Webserver/GroupMonitor.cpp`) setzt den TP-UART ohne
-  Zugriffsschutz in den Monitor-Modus → in der Lib absichern. Bis dahin ist `OPENKNX_WEBMONITOR` im TPWIFI-Env per
-  `build_unflags` aus.
 - **KNX-IP-Status-LED (Funktion 11):** auf TP + WiFi immer orange/rot (`knxIpEnabled()` = false) → ausblenden oder umdeuten.
 - **Setup-AP:** schließt standardmäßig nie von selbst; das Öffnen per Prog-Taste auf einem TP-Gerät bewerten
   (OFM-Network `WifiSetup.cpp`).
 - **Weitere Boards:** TP + WiFi gibt es nur für KNeoPiX V1/V1.5 (ESP32-S3); C3/C5/C6 und XIAO-ESP32S3-Mini erst mit Testhardware.
 
-### 6 — Konfigurator ausbauen
+### 5 — Konfigurator ausbauen
 
 Der Konfigurator (`doc/examples/index.html`) erzeugt die Konfigurationstransfer-Strings der Beispiele. Ausbau in dieser
 Reihenfolge:
@@ -166,22 +147,29 @@ Gerätezeile `NEOHW`). `**/*.html` steht in `.gitignore`: eine neue HTML-Datei b
 
 ## Prio 3 — später
 
-### 7 — /neo: Steuerung ohne Schutz
+### 6 — /neo: Steuerung ohne Schutz
 
 Die Steuerung auf `/neo` schreibt intern ins KO (kein Bus-Telegramm) und ist offen, weil OFM-Network keine Anmeldung
 hat. Sobald es eine gibt, die Steuerung daran koppeln. Später: Editor für Effektmanager/Cues, bis dahin nur Anzeige.
 
-### 8 — Effektkette: Konzeptlücken (Terrasse)
+### 7 — Effektkette: gemeinsame Zeit und verteiltes 2D (vor v2.0)
 
-- **EM ohne gemeinsame Fläche:** der EM-Start pausiert das virtuelle Band (OFM `EffektManager.cpp`) → jedes Gerät
-  rendert sein eigenes Panel (Terrasse 3 × 60×8 statt 180×8). Der Master sendet im EM seinen Vor-EM-Zustand
-  (`composeSyncPayload`); die Cues der Kette laufen nicht synchron.
-- **Lokale 2D-Effekte je Slave als Kopie:** Uhr, Lauftext, Snake, GameOfLife, Fire 2D, Aurora, DNA, Lissajous,
-  Metaballs, Tetris zeichnen lokal (Zielbild: OFM `doc/EM-Cue-Effektkette.md`).
-- **Slave-Neustart allein:** bekommt den EM-Start des Masters erst beim nächsten Schaltpunkt.
-- **Mehrere Ketten-Segmente auf einem Gerät:** keine gemeinsame Simulation; nach getrenntem Neustart ist eine Naht möglich.
+Stufe 1 (Effektmanager über die Kette, Slave-Neustart) ist mit 1.0 umgesetzt: der Slave zeigt seinen eigenen Cue mit
+derselben EM- und Cue-Nummer; Überblendung und Pause des Masters laufen auf den Slaves nicht mit. Offen, vor v2.0
+(Entscheidung 2026-12-04):
 
-### 9 — Lücken aus den Beispielen und dem Anwendungsfall-Katalog
+- **Stufe 2, gemeinsame Effektzeit:** die Effekte zählen ihre Zeit selbst ab ihrem Start (`update(segment, deltaTime)`, Zustand
+  je Segment), Slaves und mehrere Ketten-Segmente auf einem Gerät laufen deshalb auseinander (sichtbar bei Blink/Strobe/Theater Chase). Der Master
+  schickt seine Effektzeit im Sync-Telegramm (Byte 12-13 des KO sind frei; 3 Byte brauchen eine größere KO-Länge); die
+  Effekte lesen eine Segment-Uhr statt eigener Zähler. Damit laufen auch Pause und Cue-Überblendung des Masters mit.
+- **Stufe 3, berechenbare 2D-Effekte global:** Uhr, Lauftext, Aurora, DNA, Lissajous, Metaballs zeichnen je Gerät eine
+  Kopie; umstellen auf `setPixelGlobalXY` wie Cylon, Tron, UFO, Matrix, Plasma, Noise, Starfield. Braucht Stufe 2.
+- **Stufe 4, Zufalls-Simulationen** (Game of Life, Snake, Tetris, Fire 2D): synchron nur mit gemeinsamem Seed und Takt;
+  sonst in Hilfe und ETS als „läuft je Gerät“ kennzeichnen.
+
+Zielbild: OFM `doc/EM-Cue-Effektkette.md` („Verteiltes 2D“).
+
+### 8 — Lücken aus den Beispielen und dem Anwendungsfall-Katalog
 
 Aus dem Durchspielen der Beispiele:
 
@@ -210,7 +198,7 @@ Aus `doc/Anwendungsfaelle-KNX.md` (offene Lücken; Entscheidung je Punkt offen):
   Zustand zurück; ein vorher laufender EM läuft nicht weiter (`stopEffektManager` → `EM_STOP_LAST`).
 - **Keine Zwangsführung (DPT 2)** je Segment.
 
-### 10 — Kanal-Tabellen nach dem Muster „Kanalauswahl" (Logikmodul)
+### 9 — Kanal-Tabellen nach dem Muster „Kanalauswahl" (Logikmodul)
 
 Tabellen wie Logiken → Kanalauswahl: **alle Kanäle sichtbar**, je Zeile Aktivierung (Deaktiviert / Aktiv …) plus
 Beschreibung, statt „Anzahl …"-Zähler. Erst ein eigenes Konzept (welche Tabellen: Segmente, LED-Streifen,
@@ -218,13 +206,13 @@ Effektmanager, Relais, Szenen; Auswirkung auf Parameter-/KO-Layout, Migration de
 Versionssprung), dann umsetzen. Bezug: EM Aktiv/Inaktiv-Dreizustand, Rename-Muster für inaktive Knoten; Entwurf für die
 Effektmanager-Tabellen in `doc/EM-Tabellen-UI-Konzept.md`.
 
-### 11 — Effektzustand je Segment: Restpunkte
+### 10 — Effektzustand je Segment: Restpunkte
 
 - Die Fire-Instanz trägt immer den 4-KB-2D-Puffer, auch auf 1D.
 - Heap-Churn bei EM-Cues Fire ↔ Rainbow (4,6 KB alloc/free je Wechsel).
 - `freeMemory()` ist der gesamte freie Heap, nicht der größte Block → Fragmentierung kann trotz Reserve scheitern.
 
-### 12 — OFM-relevante Teile nach OFM-NeoPixel umziehen
+### 11 — OFM-relevante Teile nach OFM-NeoPixel umziehen
 
 Alle OFM-/Engine-relevanten Teile für den Producer nach `OFM-NeoPixel` verlagern (OAM bleibt OAM, OFM bleibt OFM).
 **Zeitpunkt: mit v2.0, nicht vorher** (Entscheidung 2026-12-04); Anlass sind vor allem die ETS-XML-Teile.
@@ -239,7 +227,7 @@ Die Engine-Doku liegt schon in `OFM-NeoPixel/doc/EM-Cue-Effektkette.md`. Stand u
 - Help_de aufteilen (OFM-Effekthilfe / OAM-Produkthilfe).
 - Die Offset-Anforderungen der OFM-Teile dokumentieren.
 
-### 13 — LPD6803 / P9813 vervollständigen (ESP32, Farbreihenfolge, Latch)
+### 12 — LPD6803 / P9813 vervollständigen (ESP32, Farbreihenfolge, Latch)
 
 Beide laufen seit Dev 2.2 als SPI-Typen (MOSI + Clock); auf RP2040/RP2350 treibt sie `pio_neopixel_spi.cpp`. Offen, alles
 ohne Hardware-Test bisher:
@@ -252,16 +240,8 @@ ohne Hardware-Test bisher:
 - LPD6803 End-Frame: `pio_neopixel_spi.cpp` sendet ein 32-Bit-Null-Wort, FastLED `nLeds/32 + 1` Worte; ab ca. 32-64 LEDs
   latchen die hinteren LEDs evtl. nicht. Datenblatt / Oszi.
 
-### 14 — Tests und Skripte im Repo, die nicht PowerShell sind
+### 13 — Tests und Skripte im Repo, die nicht PowerShell sind
 
 Repo-Skripte sollen PowerShell sein (5.1-kompatibel). Heute nicht: `test/*.py` (z. B. `test/test_build_release_clean.py`),
 die `.cjs`/`.js`-Tests, `doc/svg-src/gen_*.py` und `regen.sh`. Je Datei entscheiden: nach PowerShell portieren oder als
 interne Werkzeuge kennzeichnen.
-
-### 15 — Device-Registry: Board-Header als einzige Quelle oder JSON von Hand
-
-Die Device-Registry (OGM-HardwareConfig, Branch `origin/v1-registry`, `devices/*.json` mit `schema.json`) beschreibt die
-OpenKNX-Geräte (REG1, UP1, PiPico BCU Connector) ein zweites Mal neben den Board-Headern. Entscheiden, ob die Board-Header
-die einzige Quelle werden und das JSON daraus erzeugt wird (Tendenz des Eigentümers) oder ob das JSON von Hand gepflegt
-bleibt. Falls erzeugt: ein eigenes Define für die lange Katalogbeschreibung (höchstens 400 Zeichen / 4 Zeilen) neben dem
-kurzen Kartentext `HW_INFO_TEXT` (höchstens 255 Zeichen). Mit Dom abstimmen.
