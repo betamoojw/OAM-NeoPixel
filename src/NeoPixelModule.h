@@ -118,6 +118,8 @@ class NeoPixelBusModule : public OpenKNX::Module
         uint8_t lastSyncPayload[kSyncPayloadLen] = {}; ///< last payload sent by master (change detection)
         uint32_t lastSyncSentMs = 0;     ///< millis() when master last sent a sync telegram
         bool syncPayloadValid = false;   ///< lastSyncPayload contains a sent payload
+        uint32_t syncTxCount = 0;        ///< master: sync telegrams sent since boot (console)
+        uint32_t syncRxCount = 0;        ///< slave: sync telegrams received since boot (console)
         uint8_t followEmId = 0;            ///< slave: master EM whose cue this segment shows (0 = none)
         uint8_t followCueNum = 0;          ///< slave: master cue (1-based) this segment shows
         uint8_t chainCueBri = 255;         ///< slave: cue brightness of the master EM it renders at (255 = no EM)

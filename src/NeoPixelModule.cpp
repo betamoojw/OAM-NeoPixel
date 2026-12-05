@@ -2611,6 +2611,7 @@ void NeoPixelBusModule::sendSyncTelegram(size_t segmentIndex)
     memcpy(cfg.lastSyncPayload, payload, sizeof(cfg.lastSyncPayload));
     cfg.syncPayloadValid = true;
     cfg.lastSyncSentMs = millis();
+    cfg.syncTxCount++;
 
     logDebugP("Effektkette [%zu]: sent sync power=%d effect=%d speed=%d rgb=(%d,%d,%d) w=%d bri=%d cw=%d em=%d cue=%d cueBri=%d",
              segmentIndex, payload[0], payload[1], payload[2], payload[3], payload[4], payload[5],
@@ -2642,6 +2643,7 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
     // Any telegram proves the master is alive, also when it is not applied.
     cfg.lastSyncMs = millis();
     cfg.lastSyncRxMs = cfg.lastSyncMs | 1;
+    cfg.syncRxCount++;
     memcpy(cfg.lastRxPayload, p, sizeof(cfg.lastRxPayload));
     cfg.rxPayloadValid = true;
 
@@ -3026,6 +3028,36 @@ bool NeoPixelBusModule::emConsoleGetChainStatus(uint8_t seg, NeoChainSegStatus& 
     out.lastSyncMs = cfg.lastSyncMs;
     out.virtualTotalLength = cfg.virtualTotalLength;
     out.virtualOffset = cfg.virtualOffset;
+
+    static_assert(NEO_CHAIN_PAYLOAD_LEN == kSyncPayloadLen, "console payload length differs from the sync telegram");
+    const uint32_t now = millis();
+    const bool master = cfg.syncMode == 1;
+    out.txCount = cfg.syncTxCount;
+    out.rxCount = cfg.syncRxCount;
+    if (master)
+    {
+        out.ageMs = cfg.syncTxCount ? now - cfg.lastSyncSentMs : NEO_CHAIN_NONE;
+        out.payloadValid = cfg.syncPayloadValid;
+        memcpy(out.payload, cfg.lastSyncPayload, sizeof(out.payload));
+    }
+    else
+    {
+        out.ageMs = cfg.lastSyncRxMs ? now - cfg.lastSyncRxMs : NEO_CHAIN_NONE;
+        out.payloadValid = cfg.rxPayloadValid;
+        memcpy(out.payload, cfg.lastRxPayload, sizeof(out.payload));
+    }
+    out.masterEmShown = cfg.masterEmShown;
+    out.followEmId = cfg.followEmId;
+    out.followCueNum = cfg.followCueNum;
+    out.locked = cfg.locked;
+    out.ownEmRunning = cfg.emController.isRunning();
+    out.timeoutLeftMs = NEO_CHAIN_NONE;
+    if (cfg.syncMode == 2 && cfg.syncTimeoutSteps != 0 && cfg.lastSyncMs != 0)
+    {
+        const uint32_t timeoutMs = (uint32_t)cfg.syncTimeoutSteps * 10000u;
+        const uint32_t elapsed = now - cfg.lastSyncMs;
+        out.timeoutLeftMs = elapsed >= timeoutMs ? 0 : timeoutMs - elapsed;
+    }
     return true;
 }
 
