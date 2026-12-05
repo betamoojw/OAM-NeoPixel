@@ -2612,7 +2612,7 @@ void NeoPixelBusModule::sendSyncTelegram(size_t segmentIndex)
     cfg.syncPayloadValid = true;
     cfg.lastSyncSentMs = millis();
 
-    logInfoP("Effektkette [%zu]: sent sync power=%d effect=%d speed=%d rgb=(%d,%d,%d) w=%d bri=%d cw=%d em=%d cue=%d cueBri=%d",
+    logDebugP("Effektkette [%zu]: sent sync power=%d effect=%d speed=%d rgb=(%d,%d,%d) w=%d bri=%d cw=%d em=%d cue=%d cueBri=%d",
              segmentIndex, payload[0], payload[1], payload[2], payload[3], payload[4], payload[5],
              payload[6], payload[7], payload[8], payload[9], payload[10], payload[11]);
 
@@ -2763,7 +2763,7 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
         }
     }
 
-    logInfoP("Effektkette [%zu]: received sync power=%d effect=%d speed=%d bri=%d em=%d cue=%d%s%s",
+    logDebugP("Effektkette [%zu]: received sync power=%d effect=%d speed=%d bri=%d em=%d cue=%d%s%s",
              segmentIndex, powerOn ? 1 : 0, effectId, speed, brightness, emId, cueNum,
              cue ? " (own cue)" : "", effectChanged ? " (effect applied)" : "");
 }
