@@ -85,6 +85,7 @@ the device in ETS and download it completely.
 * KNX: the Device Object describes the device (descriptive properties, version with git hash, chip of the firmware); `oknx` shows it
 * TP-UART: a flash erase during an ETS download no longer destroys received telegrams; the BCU reconnects itself, a silent chip is reported as a bus fault after 2-3 s instead of 30 s
 * TP-UART: areas 8-15 and 15.15.255 get the chip acknowledge; the repetition filter no longer drops a cyclic sensor value for good
+* TP-UART (ESP32 with KNX on UART0, e.g. OpenKNXiao ESP32-S3): valid telegrams are no longer discarded („N Bytes are discarded"); the UART0 receive runs in its own task as on UART1/2
 * Watchdog (RP2040): fires after the configured 16 s instead of 8.4 s
 * Console (ESP32 with USB Serial/JTAG, e.g. KNeoPiX S3): with a USB host attached and no terminal reading, log output no longer stalls the loop (before, the device stopped answering on the bus and ETS online actions got no answer); after 250 ms without a reader the log output is dropped until the host reads again, a lost reader holds one log entry for at most about 0.6 s
 * Safe start: after 5 failed starts the device starts unconfigured and keeps the stored KNX configuration instead of erasing it; one restart after 300 s loads it once more
@@ -114,6 +115,7 @@ the device in ETS and download it completely.
 * `/neo` control has no access protection (OFM-Network has no login yet)
 * LPD6803 / P9813 on ESP32: the ESP32 SPI driver has no packing for them yet, the strip stays dark
 * Examples (`doc/examples`) are made for Dev 1.2 / Release 0.12 and not updated: the object numbers and the cue settings changed, and their device line (`NEOHW`) can no longer be imported (select the device by hand)
+* BETA2 changes the tables of segments, Effektmanager, cues and scenes to a state per row instead of a count: updating from BETA1 to BETA2 needs the device to be configured again
 
 ## Dev 3.13 - 5.0: development steps
 
