@@ -265,14 +265,18 @@
     <Fix name="StudioOff" capability="!Studio" ref="%AID%_P-4000421_R-400042101" value="0" show="assign" />
   </Fixes>
 
-  <!-- page "Info LEDs" of OGM-Common per device (OGM-HardwareConfig <PartRows>): copy of InfoLed.part.xml in which row "Info <n>"
-       appears only on boards whose header defines the LED (INFO<n>_LED_PIN; INFO_LED_PIN is the old name of INFO1, OGM-Common
-       defines.h), with the board label INFO<n>_LED_LABEL in the row text ("Info 1 (grün)"); not selected: all three rows.
-       NeoPixel-Dev.xml / NeoPixel-Release.xml point %BASE_InfoLedPart% to the output -->
+  <!-- page "Info LEDs" of OGM-Common per device (OGM-HardwareConfig <PartRows>): copy of InfoLed.part.xml in which the full page,
+       including the informational Prog-LED row, appears only on boards with at least one configured Info LED row; each Info row
+       appears only on boards whose header defines its LED (INFO<n>_LED_PIN; INFO_LED_PIN is the old name of INFO1, OGM-Common
+       defines.h), with the board label INFO<n>_LED_LABEL in the row text ("Info 1 (grün)"). Not selected: the page and all rows
+       remain visible.
+       NeoPixel-Dev.xml / NeoPixel-Release.xml point %BASE_InfoLedPart% to the output. -->
   <PartRows source="lib/OGM-Common/src/InfoLed.part.xml" output="src/NeoPixel.hw.infoled.gen.xml">
     <Row ref="%AID%_UP-%TT%00020_R-%TT%0002001" expr="defined(INFO1_LED_PIN) || defined(INFO_LED_PIN)" label="INFO1_LED_LABEL" />
     <Row ref="%AID%_UP-%TT%00021_R-%TT%0002101" expr="defined(INFO2_LED_PIN)" label="INFO2_LED_LABEL" />
     <Row ref="%AID%_UP-%TT%00022_R-%TT%0002201" expr="defined(INFO3_LED_PIN)" label="INFO3_LED_LABEL" />
+    <AnyRowSection chooseParamRef="%AID%_P-%TT%00099_R-%TT%0009901" whenTest="!=%BASE_ShowInfoLedPanel%" />
+    <AnyRowSection chooseParamRef="%AID%_P-%TT%00099_R-%TT%0009901" whenTest="!=%BASE_ShowNightMode%" />
     <Fix name="InfoLed1Bright" />
     <Fix name="InfoLed2Bright" />
     <Fix name="InfoLed3Bright" />
