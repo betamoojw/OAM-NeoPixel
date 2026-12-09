@@ -24,7 +24,7 @@ Prio 1 = zuerst (bekannte Einschränkungen von Release 1.0), 2 = als Nächstes, 
 | 6 | /neo: Steuerung ohne Schutz | 3 | mittel | S | wartet auf Anmeldung in OFM-Network |
 | 7 | Effektkette: gemeinsame Zeit und verteiltes 2D | 3 | mittel | L | vor v2.0 |
 | 8 | Lücken aus den Beispielen und dem Anwendungsfall-Katalog | 3 | niedrig | M |  |
-| 9 | Kanal-Tabellen nach dem Muster „Kanalauswahl" | 3 | niedrig | L | Konzept zuerst |
+| 9 | Kanal-Tabellen nach dem Muster „Kanalauswahl": Segmente, EM, Cues, Szenen | 3 | hoch | L | Konzept steht, Plan offen; mit BETA2 (Versionsbruch) |
 | 10 | Effektzustand je Segment: Restpunkte | 3 | niedrig | M | Speicherstrategie entscheiden |
 | 11 | OFM-relevante Teile nach OFM-NeoPixel umziehen | 3 | schlafend | L | erst mit v2.0 |
 | 12 | LPD6803 / P9813 vervollständigen (ESP32, Farbreihenfolge, Latch) | 3 | niedrig | M |  |
@@ -195,15 +195,43 @@ Aus `doc/Anwendungsfaelle-KNX.md` (offene Lücken; Entscheidung je Punkt offen):
 - **Kein Wert → Balken/VU** (KNX-Wert als Füllstand).
 - **Kein Pixel-/Matrix-Inhalt über KNX.**
 - **Kein voller Zustand-Restore für Benachrichtigungen:** nach einem einmaligen EM geht das Segment auf den direkten
-  Zustand zurück; ein vorher laufender EM läuft nicht weiter (`stopEffektManager` → `EM_STOP_LAST`).
-- **Keine Zwangsführung (DPT 2)** je Segment.
+  Zustand zurück; ein vorher laufender EM läuft nicht weiter (`stopEffektManager` → `### 9 — Kanal-Tabellen nach dem Muster „Kanalauswahl" (Logikmodul)
 
-### 9 — Kanal-Tabellen nach dem Muster „Kanalauswahl" (Logikmodul)
+Statt „Anzahl …"-Zählern stehen alle Zeilen fest da, jede Zeile hat einen eigenen Zustand. Damit lässt sich eine
+Zeile in der Mitte abschalten (z. B. EM 9 von 11), ohne dass die folgenden nachrücken oder umkopiert werden müssen.
+Konzept am 09.12. abgestimmt, nicht vor BETA1, Umsetzungsplan steht noch aus.
 
-Tabellen wie Logiken → Kanalauswahl: **alle Kanäle sichtbar**, je Zeile Aktivierung (Deaktiviert / Aktiv …) plus
-Beschreibung, statt „Anzahl …"-Zähler. Erst ein eigenes Konzept (welche Tabellen: Segmente, LED-Streifen,
-Effektmanager, Relais, Szenen; Auswirkung auf Parameter-/KO-Layout, Migration der „Anzahl"-Parameter,
-Versionssprung), dann umsetzen. Bezug: EM Aktiv/Inaktiv-Dreizustand, Rename-Muster für inaktive Knoten; Entwurf für die
+| Tabelle | Vorher | Nachher |
+|---|---|---|
+| Segmente (16) | „Anzahl der Segmente" | Spalten Seg · Zustand · Beschreibung · Start · Ende · Effekt · EM nach Neustart |
+| Effektmanager (16) | „Verfügbare Effektmanager", Zustand Aktiv/Deaktiviert/Suspendiert | Spalten EM · Zustand · Beschreibung; Werte 0/1/2 bleiben, nur neue Texte |
+| Cues (10 je EM) | „Anzahl aktiver Cues" (1-10) | Spalte Zustand in der Cue-Übersicht; jede Cue abschaltbar, auch Cue 1 |
+| Szenen (10 je Segment) | „Anzahl Szenen" (0-10) | Übersicht Szene · Zustand · Effekt, darunter nur die aktiven Szenen |
+
+- Zustände mit KOs (Segmente, EM): **Aktiv** / **Abgeschaltet – Einstellungen und GAs bleiben** (Firmware ignoriert,
+  im Baum markiert) / **Nicht verwendet** (ausgeblendet, GA-Verknüpfungen gehen verloren). „Abgeschaltet" ersetzt
+  „Suspendiert" und gibt es nur, damit beim Abschalten die GAs nicht verloren gehen.
+- Ohne KOs (Cues, Szenen): nur **Aktiv** / **Nicht verwendet**; ETS behält die Werte ausgeblendeter Parameter.
+- Vorgaben: Segment 1 Aktiv, 2-16 Nicht verwendet; alle EM Nicht verwendet; Cue 1 Aktiv, 2-10 Nicht verwendet;
+  alle Szenen Nicht verwendet. Segment-, EM-, Cue-, Szenen- und KO-Nummern bleiben fest; Szene n bleibt KNX-Szene n.
+- Firmware: nicht verwendete Zeilen überspringen; der EM spielt die aktiven Cues der Reihe nach, „Loop" beginnt bei der
+  ersten aktiven Cue, ein EM ohne aktive Cue startet nicht (Konsolenmeldung, Hinweis in ETS).
+- **Bleiben**: „Anzahl der LED-Streifen" (die Streifen bilden das virtuelle Band, eine Lücke verschiebt alle
+  LED-Nummern dahinter) und „Externe Relais" (Anzahl folgt der Hardware, erzeugt vom HW-Profiler).
+- **Migration: Versionsbruch** (`ReplacesVersionsDownTo` auf die neue Version, Geräte einmal neu einrichten). ETS
+  übernimmt beim Aktualisieren nur Werte gleicher IDs; aus einer Anzahl lässt sich kein Zeilenzustand ableiten. Eine
+  Kompatibilitätsschicht (alte Anzahl versteckt weiterführen) wurde verworfen. In den BETA1-Changelog gehört der
+  Hinweis, dass BETA2 ein Neueinrichten braucht.
+- **Risiko** (gezählt 09.12.): Segmente 21 Stellen (`NeoPixelModule.cpp`, Flash-Persistenz), Cues 36 Stellen (auch
+  `lib/OFM-NeoPixel` EffektManager/Konsole, Studio, Web, Effektkette `kCueByte`), Szenen 18 Stellen (SceneManager,
+  Studio, Web, ETS-Skript; Lernen über Bit 7 bei einer nicht verwendeten Szene festlegen), globale EM-Anzahl 4 Stellen
+  (`NeoPixelWeb.cpp`). Speicherbedarf 16 + 160 + 160 Zustände: vor dem Umbau prüfen, ob er ohne Layout-Verschiebung
+  in die Parameterblöcke passt.
+- Reihenfolge-Vorschlag: Speicher prüfen (Abbruchpunkt) → EM → Segmente → Szenen → Cues → Versionssprung, Release,
+  Volltest RP + ESP, ETS über KNX-MCP, Effektkette. Testbuild mit eigener AppNumber, knxprodviewer.
+- Älterer Entwurf nur für die EM-Tabellen: `doc/EM-Tabellen-UI-Konzept.md` (durch diesen Punkt überholt).
+
+ie
 Effektmanager-Tabellen in `doc/EM-Tabellen-UI-Konzept.md`.
 
 ### 10 — Effektzustand je Segment: Restpunkte
