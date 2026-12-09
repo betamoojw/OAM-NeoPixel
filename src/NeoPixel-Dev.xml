@@ -10,11 +10,11 @@
        Common.share.xml sets its default -->
   <op:config name="%BASE_InfoLedPart%" value="../../../src/NeoPixel.hw.infoled.gen.xml" />
   <!-- Product version text (page "Allgemein"), per variant; keep it in sync with ApplicationVersion below. -->
-  <op:config name="%NEO_ProductVersion%" value="4.12" />
+  <op:config name="%NEO_ProductVersion%" value="5.0" />
   <op:ETS
     OpenKnxId="0xAD"
     ApplicationNumber="1"
-    ApplicationVersion="4.12"
+    ApplicationVersion="5.0"
     ReplacesVersionsDownTo="0.14"
     ApplicationRevision="0"
     ProductName="NeoPixel"
