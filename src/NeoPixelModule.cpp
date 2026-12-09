@@ -70,6 +70,8 @@
     #include "test/test.h"
 #endif
 
+static constexpr uint32_t kNeoPixelActiveLedFunction = 20;
+
 static uint8_t resolveHclMaster(uint8_t requestedMaster, uint8_t availableMasterCount)
 {
     if (requestedMaster == 0 || requestedMaster > availableMasterCount)
@@ -266,6 +268,12 @@ void NeoPixelBusModule::setup(bool configured)
     neoPixelWeb.setup(configured, setupStartMs);
     #endif
 #endif
+    if (_initialized)
+    {
+        auto* led = openknx.ledFunctions.get(kNeoPixelActiveLedFunction);
+        led->color(OpenKNX::Led::Color::Green);
+        led->on();
+    }
 }
 
 void NeoPixelBusModule::loop(bool configured)

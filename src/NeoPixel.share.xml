@@ -24,6 +24,12 @@
         <ApplicationProgram Id="%AID%" ApplicationNumber="40" ApplicationVersion="1" ProgramType="ApplicationProgram" MaskVersion="MV-07B0" Name="WP-Neopixel" LoadProcedureStyle="MergedProcedure" PeiType="0" DefaultLanguage="de" DynamicTableManagement="false" Linkable="true" MinEtsVersion="4.0">
           <Static>
             <ParameterTypes>
+              <!-- Extend the shared Info LED function selector with the product status function. -->
+              <ParameterType Id="%AID%_PT-SLEDFunc" Name="SLEDFunc">
+                <TypeRestriction Base="Value" SizeInBit="16" UIHint="DropDown">
+                  <Enumeration Text="NeoPixel aktiv" Value="20" Id="%ENID%" />
+                </TypeRestriction>
+              </ParameterType>
               <ParameterType Id="%AID%_PT-NeoCctKelvin" Name="NeoCctKelvin">
                 <TypeNumber SizeInBit="16" Type="unsignedInt" minInclusive="1000" maxInclusive="10000"/>
               </ParameterType>
