@@ -595,9 +595,13 @@
                   <Enumeration Text="2D — Gekachelt, Spalten Schlangen (Panelkette)"  Value="7" Id="%ENID%" />
                 </TypeRestriction>
               </ParameterType>
-              <!-- Matrix dimension: 1-255 columns or rows (8-bit, 0 = not configured) -->
+              <!-- Matrix depth: 1-255 layers or tile height (8-bit) -->
               <ParameterType Id="%AID%_PT-MatrixDimension" Name="MatrixDimension">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255" />
+              </ParameterType>
+              <!-- Matrix width/height: 16 bit, bounded by the segment length (14 bit) -->
+              <ParameterType Id="%AID%_PT-MatrixDimension16" Name="MatrixDimension16">
+                <TypeNumber SizeInBit="16" Type="unsignedInt" minInclusive="1" maxInclusive="16383" />
               </ParameterType>
               <!-- Effect chain: sync mode (2 bit: 0=off, 1=master, 2=slave) -->
               <ParameterType Id="%AID%_PT-EffektketteSyncMode" Name="EffektketteSyncMode">

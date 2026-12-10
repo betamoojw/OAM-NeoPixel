@@ -4824,8 +4824,8 @@ NeoPixelBusModule::SegmentConfig NeoPixelBusModule::createSegmentConfig(uint8_t 
     // 2D/3D matrix geometry — read from reserved bytes (0 = 1D, no matrix)
     // ParamNEO_NEOMatrixWidth/Height/Topology are defined once the ETS XML is updated.
 #ifdef ParamNEO_NEOMatrixWidth
-    config.matrixWidth = (uint8_t)ParamNEO_NEOMatrixWidth;
-    config.matrixHeight = (uint8_t)ParamNEO_NEOMatrixHeight;
+    config.matrixWidth = (uint16_t)ParamNEO_NEOMatrixWidth;
+    config.matrixHeight = (uint16_t)ParamNEO_NEOMatrixHeight;
     config.matrixDepth = (uint8_t)ParamNEO_NEOMatrixDepth;
     config.topology = (LedTopology)ParamNEO_NEOSegmentTopology;
 #else
@@ -4855,7 +4855,7 @@ NeoPixelBusModule::SegmentConfig NeoPixelBusModule::createSegmentConfig(uint8_t 
     config.distributedMatrixHeight = 0;
     if (config.matrixWidth > 1 && config.matrixHeight > 1 &&
         config.virtualTotalLength > 0 &&
-        config.virtualTotalLength > ((uint16_t)config.matrixWidth * config.matrixHeight) &&
+        config.virtualTotalLength > ((uint32_t)config.matrixWidth * config.matrixHeight) &&
         (config.virtualTotalLength % config.matrixHeight) == 0)
     {
         config.distributedMatrixWidth = config.virtualTotalLength / config.matrixHeight;
@@ -4989,18 +4989,28 @@ void NeoPixelBusModule::applySegmentConfiguration()
         }
 
         // Apply 2D/3D matrix geometry
-        if (config.matrixWidth > 1 && config.matrixHeight > 1)
+        if (config.topology != LedTopology::LINEAR_1D && config.matrixWidth > 1 && config.matrixHeight > 1)
         {
-            if (config.matrixDepth > 1)
-                config.segment->setGeometry(config.matrixWidth, config.matrixHeight,
-                                            config.matrixDepth, config.topology);
+            const bool geoOk = (config.matrixDepth > 1)
+                ? config.segment->setGeometry(config.matrixWidth, config.matrixHeight,
+                                              config.matrixDepth, config.topology)
+                : config.segment->setGeometry(config.matrixWidth, config.matrixHeight,
+                                              config.topology);
+            if (geoOk)
+                logInfoP("Segment %zu: Matrix %dx%dx%d topology=%d",
+                         i, config.matrixWidth, config.matrixHeight,
+                         config.matrixDepth > 1 ? config.matrixDepth : 1,
+                         (int)config.topology);
             else
-                config.segment->setGeometry(config.matrixWidth, config.matrixHeight,
-                                            config.topology);
-            logInfoP("Segment %zu: Matrix %dx%dx%d topology=%d",
-                     i, config.matrixWidth, config.matrixHeight,
-                     config.matrixDepth > 1 ? config.matrixDepth : 1,
-                     (int)config.topology);
+            {
+                // Rejected: the segment runs 1D, so web view and chain log must not report a matrix
+                config.matrixWidth = 0;
+                config.matrixHeight = 0;
+                config.matrixDepth = 0;
+                config.topology = LedTopology::LINEAR_1D;
+                config.distributedMatrixWidth = 0;
+                config.distributedMatrixHeight = 0;
+            }
         }
 
         // Apply Effektkette (virtual band)

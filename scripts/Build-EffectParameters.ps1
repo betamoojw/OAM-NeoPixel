@@ -2792,8 +2792,8 @@ function Generate-UnionParameters {
         $currentOffset = $script:Config.EffectSpilloverStartOffset
       }
 
-      if (($currentOffset + $paramByteSize) -gt 695) {
-        throw "Effect parameters overlap reserved dimming/startup fields at byte 695."
+      if (($currentOffset + $paramByteSize) -gt 691) {
+        throw "Effect parameters overlap reserved matrix/dimming/startup fields at byte 691."
       }
 
       # STRING params use empty string default (Value attribute is text)

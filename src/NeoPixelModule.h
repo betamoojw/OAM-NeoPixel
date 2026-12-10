@@ -93,9 +93,9 @@ class NeoPixelBusModule : public OpenKNX::Module
         uint16_t spacing;      // Spacing between groups
         bool reverseDirection; // Reverse direction flag
         bool mirrorEffect;     // Mirror effect flag
-        // 2D/3D matrix geometry (from ETS Byte 12=width, 13=height, Byte10 Bit5-7=topology)
-        uint8_t matrixWidth = 0;  // 0 = no matrix (1D)
-        uint8_t matrixHeight = 0; // 0 = no matrix (1D)
+        // 2D/3D matrix geometry (ETS: width/height 16 bit at bytes 691/693, depth byte 14, topology byte 10 bits 5-7)
+        uint16_t matrixWidth = 0;  // 0 = no matrix (1D)
+        uint16_t matrixHeight = 0; // 0 = no matrix (1D)
         uint8_t matrixDepth = 0;  // 0/1 = 2D, >1 = 3D
         LedTopology topology = LedTopology::LINEAR_1D;
         Segment* segment = nullptr; // Pointer to actual segment
