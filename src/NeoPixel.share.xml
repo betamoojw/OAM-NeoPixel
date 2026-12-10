@@ -1519,7 +1519,7 @@
                 <!-- Duplicate Status Display (informational parameter) -->
                 <Parameter Id="%AID%_UP-%TT%00079" Offset="4" BitOffset="0" Name="VirtualStripHasDuplicates" ParameterType="%AID%_PT-Boolean" Text="Konfiguration besitzt Duplikate: " Value="0" Access="None" />
                 <!-- Segment Start/End range error flag -->
-                <Parameter Id="%AID%_UP-%TT%00080" Offset="4" BitOffset="1" Name="SegmentStartEndError"      ParameterType="%AID%_PT-Boolean" Text="Segment Start/End Fehler: " Value="0" Access="Read" />
+                <Parameter Id="%AID%_UP-%TT%00080" Offset="4" BitOffset="1" Name="SegmentStartEndError"      ParameterType="%AID%_PT-Boolean" Text="Segment Start/End Fehler: " Value="0" Access="None" />
               </Union>
 
               <!-- Virtual Strip Start Indices (for UI only) -->
@@ -3391,8 +3391,9 @@
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Definieren Sie bis zu 16 unabhängige Segmente auf dem virtuellen LED-Streifen. Jedes Segment kann einen eigenen Effekt, eigene Farben und Timing-Einstellungen haben." />
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Die Segmente werden durch Start- und End-LED-Positionen definiert und können sich überlappen oder Lücken lassen." />
                 <ParameterRefRef RefId="%AID%_UP-%TT%00021_R-%TT%0002101" IndentLevel="1" HelpContext="%DOC%" />  
-                <!-- Segment Start/End Status Display -->
-                <choose ParamRefId="%AID%_UP-%TT%00059_R-%TT%0005901">
+                <!-- Segment Start/End Status Display: the flag is referenced (hidden) so the choose can read it -->
+                <ParameterRefRef RefId="%AID%_UP-%TT%00080_R-%TT%0008001" />
+                <choose ParamRefId="%AID%_UP-%TT%00080_R-%TT%0008001">
                   <when test="=1">
                     <ParameterSeparator
                       Id="%AID%_PS-SegmentStartEndError" Text="Fehler: Mindestens ein Segment hat eine ungültige LED-Bereichsdefinition (Start-LED ist größer als Ende-LED)!" UIHint="Error" />
