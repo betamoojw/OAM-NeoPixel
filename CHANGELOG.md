@@ -117,8 +117,9 @@ the device in ETS and download it completely.
 * Examples (`doc/examples`) are made for Dev 1.2 / Release 0.12 and not updated: the object numbers and the cue settings changed, and their device line (`NEOHW`) can no longer be imported (select the device by hand)
 * BETA2 changes the tables of segments, Effektmanager, cues and scenes to a state per row instead of a count: updating from BETA1 to BETA2 needs the device to be configured again
 
-## Dev 3.13 - 5.0: development steps
+## Dev 3.13 - 5.1: development steps
 
+* Dev 5.1: „Matrix: Breite (Spalten)“ and „Matrix: Höhe (Zeilen)“ accept 1-16383 instead of 1-255 (16 bit, segment bytes 691-694 instead of 12/13; same parameter IDs; that „Aktualisieren“ keeps the values is not yet checked in ETS); also in Release 1.0. Firmware (OFM-NeoPixel): matrix coordinates are 16 bit, so a column can hold more than 255 LEDs (e.g. 8 bars × 300 LEDs); a matrix with more cells than its segment LEDs and more than 65025 (255 × 255) stays 1D (error in the log). Snake, Game of Life and Lissajous stay limited to 1024 cells and 255 per side (the matrix stays dark above), Tetris to 32 × 32, Fire 2D to 64 × 64, Matrix rain to 255 columns (the rest stays dark); DNA, Metaballs, Noise, Laufschrift, Uhr, Wipe and UFO are no longer limited to 255 rows
 * Dev 5.0: OpenKNX → „Info LEDs“ offers the function „NeoPixel aktiv“: while the NeoPixel module is initialized, an assigned RGB Info LED is green and a monochrome Info LED is on
 * Dev 5.0: the page „Info LEDs“ and its night-mode settings appear only on a selected device with at least one Info LED (the Prog LED row alone no longer keeps the page); without a device selection they stay visible
 * Dev 5.0: XIAO RP2350 (KNeoPiX, Mini): the built-in WS2812 is Info LED 1 („Onboard“, green), the Prog LED stays on its GPIO; XIAO RP2040 keeps its GPIO Info LEDs, its built-in WS2812 stays off because the 8 LED ports need all 8 PIO state machines
