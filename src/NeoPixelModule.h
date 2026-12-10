@@ -719,6 +719,8 @@ class NeoPixelBusModule : public OpenKNX::Module
     void syncModuleStatus(StatusMode mode);
     void syncSegmentStatus(size_t segmentIndex, StatusMode mode);
     void seedStatus();                                  ///< end of processAfterStartupDelay(): fill every status KO
+    /// @brief Info LED function 20 "NeoPixel aktiv": orange flash unprogrammed, red LEDs dark, yellow startup, green running
+    void updateActiveLed();
     void queueStatus(uint8_t scope, bool always);       ///< scope 0 = module, 1+n = segment n; sent paced by processStatusQueue()
     void queueAllSegmentStatus(bool always);
     void statusAfterCommand(uint8_t scope);           ///< after a bus command: queue OnChange; a queued (startup) telegram gets the full status

@@ -166,9 +166,11 @@ std::string NeoPixelStudio::applyLiveCommissioning(size_t index, const Reader& v
         }
         const bool restored = rebuild(previousLive, previousStripCount);
         _module._channelIndex = previousChannel;
+        _module.updateActiveLed();
         return restored ? "LED-Initialisierung fehlgeschlagen; vorherige Konfiguration wiederhergestellt" : "LED-Initialisierung fehlgeschlagen; Gerät neu starten, um die Gerätekonfiguration wiederherzustellen";
     }
     _module._channelIndex = previousChannel;
+    _module.updateActiveLed();
     // Strip counts are shared by every segment. Discard cached plans so all
     // subsequent readbacks and saves describe the geometry actually running.
     for (auto& draft : _commissioning)

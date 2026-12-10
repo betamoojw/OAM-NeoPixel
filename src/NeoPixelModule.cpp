@@ -273,12 +273,44 @@ void NeoPixelBusModule::setup(bool configured)
     neoPixelWeb.setup(configured, setupStartMs);
     #endif
 #endif
-    if (_initialized)
+    updateActiveLed();
+}
+
+void NeoPixelBusModule::updateActiveLed()
+{
+    auto* led = openknx.ledFunctions.get(kNeoPixelActiveLedFunction);
+    if (!_initialized)
     {
-        auto* led = openknx.ledFunctions.get(kNeoPixelActiveLedFunction);
+        // Unprogrammed, as the device status function: 2x flash at the factory address, else 1x
+        led->color(OpenKNX::Led::Color::Orange);
+        led->flash(knx.individualAddress() == KNX_UNCONFIGURED_ADDRESS ? 2 : 1, 3000);
+        return;
+    }
+#ifdef NEOPIXEL_MODULE_TEST_ENV
+    const bool bench = true;
+#else
+    const bool bench = _localTestMode;
+#endif
+    // A bench bring-up (test env, 'neo init') builds its strips without the module's virtual strip
+    auto* manager = _neoPixel.getManager();
+    if (!bench && (!_virtualStrip || !manager || !manager->isInitialized()))
+    {
+        // No strip started or no virtual strip (e.g. column slots without heap): the LEDs stay dark
+        led->color(OpenKNX::Led::Color::Red);
+        led->off(OpenKNX::Led::Capability::MONOCHROME);
+        led->on(OpenKNX::Led::Capability::COLOR);
+        return;
+    }
+    if (bench || openknx.afterStartupDelay())
+    {
         led->color(OpenKNX::Led::Color::Green);
         led->on();
+        return;
     }
+    // Startup delay still running
+    led->color(OpenKNX::Led::Color::Yellow);
+    led->off(OpenKNX::Led::Capability::MONOCHROME);
+    led->on(OpenKNX::Led::Capability::COLOR);
 }
 
 void NeoPixelBusModule::loop(bool configured)
@@ -715,6 +747,7 @@ void NeoPixelBusModule::readFlash(const uint8_t* data, const uint16_t size)
 
 void NeoPixelBusModule::processAfterStartupDelay()
 {
+    updateActiveLed(); // after the startup delay: yellow -> green
     // ETS base effect configuration is already applied in configureEffects().
     // StartupEM (per segment) must now be evaluated and started afterwards,
     // so it can intentionally override the static ETS base effect.
@@ -2935,6 +2968,7 @@ bool NeoPixelBusModule::processCommand(const std::string command, bool diagnose)
         _neoPixel.setAutoUpdate(true); // ETS normally enables this; do it here so effects animate
         _initialized   = true;      // module-level init flag (gates loop() + console)
         _localTestMode = true;      // let loop() run without ETS 'configured'
+        updateActiveLed();
         logInfoP("neo init: NeoPixel up in LOCAL TEST MODE (no ETS config).");
         logInfoP("  Build: neo phys add <gpio> <n> <type> | neo virt add <n> (+ neo virt attach <v> <p>) | neo seg add <v> <s> <e> | neo effect set <s> <id>");
         logInfoP("  NOTE: runtime-only (lost on reboot). Build EMs/cues via neo em config / neo cue set.");
