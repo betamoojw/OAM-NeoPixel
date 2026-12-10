@@ -9,6 +9,8 @@
   <!-- page "Info LEDs" of OGM-Common per device (HardwareManifest.xml <PartRows>); href relative to lib/OGM-Common/src, set before
        Common.share.xml sets its default -->
   <op:config name="%BASE_InfoLedPart%" value="../../../src/NeoPixel.hw.infoled.gen.xml" />
+  <!-- Info LED 1 default: "NeoPixel aktiv" (NeoPixel.share.xml), as OPENKNX_INFOLED1_DEFAULT of the firmware -->
+  <op:config name="%BASE_Info1LedFunc%" value="20" />
   <!-- Product version text (page "Allgemein"), per variant; keep it in sync with ApplicationVersion below. -->
   <op:config name="%NEO_ProductVersion%" value="5.2" />
   <op:ETS
@@ -136,7 +138,7 @@
                 <!-- Info LED function and module checkbox "Netzwerk" per board (HardwareManifest.xml <Fix name="InfoLed<n>" / "NetOff"
                      show="assign">): set when the board is selected; an Assign must sit in a ParameterBlock (ETS schema), so the blocks go
                      into the hardware page -->
-                <op:include href="NeoPixel.hw.fixes.gen.xml" xpath="//Block[@name='Fix_InfoLed1' or @name='Fix_InfoLed2' or @name='Fix_InfoLed3' or @name='Fix_NetOff' or @name='Fix_StudioOff']/*" />
+                <op:include href="NeoPixel.hw.fixes.gen.xml" xpath="//Block[@name='Fix_InfoLed2' or @name='Fix_InfoLed3' or @name='Fix_NetOff' or @name='Fix_StudioOff']/*" />
                 <!-- developer view (module NEOHWDEV, development product only) -->
                 <op:include href="NeoPixel.hw.dev.gen.xml" xpath="//ApplicationProgram/Dynamic/Channel/ParameterBlock[@Name='DevView']/*" IsInner="true" prefix="NEOHWDEV" />
               </ParameterBlock>

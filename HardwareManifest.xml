@@ -245,9 +245,9 @@
     <!-- Info LED function (OGM-Common Info1LedFunc..Info3LedFunc, BASE = ModuleType 10): on boards whose header defines
          OPENKNX_INFOLED<n>_DEFAULT (the function the firmware uses with "Geräteabhängige Vorbelegung") ETS sets this function when
          the board is selected; show="assign": the row stays on the page "Info LEDs" and can be changed. Blocks Fix_InfoLed<n> are
-         included in the hardware page of NeoPixel-Dev.xml / NeoPixel-Release.xml (an Assign must sit in a ParameterBlock);
-         no board of this product defines the macro yet (empty blocks) -->
-    <Fix name="InfoLed1" ref="%AID%_UP-1000020_R-100002001" valueMacro="OPENKNX_INFOLED1_DEFAULT" show="assign" />
+         included in the hardware page of NeoPixel-Dev.xml / NeoPixel-Release.xml (an Assign must sit in a ParameterBlock).
+         Info LED 1 has no Fix: platformio.custom.ini sets OPENKNX_INFOLED1_DEFAULT=20 ("NeoPixel aktiv") for every env, and an
+         active Assign locks the parameter in ETS; its ETS default comes from %BASE_Info1LedFunc% in the product XMLs instead -->
     <Fix name="InfoLed2" ref="%AID%_UP-1000021_R-100002101" valueMacro="OPENKNX_INFOLED2_DEFAULT" show="assign" />
     <Fix name="InfoLed3" ref="%AID%_UP-1000022_R-100002201" valueMacro="OPENKNX_INFOLED3_DEFAULT" show="assign" />
     <!-- Info LED brightness (OGM-Common Info1LedBright..Info3LedBright, percent 1-100): boards whose header defines INFO<n>_LED_BRIGHTNESS
