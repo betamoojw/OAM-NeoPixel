@@ -22,7 +22,7 @@ Prio 1 = zuerst (bekannte Einschränkungen von Release 1.0), 2 = als Nächstes, 
 | 4 | TP + WiFi: IP-LED, Setup-AP, Hardware-Test | 2 | mittel | M |  |
 | 5 | Konfigurator ausbauen | 2 | niedrig | L | Katalog zuerst |
 | 6 | /neo: Steuerung ohne Schutz | 3 | mittel | S | wartet auf Anmeldung in OFM-Network |
-| 7 | Effektkette: gemeinsame Zeit und verteiltes 2D | 3 | mittel | L | vor v2.0 |
+| 7 | Effektkette: gemeinsame Zeit und verteiltes 2D | 3 | hoch | L | Stufe 2 in v1.1 (Entscheidung 2026-12-10) |
 | 8 | Lücken aus den Beispielen und dem Anwendungsfall-Katalog | 3 | niedrig | M |  |
 | 9 | Kanal-Tabellen nach dem Muster „Kanalauswahl": Segmente, EM, Cues, Szenen | 3 | hoch | L | Konzept steht, Plan offen; mit BETA2 (Versionsbruch) |
 | 10 | Effektzustand je Segment: Restpunkte | 3 | niedrig | M | Speicherstrategie entscheiden |
@@ -152,11 +152,15 @@ Gerätezeile `NEOHW`). `**/*.html` steht in `.gitignore`: eine neue HTML-Datei b
 Die Steuerung auf `/neo` schreibt intern ins KO (kein Bus-Telegramm) und ist offen, weil OFM-Network keine Anmeldung
 hat. Sobald es eine gibt, die Steuerung daran koppeln. Später: Editor für Effektmanager/Cues, bis dahin nur Anzeige.
 
-### 7 — Effektkette: gemeinsame Zeit und verteiltes 2D (vor v2.0)
+### 7 — Effektkette: gemeinsame Zeit und verteiltes 2D (Stufe 2 in v1.1)
 
 Stufe 1 (Effektmanager über die Kette, Slave-Neustart) ist mit 1.0 umgesetzt: der Slave zeigt seinen eigenen Cue mit
-derselben EM- und Cue-Nummer; Überblendung und Pause des Masters laufen auf den Slaves nicht mit. Offen, vor v2.0
-(Entscheidung 2026-12-04):
+derselben EM- und Cue-Nummer; Überblendung und Pause des Masters laufen auf den Slaves nicht mit.
+
+**Entscheidung 2026-12-10:** Stufe 2 kommt mit v1.1 (Anlass: Wintergarten, drei KNeoPix als Kette). Bedingung: nur
+Firmware, keine neue knxprod - die Effektzeit passt in Byte 12-13 des 14-Byte-KO „Effektkette Sync“
+(`EffektketteSync.h`: `kPayloadLen` 12), die KO-Länge bleibt. Stufe 3 und 4 bauen darauf auf; mit in v1.1, soweit sie
+ohne ETS-Änderung gehen. Offen bis dahin (Entscheidung 2026-12-04):
 
 - **Stufe 2, gemeinsame Effektzeit:** die Effekte zählen ihre Zeit selbst ab ihrem Start (`update(segment, deltaTime)`, Zustand
   je Segment), Slaves und mehrere Ketten-Segmente auf einem Gerät laufen deshalb auseinander (sichtbar bei Blink/Strobe/Theater Chase). Der Master
