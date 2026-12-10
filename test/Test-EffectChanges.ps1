@@ -316,6 +316,17 @@ function Remove-Registration([string]$Dir, [string]$Getter, [string]$Flag) {
   Edit-File (Fx $Dir 'EffectPool.cpp') "#ifndef $Flag`n    if (index == n) return get${Getter}();`n#endif`n    n++;`n" ''
 }
 
+# @brief Removes the last registration of getEffectByIndex() (any guard form) and the header of the last effect of the lock
+function Remove-LastEffect([string]$Dir) {
+  $path = Fx $Dir 'EffectPool.cpp'
+  $text = [System.IO.File]::ReadAllText($path)
+  $found = [regex]::Matches($text, '(?m)^#if[^\n]*\n    if \(index == n\) return get\w+\(\);\n#endif\n    n\+\+;\n')
+  if ($found.Count -eq 0) { throw "no effect registration in $path" }
+  $last = $found[$found.Count - 1]
+  [System.IO.File]::WriteAllText($path, $text.Remove($last.Index, $last.Length), $utf8)
+  Remove-Item -LiteralPath (Fx $Dir "$($script:LastFxClass).h")
+}
+
 function Set-Groups([string]$Dir, [string]$Groups) {
   Edit-File (Join-Path $Dir 'src/NeoPixel.EffectGroups.xml') "<EffectGroups>`n" "<EffectGroups>`n$Groups`n"
 }
@@ -334,6 +345,11 @@ if ($b.Code -ne 0) {
   if (-not $KeepTemp) { Remove-Item -LiteralPath $tempRoot -Recurse -Force }
   exit 1
 }
+
+# number of an appended effect and class of the last effect, from the lock of the base
+$fxLock = @([System.IO.File]::ReadAllLines((Join-Path $script:Base 'src/EffectIds.lock')) | Where-Object { $_ -match '^\d+\t' } | ForEach-Object { , ($_ -split "`t") } | Sort-Object { [int]$_[0] })
+$script:LastFxClass = $fxLock[-1][1]
+$nextFx = [int]$fxLock[-1][0] + 1
 
 $help = 'src/Baggages/Help_de'
 $xmlAll = @('src/NeoPixel.Segment.templ.xml', 'src/NeoPixel.Cue.part.xml', 'src/NeoPixel.Scene.part.xml', 'src/NeoPixel.share.xml',
@@ -411,7 +427,8 @@ Test-Allowed 'ParamRename' { param($d) Set-WipeNames $d @('Speed', 'Richtung', '
   }
 
 # 7 effect appended
-$effectAdded = '^%AID%_UP-(21%CC%33\d\d|22%CC%%CUE_TPP\+33\d%)(_R-.*)?$|_R-%TT%%CC%%PPP\+\d+%35$'
+# scene speed refs end in the effect number + 2 (Scene.part.xml: E31S0 -> ...%PPP+8%33)
+$effectAdded = '^%AID%_UP-(21%CC%{0}\d\d|22%CC%%CUE_TPP\+{0}\d%)(_R-.*)?$|_R-%TT%%CC%%PPP\+\d+%{1}$' -f $nextFx, ($nextFx + 2)
 Test-Allowed 'EffectAppend' { param($d) Add-Effect $d 'Blink' 'Blink' } `
   -Expect @('src/NeoPixel.Segment.templ.xml', 'src/NeoPixel.Cue.part.xml', 'src/NeoPixel.Scene.part.xml', 'src/NeoPixel.share.xml',
   'src/NeoPixel.EM.share.xml', 'src/NeoPixel.script.src.js', 'src/EffectParameterMapping.h', 'src/EffectTypeMapping.h',
@@ -421,10 +438,10 @@ Test-Allowed 'EffectAppend' { param($d) Add-Effect $d 'Blink' 'Blink' } `
   -Extra {
     param($d)
     $h = [System.IO.File]::ReadAllText((Join-Path $d 'src/NeoPixelEffectGroups.h'))
-    if ($h -notmatch '#if defined\(NEOPIXEL_DISABLE_BLINK\)\s+#define NEO_FXOFF_33 1') { 'NEO_FXOFF_33 not guarded by NEOPIXEL_DISABLE_BLINK only' }
-    if ([System.IO.File]::ReadAllText((Join-Path $d 'src/EffectIds.lock')) -notmatch "33`tBlinkEffect") { 'EffectIds.lock has no number 33' }
+    if ($h -notmatch "#if defined\(NEOPIXEL_DISABLE_BLINK\)\s+#define NEO_FXOFF_$nextFx 1") { "NEO_FXOFF_$nextFx not guarded by NEOPIXEL_DISABLE_BLINK only" }
+    if ([System.IO.File]::ReadAllText((Join-Path $d 'src/EffectIds.lock')) -notmatch "(?m)^$nextFx`tBlinkEffect") { "EffectIds.lock has no number $nextFx" }
     $two = [System.IO.File]::ReadAllText((Join-Path $d 'src/NeoPixel.Effects2D.values'))
-    if ($two -match '(?m)^33$') { 'Blink (1D) listed in NeoPixel.Effects2D.values' }
+    if ($two -match "(?m)^$nextFx$") { 'Blink (1D) listed in NeoPixel.Effects2D.values' }
   }
 
 # 10 new 2D effect
@@ -437,18 +454,18 @@ Test-Allowed 'Effect2DAppend' { param($d) Add-Effect $d 'Blink2D' 'Blink 2D' -Tw
   -Extra {
     param($d)
     $h = [System.IO.File]::ReadAllText((Join-Path $d 'src/NeoPixelEffectGroups.h'))
-    if ($h -notmatch '#if defined\(NEOPIXEL_DISABLE_BLINK2D\) \|\| defined\(NEOPIXEL_DISABLE_2D\)\s+#define NEO_FXOFF_33 1') { 'NEO_FXOFF_33 not guarded by NEOPIXEL_DISABLE_2D' }
+    if ($h -notmatch "#if defined\(NEOPIXEL_DISABLE_BLINK2D\) \|\| defined\(NEOPIXEL_DISABLE_2D\)\s+#define NEO_FXOFF_$nextFx 1") { "NEO_FXOFF_$nextFx not guarded by NEOPIXEL_DISABLE_2D" }
     $s = [System.IO.File]::ReadAllText((Join-Path $d 'src/NeoPixel.share.xml'))
     $two = [System.IO.File]::ReadAllText((Join-Path $d 'src/NeoPixel.Effects2D.values'))
     $all = [regex]::Match($s, '(?s)GENERATED_EFFECT_ENUMERATIONS_START(.*?)GENERATED_EFFECT_ENUMERATIONS_END').Groups[1].Value
-    if ($two -notmatch '(?m)^33$') { 'Blink 2D missing in NeoPixel.Effects2D.values' }
-    if ($all -notmatch 'Value="33"') { 'Blink 2D missing in the full list' }
+    if ($two -notmatch "(?m)^$nextFx$") { 'Blink 2D missing in NeoPixel.Effects2D.values' }
+    if ($all -notmatch "Value=`"$nextFx`"") { 'Blink 2D missing in the full list' }
   }
 Test-Stop 'Effect2DNoEntry' { param($d) Add-Effect $d 'Blink2D' 'Blink 2D' -TwoD -NoTwoDEntry } -Message "member of NEOPIXEL_DISABLE_2D"
 
 # 8 effect removed / 9 effects reordered
 Test-Stop 'EffectRemoveLast' {
-  param($d) Remove-Registration $d 'Metaballs2D' 'NEOPIXEL_DISABLE_METABALLS2D'; Remove-Item -LiteralPath (Fx $d 'Metaballs2DEffect.h')
+  param($d) Remove-LastEffect $d
 } -Message "removed from EffectPool.cpp getEffectByIndex"
 Test-Stop 'EffectRemoveMiddle' { param($d) Remove-Registration $d 'BPM' 'NEOPIXEL_DISABLE_BPM' } -Message "Effect ID\(s\) changed"
 Test-Stop 'EffectReorder' {
@@ -470,7 +487,7 @@ Test-Stop 'GroupSolid' { param($d) Set-Groups $d '  <Group name="Small" effects=
 # 12 guards: effect number above 99, cue string parameter index above 9
 Test-Stop 'EffectNumber100' {
   param($d)
-  for ($n = 33; $n -le 100; $n++) { $pc = 0; if ($n -eq 100) { $pc = 2 }; Add-Effect $d "Gen$n" "Gen $n" -ParamCount $pc }
+  for ($n = $nextFx; $n -le 100; $n++) { $pc = 0; if ($n -eq 100) { $pc = 2 }; Add-Effect $d "Gen$n" "Gen $n" -ParamCount $pc }
 } -Message "Effect ID 100 cannot own generated parameters"
 Test-Stop 'CueStringIndex10' {
   param($d)
