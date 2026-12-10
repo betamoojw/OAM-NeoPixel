@@ -618,6 +618,13 @@
                   <Enumeration Text="Lokal hat Vorrang"         Value="1" Id="%ENID%" />
                 </TypeRestriction>
               </ParameterType>
+              <!-- Effect chain: what a slave takes from the master (2 bit, room for later values) -->
+              <ParameterType Id="%AID%_PT-EffektketteFollow" Name="EffektketteFollow">
+                <TypeRestriction Base="Value" SizeInBit="2" UIHint="DropDown">
+                  <Enumeration Text="Alles (Ein/Aus, Helligkeit, Farbe, Effekt, Effektmanager)" Value="0" Id="%ENID%" />
+                  <Enumeration Text="Nur Effektmanager (Show)"                                  Value="1" Id="%ENID%" />
+                </TypeRestriction>
+              </ParameterType>
               <!-- Effect chain: slave watchdog timeout (0=off; value × 10 s) -->
               <ParameterType Id="%AID%_PT-EffektketteTimeout" Name="EffektketteTimeout">
                 <TypeRestriction Base="Value" SizeInBit="5" UIHint="DropDown">

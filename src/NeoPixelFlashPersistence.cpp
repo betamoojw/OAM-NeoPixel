@@ -708,6 +708,9 @@ bool NeoPixelFlashPersistence::saveSegmentState(uint8_t segmentIndex, SegmentFla
     // Power = visible: own power ON and not suspended by global power (a segment saved under global
     // OFF restores off). The brightness intent is kept separately for the next power-on.
     state.power = NeoPixelBusModule::isSegmentVisible(cfg) ? 1 : 0;
+    // A slave showing the master's EM under "Nur Effektmanager" saves its own power and brightness of before the show
+    const bool ownShowState = cfg.syncFollow == EffektketteSync::kFollowEmOnly && NeoPixelBusModule::showsMasterEm(cfg);
+    if (ownShowState) state.power = (cfg.chainOwnPower != 0 && !cfg.globalSuspended) ? 1 : 0;
     state.validFlags |= 0x01;
 
     // Save color: the live primary colour, which follows every colour path (direct, relative,
@@ -739,7 +742,7 @@ bool NeoPixelFlashPersistence::saveSegmentState(uint8_t segmentIndex, SegmentFla
     // Save brightness (always valid): the pre-global intent. The render is cue-scaled under an EM,
     // global-scaled otherwise (_globalBrightness is not persisted and resets to 255 on boot) and 0
     // for a segment that is switched off; the restore feeds the intent back as the master.
-    state.brightness = cfg.savedBrightness;
+    state.brightness = ownShowState ? cfg.chainOwnBrightness : cfg.savedBrightness;
     state.validFlags |= 0x04;
 
     // NEW: Save effect state if changed via KO

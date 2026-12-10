@@ -2669,6 +2669,22 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
         if (!masterCommand) return;
         rejoinChain(cfg);
     }
+    // "Nur Effektmanager": the slave takes only a running EM of the master, else it keeps its own state.
+    if (cfg.syncFollow == EffektketteSync::kFollowEmOnly)
+    {
+        if (p[EffektketteSync::kEmByte] == EM_NONE)
+        {
+            if (cfg.masterEmShown) leaveMasterShow(segmentIndex);
+            return;
+        }
+        if (!cfg.masterEmShown)
+        {
+            // The show starts: keep power and brightness for its end; the master's power applies once
+            cfg.chainOwnPower = cfg.savedPower;
+            cfg.chainOwnBrightness = cfg.savedBrightness;
+            cfg.lastRxPower = 0xFF;
+        }
+    }
     cfg.cancelDimming();
 
     bool powerOn = (p[0] & 0x01) != 0;
@@ -2831,11 +2847,15 @@ void NeoPixelBusModule::loopSyncWatchdog()
         if (!cfg.locked && !cfg.emController.isRunning() &&
             EffektketteSync::masterEmLost(cfg.masterEmShown, cfg.lastSyncRxMs, now))
         {
-            leaveMasterEm(i);
+            if (cfg.syncFollow == EffektketteSync::kFollowEmOnly)
+                leaveMasterShow(i);
+            else
+                leaveMasterEm(i);
             logInfoP("Effektkette [%zu]: no sync for %lu ms, back to the own state", i,
                      (unsigned long)EffektketteSync::kFollowLostMs);
         }
         if (cfg.syncTimeoutSteps == 0) continue;         // no timeout configured
+        if (cfg.syncFollow == EffektketteSync::kFollowEmOnly) continue; // own state outside a show: a silent master changes nothing
         if (cfg.lastSyncMs == 0) continue;               // not armed (fired already)
 
         uint32_t timeoutMs = (uint32_t)cfg.syncTimeoutSteps * 10000u;
@@ -4845,6 +4865,9 @@ NeoPixelBusModule::SegmentConfig NeoPixelBusModule::createSegmentConfig(uint8_t 
 #ifdef ParamNEO_NEOSyncMode
     config.syncMode = (uint8_t)ParamNEO_NEOSyncMode;
     config.syncOverridePolicy = (uint8_t)ParamNEO_NEOSyncOverridePolicy;
+    // Only 1 is "Nur Effektmanager": byte 12 held the matrix width up to Dev 5.0
+    config.syncFollow = ((uint8_t)ParamNEO_NEOSyncFollow == EffektketteSync::kFollowEmOnly) ? EffektketteSync::kFollowEmOnly
+                                                                                          : EffektketteSync::kFollowAll;
     config.syncTimeoutSteps = (uint8_t)ParamNEO_NEOSyncTimeout;
     config.virtualTotalLength = (uint16_t)ParamNEO_NEOVirtualTotalLength;
     // "Mein Offset" is a slave parameter (hidden for a master, whose band starts at 0)
@@ -4852,6 +4875,7 @@ NeoPixelBusModule::SegmentConfig NeoPixelBusModule::createSegmentConfig(uint8_t 
 #else
     config.syncMode = 0;
     config.syncOverridePolicy = 0;
+    config.syncFollow = EffektketteSync::kFollowAll;
     config.syncTimeoutSteps = 0;
     config.virtualTotalLength = 0;
     config.virtualOffset = 0;
@@ -6745,6 +6769,34 @@ void NeoPixelBusModule::leaveMasterEm(size_t segmentIndex)
         hideIfNotVisible(segmentIndex);
     }
     renderFromMaster(cfg);
+}
+
+/**
+ * @brief Slave "Nur Effektmanager": the master's EM ended or the master went silent. The own direct state comes back
+ *        with the power and brightness the slave had before the show.
+ * @note A local command under "Lokal hat Vorrang", a lock or an own EM keep their state; only the fields reset.
+ */
+void NeoPixelBusModule::leaveMasterShow(size_t segmentIndex)
+{
+    if (segmentIndex >= _segments.size()) return;
+    auto& cfg = _segments[segmentIndex];
+    if (!cfg.segment) return;
+    const bool shown = showsMasterEm(cfg) && !cfg.locked && !cfg.emController.isRunning();
+    leaveMasterEm(segmentIndex);
+    cfg.lastRxPower = 0xFF;
+    if (!shown) return;
+    cfg.savedBrightness = cfg.chainOwnBrightness;
+    cfg.segment->setMasterBrightness(EffektketteSync::masterBrightness(cfg.chainOwnBrightness, _globalBrightness));
+    if (cfg.chainOwnPower == 0)
+    {
+        if (cfg.savedPower != 0 || !cfg.segment->isPaused()) segmentOff(segmentIndex, true);
+    }
+    else if (cfg.savedPower == 0)
+    {
+        segmentOn(segmentIndex);
+    }
+    renderFromMaster(cfg);
+    queueStatus(static_cast<uint8_t>(1 + segmentIndex), false);
 }
 
 /**

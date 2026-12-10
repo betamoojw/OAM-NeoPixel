@@ -20,6 +20,10 @@ namespace EffektketteSync
     static constexpr uint8_t kCueBriByte = 11; ///< cue brightness, 0 without an EM
     static constexpr uint32_t kFollowLostMs = 10000; ///< master silent this long (3 heartbeats of 3 s): own state again
 
+    /// ETS "Effektkette: Slave folgt" (2 bit)
+    static constexpr uint8_t kFollowAll = 0;    ///< power, brightness, colour, effect and EM of the master
+    static constexpr uint8_t kFollowEmOnly = 1; ///< only a running EM of the master; otherwise the own state
+
     /**
      * @brief A command on the master between two telegrams: power, brightness or EM changed; without a running EM
      *        also effect, speed or colour. A heartbeat and the cue progress of a running EM are no command.

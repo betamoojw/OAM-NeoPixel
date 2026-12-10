@@ -45,7 +45,8 @@
                 <Parameter Id="%AID%_UP-%TT%%CC%244" Offset="10" BitOffset="5" Name="NEO%C%SegmentTopology" ParameterType="%AID%_PT-LedTopology" Text="Topologie" Value="0"/>
                 <!-- Byte 11: 8b -->
                 <Parameter Id="%AID%_UP-%TT%%CC%057" Offset="11" BitOffset="0" Name="NEO%C%NEOEffectType" ParameterType="%AID%_PT-NEOEffectType" Text="Effekt" Value="0"/>
-                <!-- Bytes 12-13: unused since width/height moved to 691-694 (16 bit) -->
+                <!-- Byte 12, BitOffset 0-1: Effektkette slave follow mode (byte 12 held the 8-bit matrix width up to Dev 5.0); byte 13 unused -->
+                <Parameter Id="%AID%_UP-%TT%%CC%256" Offset="12" BitOffset="0" Name="NEO%C%SyncFollow" ParameterType="%AID%_PT-EffektketteFollow" Text="Effektkette: Slave folgt" Value="0"/>
                 <!-- Bytes 691-692: Matrix width (columns, 1-16383), same ID as the former 8-bit byte 12 -->
                 <Parameter Id="%AID%_UP-%TT%%CC%245" Offset="691" BitOffset="0" Name="NEO%C%MatrixWidth"  ParameterType="%AID%_PT-MatrixDimension16" Text="Matrix: Breite (Spalten)" Value="8"/>
                 <!-- Bytes 693-694: Matrix height (rows, 1-16383), same ID as the former 8-bit byte 13 -->
@@ -355,6 +356,7 @@
               <!-- Effect chain parameters -->
               <ParameterRef Id="%AID%_UP-%TT%%CC%248_R-%TT%%CC%24801" RefId="%AID%_UP-%TT%%CC%248" />
               <ParameterRef Id="%AID%_UP-%TT%%CC%249_R-%TT%%CC%24901" RefId="%AID%_UP-%TT%%CC%249" />
+              <ParameterRef Id="%AID%_UP-%TT%%CC%256_R-%TT%%CC%25601" RefId="%AID%_UP-%TT%%CC%256" />
               <ParameterRef Id="%AID%_UP-%TT%%CC%250_R-%TT%%CC%25001" RefId="%AID%_UP-%TT%%CC%250" />
               <ParameterRef Id="%AID%_UP-%TT%%CC%251_R-%TT%%CC%25101" RefId="%AID%_UP-%TT%%CC%251" />
               <ParameterRef Id="%AID%_UP-%TT%%CC%252_R-%TT%%CC%25201" RefId="%AID%_UP-%TT%%CC%252" />
@@ -867,7 +869,13 @@
                     <choose ParamRefId="%AID%_UP-%TT%%CC%248_R-%TT%%CC%24801">
                       <when test="2">
                         <ParameterRefRef RefId="%AID%_UP-%TT%%CC%252_R-%TT%%CC%25201" IndentLevel="2" HelpContext="%DOC%"/>
-                        <ParameterRefRef RefId="%AID%_UP-%TT%%CC%250_R-%TT%%CC%25001" IndentLevel="2" HelpContext="%DOC%"/>
+                        <ParameterRefRef RefId="%AID%_UP-%TT%%CC%256_R-%TT%%CC%25601" IndentLevel="2" HelpContext="%DOC%"/>
+                        <!-- Slave timeout: only with "Alles" ("Nur Effektmanager" keeps the own state when the master is silent) -->
+                        <choose ParamRefId="%AID%_UP-%TT%%CC%256_R-%TT%%CC%25601">
+                          <when test="0">
+                            <ParameterRefRef RefId="%AID%_UP-%TT%%CC%250_R-%TT%%CC%25001" IndentLevel="2" HelpContext="%DOC%"/>
+                          </when>
+                        </choose>
                         <ParameterRefRef RefId="%AID%_UP-%TT%%CC%249_R-%TT%%CC%24901" IndentLevel="2" HelpContext="%DOC%"/>
                       </when>
                     </choose>
