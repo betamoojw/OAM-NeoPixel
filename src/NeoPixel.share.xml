@@ -719,6 +719,18 @@
                   <Enumeration Text="Phys. LED Streifen 8" Value="8" Id="%ENID%" />
                 </TypeRestriction>
               </ParameterType>
+              <!-- Column slots of the virtual strip (2 bit): 0 = off, 1 = strip at the slot start, 2 = strip at the slot end -->
+              <ParameterType Id="%AID%_PT-VirtualStripColumnAlign" Name="VirtualStripColumnAlign">
+                <TypeRestriction Base="Value" SizeInBit="2" UIHint="DropDown">
+                  <Enumeration Text="Aus (Streifen hintereinander)" Value="0" Id="%ENID%" />
+                  <Enumeration Text="Ja, bündig am Streifenanfang"  Value="1" Id="%ENID%" />
+                  <Enumeration Text="Ja, bündig am Streifenende"    Value="2" Id="%ENID%" />
+                </TypeRestriction>
+              </ParameterType>
+              <!-- Column slot length in LEDs (0 = longest strip); all slots together at most 16383 LEDs (src/VirtualStripSlots.h) -->
+              <ParameterType Id="%AID%_PT-VirtualStripColumnLength" Name="VirtualStripColumnLength">
+                <TypeNumber SizeInBit="16" Type="unsignedInt" minInclusive="0" maxInclusive="8191" />
+              </ParameterType>
               <!-- Scene Count per Segment (4 bits: 0=disabled, 1-10 scenes) -->
               <ParameterType Id="%AID%_PT-SceneCount" Name="SceneCount">
                 <TypeRestriction Base="Value" SizeInBit="4">
@@ -1529,6 +1541,16 @@
                 <Parameter Id="%AID%_UP-%TT%00080" Offset="4" BitOffset="1" Name="SegmentStartEndError"      ParameterType="%AID%_PT-Boolean" Text="Segment Start/End Fehler: " Value="0" Access="None" />
               </Union>
 
+              <!-- Column slots of the virtual strip: bytes 80..82 (free since the retired strip-port copies; IDs 101..108 stay retired) -->
+              <Union SizeInBit="24">
+                <Memory CodeSegment="%AID%_RS-04-00000" Offset="80" BitOffset="0" />
+                <!-- Byte 80, BitOffset 0-1: alignment; BitOffset 2: error flag written by the ETS calculation; bytes 81-82: slot length -->
+                <Parameter Id="%AID%_UP-%TT%00197" Offset="0" BitOffset="0" Name="VirtualStripColumnAlign" ParameterType="%AID%_PT-VirtualStripColumnAlign" Text="Streifen als Matrix-Spalten" Value="0"/>
+                <Parameter Id="%AID%_UP-%TT%00199" Offset="0" BitOffset="2" Name="VirtualStripColumnError" ParameterType="%AID%_PT-Boolean" Text="Spaltenlänge zu klein: " Value="0" Access="None"/>
+                <!-- Bytes 81-82: slot length -->
+                <Parameter Id="%AID%_UP-%TT%00198" Offset="1" BitOffset="0" Name="VirtualStripColumnLength" ParameterType="%AID%_PT-VirtualStripColumnLength" Text="Spaltenlänge (LEDs, 0 = längster Streifen)" Value="0"/>
+              </Union>
+
               <!-- Virtual Strip Start Indices (for UI only) -->
               <Union SizeInBit="128">
                 <Memory CodeSegment="%AID%_RS-04-00000" Offset="48" BitOffset="0" />
@@ -1676,6 +1698,9 @@
               <ParameterRef Id="%AID%_UP-%TT%00078_R-%TT%0007801" RefId="%AID%_UP-%TT%00078" />
               <ParameterRef Id="%AID%_UP-%TT%00079_R-%TT%0007901" RefId="%AID%_UP-%TT%00079" />
               <ParameterRef Id="%AID%_UP-%TT%00080_R-%TT%0008001" RefId="%AID%_UP-%TT%00080" />
+              <ParameterRef Id="%AID%_UP-%TT%00197_R-%TT%0019701" RefId="%AID%_UP-%TT%00197" />
+              <ParameterRef Id="%AID%_UP-%TT%00198_R-%TT%0019801" RefId="%AID%_UP-%TT%00198" />
+              <ParameterRef Id="%AID%_UP-%TT%00199_R-%TT%0019901" RefId="%AID%_UP-%TT%00199" />
                <!-- NEO Parameter References -->
               <ParameterRef Id="%AID%_UP-%TT%00020_R-%TT%0002001" RefId="%AID%_UP-%TT%00020" />
               <ParameterRef Id="%AID%_UP-%TT%00021_R-%TT%0002101" RefId="%AID%_UP-%TT%00021" />
@@ -1875,6 +1900,9 @@
                   <ParameterRefRef RefId="%AID%_UP-%TT%96037_R-%TT%9603701" AliasName="Len6" />
                   <ParameterRefRef RefId="%AID%_UP-%TT%97037_R-%TT%9703701" AliasName="Len7" />
                   <ParameterRefRef RefId="%AID%_UP-%TT%98037_R-%TT%9803701" AliasName="Len8" />
+                  <!-- Column slots -->
+                  <ParameterRefRef RefId="%AID%_UP-%TT%00197_R-%TT%0019701" AliasName="ColumnAlign" />
+                  <ParameterRefRef RefId="%AID%_UP-%TT%00198_R-%TT%0019801" AliasName="ColumnLength" />
                 </LParameters>
                 <RParameters>
                   <!-- Start LED outputs (read-only parameters in the table) -->
@@ -1897,6 +1925,8 @@
                   <ParameterRefRef RefId="%AID%_UP-%TT%00181_R-%TT%0018101" AliasName="End8" />
                   <!-- Duplicate flag -->
                   <ParameterRefRef RefId="%AID%_UP-%TT%00079_R-%TT%0007901" AliasName="HasDuplicates" />
+                  <!-- Column slot error flag -->
+                  <ParameterRefRef RefId="%AID%_UP-%TT%00199_R-%TT%0019901" AliasName="ColumnError" />
                 </RParameters>
               </ParameterCalculation>
               <ParameterCalculation Id="%AID%_PC-%TT%00038" Language="JavaScript" Name="SegmentStartEndCheck" LRTransformationFunc="NEO_CheckSegmentStartEndRanges" RLTransformationFunc="NEO_Empty">
@@ -3389,6 +3419,22 @@
                     </when>
                 </choose>
                 </ParameterBlock>
+                <!-- Column slots: strips of different length as the columns (or rows) of one matrix -->
+                <ParameterSeparator Id="%AID%_PS-nnn" Text="" UIHint="HorizontalRuler" />
+                <ParameterSeparator Id="%AID%_PS-nnn" Text="Streifen als Matrix-Spalten" UIHint="Headline" />
+                <ParameterSeparator Id="%AID%_PS-nnn" Text="Jeder Streifen bekommt einen Platz gleicher Länge, ein kürzerer sitzt bündig am Anfang oder Ende seines Platzes (Rest: Lücke ohne LEDs). So ergeben ungleich lange Streifen eine Matrix mit geraden Zeilen. Alle Streifen von derselben Seite einspeisen." UIHint="Information" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00197_R-%TT%0019701" IndentLevel="1" HelpContext="NEO-Streifen-als-Matrix-Spalten" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00199_R-%TT%0019901" />
+                <choose ParamRefId="%AID%_UP-%TT%00197_R-%TT%0019701">
+                  <when test="!=0">
+                    <ParameterRefRef RefId="%AID%_UP-%TT%00198_R-%TT%0019801" IndentLevel="1" HelpContext="NEO-Spaltenlaenge-LEDs" />
+                    <choose ParamRefId="%AID%_UP-%TT%00199_R-%TT%0019901">
+                      <when test="=1">
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Fehler: Ein Streifen ist länger als die Spaltenlänge, oder alle Plätze zusammen sind länger als 16383 LEDs. Die Streifen liegen deshalb hintereinander." UIHint="Error" />
+                      </when>
+                    </choose>
+                  </when>
+                </choose>
                 <!-- ========================================================================================================= -->
                 <!-- Segment overview -->
                 <!-- Segment overview as its own node (not stacked with the order table) -->

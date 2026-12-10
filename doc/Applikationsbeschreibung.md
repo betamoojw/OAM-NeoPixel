@@ -115,6 +115,8 @@ Die physischen LED-Streifen werden intern zu einem virtuellen Gesamtstreifen zus
 
 Wird die Reihenfolge der physischen Streifen geändert, müssen die Start- und Endpositionen der Segmente entsprechend geprüft werden.
 
+**Streifen als Matrix-Spalten:** Bei Streifen unterschiedlicher Länge, die zusammen eine Matrix bilden (je Streifen eine Spalte oder Zeile), bekommt jeder Streifen einen Platz mit derselben Spaltenlänge; ein kürzerer Streifen sitzt bündig am Anfang oder am Ende seines Platzes, der Rest ist eine Lücke ohne LEDs. Die Zeilen der Matrix laufen dadurch über alle Streifen gerade, auch über eine Effektkette mit mehreren Geräten (dort auf allen Geräten dieselbe Spaltenlänge eintragen).
+
 ## Segmente
 
 Auf dem virtuellen Streifen können bis zu 16 Segmente gebildet werden. Jedes Segment kann separat gesteuert werden. Typische segmentbezogene Einstellungen sind:

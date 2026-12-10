@@ -130,6 +130,25 @@ function NEO_MarkLedTypeChange_7(input, output, context) { NEO_MarkLedTypeChange
 function NEO_MarkLedTypeChange_8(input, output, context) { NEO_MarkLedTypeChange_Impl(input, output, context, 8); }
 
 // Calculate Start-LED indices for the virtual strip
+// Column slot length (same rule as the firmware, src/VirtualStripSlots.h): align 1/2 = slots on, configured 0 = the longest
+// of lengths[0..count-1]. Returns {slot, longest, error}; slot 0 = strips one after another.
+function NEO_columnSlot(align, configured, lengths, count) {
+  var result = { slot: 0, longest: 0, error: 0 };
+  if (align != 1 && align != 2) return result;
+  for (var k = 0; k < count; k++) {
+    var lk = toInt(lengths[k], 0);
+    if (lk > result.longest) result.longest = lk;
+  }
+  var slot = toInt(configured, 0);
+  if (slot == 0) slot = result.longest;
+  if (slot == 0 || slot > 8191 || result.longest > slot || count * slot > 16383) {
+    result.error = 1;
+    return result;
+  }
+  result.slot = slot;
+  return result;
+}
+
 function NEO_UpdateVirtualStripStartIndices(input, output, context) {
   info("NEO_UpdateVirtualStripStartIndices called");
 
@@ -255,6 +274,24 @@ function NEO_UpdateVirtualStripStartIndices(input, output, context) {
   output.HasDuplicates = hasDup ? 1 : 0;
 
   // ------------------------------------------------------------------
+  // Column slots (same rule as the firmware, src/VirtualStripSlots.h): every position gets the slot length,
+  // 0 = longest of strips 1..numStrips; a strip sits at the slot start (1) or end (2)
+  // ------------------------------------------------------------------
+  var align = toInt(input.ColumnAlign, 0);
+  var column = NEO_columnSlot(align, input.ColumnLength, len, numStrips);
+  var slot = column.slot;
+  if (column.error) {
+    var slotMsg = "Virtuelle LED-Streifen: ein Streifen (längster: " + column.longest + " LEDs) ist länger als die Spaltenlänge, " +
+                  "oder alle Plätze zusammen sind länger als 16383 LEDs - die Streifen liegen hintereinander.";
+    if (NEO_hasHostMethod(context, "addInfo")) {
+      context.addInfo(slotMsg);
+    } else {
+      info("WARNUNG: " + slotMsg);
+    }
+  }
+  output.ColumnError = column.error;
+
+  // ------------------------------------------------------------------
   // Compute Start-LED and End-LED indices
   // ------------------------------------------------------------------
   var start = [0, 0, 0, 0, 0, 0, 0, 0];
@@ -273,10 +310,20 @@ function NEO_UpdateVirtualStripStartIndices(input, output, context) {
     var l = len[p2 - 1];
     if (l < 0) l = 0;
 
+    if (slot > 0) {
+      // Slot i: the strip at its start or end, the rest of the slot stays a gap
+      var first = i * slot + ((align == 2 && l < slot) ? (slot - l) : 0) + 1;
+      start[i] = first;
+      end[i] = (l > 0) ? (first + l - 1) : 0;
+      current = (i + 1) * slot + 1;
+      continue;
+    }
+
     start[i] = current;
     end[i] = (l > 0) ? (current + l - 1) : 0;
     current += l;
   }
+  if (slot > 0) current = numStrips * slot + 1;
 
   output.Start1 = start[0];
   output.Start2 = start[1];
@@ -302,6 +349,7 @@ function NEO_UpdateVirtualStripStartIndices(input, output, context) {
     " lengths=" + len.join(",") +
     " starts=" + start.join(",") +
     " hasDuplicate=" + hasDup +
+    " columnSlot=" + slot +
     " totalLEDs=" + (current - 1)
   );
 }
@@ -679,7 +727,7 @@ function NEO_studioCommissioningBindings(device, context, settings) {
     if (plan === undefined) return []; // compatibility with existing saved snapshots
     function integer(value, low, high) { return typeof value === "number" && Math.floor(value) === value && value >= low && value <= high; }
     if (!plan || !(plan.strips instanceof Array) || plan.strips.length < 1 || plan.strips.length > 8) throw new Error("NeoPixel: Ungültiger Inbetriebnahme-Entwurf.");
-    var bindings = [], total = 0;
+    var bindings = [], total = 0, lengths = [];
     function add(fullName, name, value) {
         var parameter = device.getParameterByName(fullName);
         if (!parameter) throw new Error("NeoPixel: ETS-Parameter fehlt: " + fullName);
@@ -689,8 +737,17 @@ function NEO_studioCommissioningBindings(device, context, settings) {
         var strip = plan.strips[i];
         if (!strip || strip.id !== i+1 || !integer(strip.length,0,16383) || !integer(strip.skip,0,(strip.length ? Math.min(255,strip.length-1) : 0))) throw new Error("NeoPixel: Ungültige LED-Anzahl oder übersprungene LEDs.");
         total += strip.length;
+        lengths.push(strip.length);
         add("NEOSTRIP_NEO"+strip.id+"Length", "Strip"+strip.id+"Length", strip.length);
         add("NEOSTRIP_NEO"+strip.id+"SkipFirstLEDs", "Strip"+strip.id+"SkipFirstLEDs", strip.skip);
+    }
+    // Column slots: every strip keeps its slot, one without LEDs too (same layout as NEO_UpdateVirtualStripStartIndices);
+    // an application without the slot parameters has no slots, its layout is the sum
+    var alignParameter = device.getParameterByName("NEO_VirtualStripColumnAlign");
+    var lengthParameter = device.getParameterByName("NEO_VirtualStripColumnLength");
+    if (alignParameter && lengthParameter && total <= 65535) {
+        var column = NEO_columnSlot(Number(alignParameter.value), Number(lengthParameter.value), lengths, lengths.length);
+        if (column.slot) total = lengths.length * column.slot;
     }
     if (total>65535 || !integer(plan.start,1,Math.min(total,16383)) || !integer(plan.end,plan.start,Math.min(total,16383))) throw new Error("NeoPixel: Segmentbereich liegt außerhalb der Streifen.");
     var prefix="NEO_NEO"+toInt(context.segment,0);

@@ -129,7 +129,8 @@ std::string NeoPixelStudio::stageCommissioning(size_t index, const Reader& value
     const Reader strips = value.get("strips");
     const unsigned count = std::min<unsigned>(8, ParamNEO_NEONumberOfLEDStrips);
     if (!value.isObject() || !strips.isArray() || strips.get(count).valid()) return "Ungültige Streifenkonfiguration";
-    unsigned total = 0;
+    uint32_t total = 0;
+    uint16_t lengths[8] = {};
     Writer json;
     json.beginObject().field("start", value.get("start").toUInt()).field("end", value.get("end").toUInt()).key("strips").beginArray();
     for (unsigned i = 0; i < count; ++i)
@@ -138,8 +139,11 @@ std::string NeoPixelStudio::stageCommissioning(size_t index, const Reader& value
         if (!strip.isObject() || !bounded(strip.get("id"), i + 1, i + 1) || !bounded(strip.get("length"), 0, 16383) ||
             !bounded(strip.get("skip"), 0, (strip.get("length").toUInt() ? std::min<unsigned>(255, strip.get("length").toUInt() - 1) : 0))) return "Ungültige LED-Anzahl oder übersprungene LEDs";
         total += strip.get("length").toUInt();
+        lengths[i] = static_cast<uint16_t>(strip.get("length").toUInt());
         json.beginObject().field("id", strip.get("id").toUInt()).field("length", strip.get("length").toUInt()).field("skip", strip.get("skip").toUInt()).endObject();
     }
+    // Column slots: every strip keeps its slot, one without LEDs too (as the ETS layout and the live layout)
+    if (total <= 65535) total = _module.layoutLength(lengths, static_cast<uint8_t>(count));
     if (total > 65535 || !bounded(value.get("start"), 1, std::min<unsigned>(total, 16383)) || !bounded(value.get("end"), value.get("start").toUInt(), std::min<unsigned>(total, 16383))) return "Der Segmentbereich muss in die konfigurierten Streifen passen (LED-Nummern beginnen bei 1)";
     _commissioning[index] = json.endArray().endObject().str();
     return {};

@@ -21,12 +21,17 @@ std::string NeoPixelStudio::applyLiveCommissioning(size_t index, const Reader& v
     auto* manager = _module._neoPixel.getManager();
     if (!manager || manager->isAnyBusy() || manager->isFrameInFlight()) return "LED-Ausgabe beschäftigt; Konfiguration noch einmal anwenden";
     unsigned total = 0, expectedStrips = 0;
+    uint16_t planLengths[8] = {};
+    uint8_t planStrips = 0;
     for (size_t i = 0; plan.get("strips").get(i).valid(); ++i)
     {
         const unsigned length = plan.get("strips").get(i).get("length").toUInt();
+        if (planStrips < 8) planLengths[planStrips++] = static_cast<uint16_t>(length);
         total += length;
         expectedStrips += length != 0;
     }
+    // Column slots: every strip of the plan keeps its slot, one without LEDs too (stageCommissioning() checked the plan)
+    total = _module.layoutLength(planLengths, planStrips);
     for (size_t i = 0; i < _module._segments.size(); ++i)
     {
         if (_module._segments[i].locked) return "Ein Segment ist über KNX gesperrt; die gemeinsame LED-Konfiguration bleibt unverändert";
@@ -81,13 +86,23 @@ std::string NeoPixelStudio::applyLiveCommissioning(size_t index, const Reader& v
         _module.configureVirtualStripOrder();
         if (sequential)
         {
-            uint16_t offset = 0;
-            for (auto& mapping : _module._virtualStripConfiguration)
+            // Column slots: configureVirtualStripOrder() placed the strips as ETS does with the live lengths;
+            // without slots the started strips lie one after another
+            const uint16_t slotLen = _module.layoutSlotLength();
+            if (slotLen)
             {
-                mapping.virtualStartPosition = offset;
-                offset += mapping.ledCount;
+                _module.applyVirtualStripLength(static_cast<uint32_t>(_module.etsStripCount()) * slotLen);
             }
-            _module.applyVirtualStripLength();
+            else
+            {
+                uint16_t offset = 0;
+                for (auto& mapping : _module._virtualStripConfiguration)
+                {
+                    mapping.virtualStartPosition = offset;
+                    offset += mapping.ledCount;
+                }
+                _module.applyVirtualStripLength();
+            }
         }
         _module.createVirtualStripWithOrder();
         if (!_module._virtualStrip) return false;

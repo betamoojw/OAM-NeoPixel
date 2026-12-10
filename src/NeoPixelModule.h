@@ -7,6 +7,7 @@
 
 #include "EffektManager.h"      // Effektmanager sequencer
 #include "EffektketteSync.h"    // Effektkette sync telegram: EM bytes, cue follow
+#include "VirtualStripSlots.h"   // column slots of the virtual strip
 #include "HclPixelTransform.h"  // HCL pixel transformation callback
 #include "NeoPixel.h"           // from https://github.com/OpenKNX/OFM-NeoPixel
 #include "NeoPixelEmConsole.h"  // Console bridge (OFM rendering, OAM data/actions)
@@ -504,7 +505,12 @@ class NeoPixelBusModule : public OpenKNX::Module
     void configureStripOptions();          // Configure swap and skip options from ETS parameters
     void configureSegments();              // Configure segments from ETS parameters
     void configureVirtualStripOrder();     // Configure virtual strip order from ETS parameters
-    void createDefaultVirtualStripOrder(); // Create default sequential strip order
+    uint32_t createDefaultVirtualStripOrder(); // Default order by strip number; returns the column-slot layout length (0 = none)
+    uint8_t etsStripCount() const;         // NumberOfLEDStrips, 1..NEOPIXEL_MAX_PHYSICAL_STRIPS
+    uint8_t columnSlotAlign() const;       // ETS "Streifen als Matrix-Spalten" (VirtualStripSlots::Align)
+    uint16_t columnSlotLength(const uint16_t* lengths, uint8_t count, bool report = false); // slot length in effect, 0 = strips one after another
+    uint16_t layoutSlotLength();                                       // slot length of the running layout (ETS or Studio live lengths)
+    uint32_t layoutLength(const uint16_t* lengths, uint8_t count);     // virtual LEDs for these strips: count x slot or their sum
     void createVirtualStripWithOrder();    // creates virtual strip with user-defined order
     void applyVirtualStripLength(uint32_t minLength = 0); // sets _totalLeds to the end of the last mapped strip
 

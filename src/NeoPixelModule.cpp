@@ -56,6 +56,9 @@
 #include <new>
 #include <string>
 #include <vector>
+#if defined(ARDUINO_ARCH_ESP32)
+    #include <esp_heap_caps.h>
+#endif
 #ifdef ARDUINO_ARCH_ESP32
     #include <esp_system.h>
     #include <sdkconfig.h>
@@ -71,6 +74,8 @@
 #endif
 
 static constexpr uint32_t kNeoPixelActiveLedFunction = 20;
+/// Heap that must stay free after the buffers of a column-slot layout (same reserve as effect instances)
+static constexpr size_t kVirtualStripHeapReserve = 48u * 1024u;
 
 static uint8_t resolveHclMaster(uint8_t requestedMaster, uint8_t availableMasterCount)
 {
@@ -4260,13 +4265,24 @@ void NeoPixelBusModule::configureVirtualStripOrder()
 {
     _virtualStripConfiguration.clear();
 
+    // ETS derives the start positions from the lengths of strips 1..NumberOfLEDStrips, disabled ones included
+    // (Studio live: the live lengths, so the layout equals the one ETS computes after the plan is taken over)
+    const uint8_t etsStrips = etsStripCount();
+    uint16_t etsLengths[NEOPIXEL_MAX_PHYSICAL_STRIPS] = {};
+    for (uint8_t i = 0; i < etsStrips; ++i)
+        etsLengths[i] = configuredStripLength(i);
+    // Column slots: position pos gets slot pos (same rule as the ETS script, which shows these starts)
+    const uint8_t slotAlign = columnSlotAlign();
+    const uint16_t slotLen = columnSlotLength(etsLengths, etsStrips, true);
+
     // Check if we have duplicate configuration (user may have made mistakes)
     bool hasDuplicates = ParamNEO_VirtualStripHasDuplicates;
     if (hasDuplicates)
     {
         logWarningP("Virtual strip configuration has duplicates - using default order (simple sequential order)");
-        // Fall back to simple sequential order
-        createDefaultVirtualStripOrder();
+        // Fall back to simple sequential order (column slots by strip number)
+        const uint32_t slotLayout = createDefaultVirtualStripOrder();
+        if (slotLayout) applyVirtualStripLength(slotLayout);
         return;
     }
 
@@ -4297,14 +4313,10 @@ void NeoPixelBusModule::configureVirtualStripOrder()
         static_cast<uint16_t>(ParamNEO_VirtualStripStart7),
         static_cast<uint16_t>(ParamNEO_VirtualStripStart8)};
 
-    // ETS derives the start positions from the lengths of strips 1..NumberOfLEDStrips, disabled ones included
-    const uint8_t etsStrips = std::max<uint8_t>(1, std::min<uint8_t>(NEOPIXEL_MAX_PHYSICAL_STRIPS, ParamNEO_NEONumberOfLEDStrips));
-    uint32_t etsLayoutLeds = 0;
-    for (uint8_t i = 0; i < etsStrips; ++i)
-    {
-        const uint8_t _channelIndex = i;
-        etsLayoutLeds += ParamNEOSTRIP_NEOLength;
-    }
+    uint32_t etsLayoutLeds = static_cast<uint32_t>(etsStrips) * slotLen;
+    if (!slotLen)
+        for (uint8_t i = 0; i < etsStrips; ++i)
+            etsLayoutLeds += etsLengths[i];
 
     // Build the virtual strip configuration based on positions
     for (size_t pos = 0; pos < kMaxVirtualStripPositions; pos++)
@@ -4326,6 +4338,11 @@ void NeoPixelBusModule::configureVirtualStripOrder()
             // Convert from 1-based (ETS user-friendly) to 0-based (internal indexing)
             // ETS shows "Start LED = 1" but internally we need offset 0
             uint16_t virtualStartZeroBased = (virtualStart > 0) ? (virtualStart - 1) : 0;
+            if (slotLen)
+            {
+                if (pos >= etsStrips) continue; // the ETS layout has no slot for this position
+                virtualStartZeroBased = static_cast<uint16_t>(VirtualStripSlots::slotStart(static_cast<uint8_t>(pos), slotLen, ledCount, slotAlign));
+            }
             if (!_liveLedLayout && virtualStartZeroBased >= etsLayoutLeds)
             {
                 logErrorP("Virtual position %d: start %d lies beyond the %lu LEDs of the ETS layout - not mapped",
@@ -4348,7 +4365,8 @@ void NeoPixelBusModule::configureVirtualStripOrder()
     if (_virtualStripConfiguration.empty())
     {
         logWarningP("No valid virtual strip configuration found - using default order");
-        createDefaultVirtualStripOrder();
+        applyVirtualStripLength(createDefaultVirtualStripOrder());
+        return;
     }
     else
     {
@@ -4390,6 +4408,25 @@ void NeoPixelBusModule::createVirtualStripWithOrder()
     }
 
     const ColorOrder virtualOrder = StripConfiguration::virtualColorOrder(_physicalStrips);
+
+    // Column slots size the virtual buffer and the HCL pixel table (1 B per LED) by the slots, not by the LEDs: check the
+    // heap first (new[] aborts on arduino-pico); ESP32: the largest block new[] can take, PSRAM included
+    if (layoutSlotLength())
+    {
+        const size_t need = static_cast<size_t>(_totalLeds) * (ProtocolHelper::getBytesPerLed(virtualOrder) + 1u);
+#if defined(ARDUINO_ARCH_ESP32)
+        const size_t available = heap_caps_get_largest_free_block(MALLOC_CAP_DEFAULT);
+#else
+        const int freeHeap = freeMemory();
+        const size_t available = freeHeap > 0 ? static_cast<size_t>(freeHeap) : 0;
+#endif
+        if (available < need + kVirtualStripHeapReserve)
+        {
+            logErrorP("Column slots: %u LEDs need %u B + %u B reserve, %u B free - virtual strip not created, LEDs stay dark (reduce the column length)",
+                      _totalLeds, static_cast<unsigned>(need), static_cast<unsigned>(kVirtualStripHeapReserve), static_cast<unsigned>(available));
+            return;
+        }
+    }
 
     _virtualStrip = _neoPixel.addVirtualStrip(_totalLeds, virtualOrder);
     if (!_virtualStrip)
@@ -4470,9 +4507,17 @@ void NeoPixelBusModule::createVirtualStripWithOrder()
     }
 }
 
-void NeoPixelBusModule::createDefaultVirtualStripOrder()
+uint32_t NeoPixelBusModule::createDefaultVirtualStripOrder()
 {
     _virtualStripConfiguration.clear();
+
+    // Column slots: slot = the strip's ETS number, so a strip that did not start leaves its slot free
+    const uint8_t etsStrips = etsStripCount();
+    uint16_t lengths[NEOPIXEL_MAX_PHYSICAL_STRIPS] = {};
+    for (uint8_t i = 0; i < etsStrips; ++i)
+        lengths[i] = configuredStripLength(i);
+    const uint8_t slotAlign = columnSlotAlign();
+    const uint16_t slot = columnSlotLength(lengths, etsStrips); // configureVirtualStripOrder() reported an error
 
     // Create simple sequential order: Strip 1, Strip 2, Strip 3, etc.
     uint16_t currentStart = 0;
@@ -4481,14 +4526,70 @@ void NeoPixelBusModule::createDefaultVirtualStripOrder()
         if (_physicalStrips[i])
         {
             uint16_t ledCount = _physicalStrips[i]->getLedCount();
-            _virtualStripConfiguration.emplace_back(static_cast<uint8_t>(i), currentStart, ledCount);
+            const uint8_t etsId = i < _physicalStripEtsIds.size() ? _physicalStripEtsIds[i] : 0xFF;
+            const uint16_t start = (slot && etsId < etsStrips)
+                                       ? static_cast<uint16_t>(VirtualStripSlots::slotStart(etsId, slot, ledCount, slotAlign))
+                                       : currentStart;
+            _virtualStripConfiguration.emplace_back(static_cast<uint8_t>(i), start, ledCount);
 
             logInfoP("Default order: Physical strip %d (%d LEDs) starts at virtual position %d",
-                     static_cast<int>(i), ledCount, currentStart);
+                     static_cast<int>(i), ledCount, start);
 
             currentStart += ledCount;
         }
     }
+    return slot ? static_cast<uint32_t>(etsStrips) * slot : 0;
+}
+
+uint8_t NeoPixelBusModule::etsStripCount() const
+{
+    return std::max<uint8_t>(1, std::min<uint8_t>(NEOPIXEL_MAX_PHYSICAL_STRIPS, ParamNEO_NEONumberOfLEDStrips));
+}
+
+uint8_t NeoPixelBusModule::columnSlotAlign() const
+{
+#ifdef ParamNEO_VirtualStripColumnAlign
+    return static_cast<uint8_t>(ParamNEO_VirtualStripColumnAlign);
+#else
+    return VirtualStripSlots::Off;
+#endif
+}
+
+uint16_t NeoPixelBusModule::columnSlotLength(const uint16_t* lengths, uint8_t count, bool report)
+{
+#ifdef ParamNEO_VirtualStripColumnLength
+    const uint8_t align = columnSlotAlign();
+    const uint16_t configured = static_cast<uint16_t>(ParamNEO_VirtualStripColumnLength);
+    const uint16_t slot = VirtualStripSlots::slotLength(align, configured, lengths, count);
+    if (report && align != VirtualStripSlots::Off && slot == 0)
+        logErrorP("Column slots: a strip is longer than the column length %u, or the slots exceed %u LEDs - strips placed one after another",
+                  static_cast<unsigned>(configured), static_cast<unsigned>(VirtualStripSlots::kMaxLayoutLeds));
+    return slot;
+#else
+    (void)lengths;
+    (void)count;
+    (void)report;
+    return 0;
+#endif
+}
+
+uint16_t NeoPixelBusModule::layoutSlotLength()
+{
+    const uint8_t etsStrips = etsStripCount();
+    uint16_t lengths[NEOPIXEL_MAX_PHYSICAL_STRIPS] = {};
+    for (uint8_t i = 0; i < etsStrips; ++i)
+        lengths[i] = configuredStripLength(i);
+    return columnSlotLength(lengths, etsStrips);
+}
+
+uint32_t NeoPixelBusModule::layoutLength(const uint16_t* lengths, uint8_t count)
+{
+    const uint16_t slot = columnSlotLength(lengths, count);
+    if (slot) return static_cast<uint32_t>(count) * slot;
+    uint32_t sum = 0;
+    for (uint8_t i = 0; i < count; ++i)
+        sum += lengths[i];
+    return sum;
 }
 
 // MOSI + clock: the protocols the driver library runs on its SPI driver (APA102, APA102 clone, SK9822, WS2801, LPD8806,

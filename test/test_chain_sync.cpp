@@ -1,6 +1,7 @@
 // Host test of the Effektkette EM sync: master EM bytes, virtual band during an EM, slave cue follow and brightness.
 // Built by test/Test-ChainSync.ps1 with the OFM sources EffektManager.cpp, Segment.cpp, VirtualStrip.cpp, EffectSolid.cpp.
 #include "EffektketteSync.h"
+#include "VirtualStripSlots.h"
 #include "effects/EffectSolid.h"
 #include <cstdio>
 #include <cstring>
@@ -478,6 +479,44 @@ static void testMasterCommandChanged()
     CHECK(masterCommandChanged(a, e1));  // EM starts
 }
 
+// Column slots of the virtual strip; expected values worked out by hand
+static void testColumnSlots()
+{
+    using namespace VirtualStripSlots;
+    const uint16_t garden[3] = {300, 260, 240};
+    CHECK(slotLength(Off, 300, garden, 3) == 0);
+    CHECK(slotLength(3, 300, garden, 3) == 0); // unknown alignment
+    CHECK(slotLength(AlignEnd, 0, garden, 3) == 300);   // 0 = longest strip
+    CHECK(slotLength(AlignStart, 310, garden, 3) == 310);
+    CHECK(slotLength(AlignEnd, 299, garden, 3) == 0);   // strip 1 longer than the slot
+    CHECK(slotLength(AlignEnd, 300, garden, 0) == 0);   // no strip
+    const uint16_t zero[2] = {0, 0};
+    CHECK(slotLength(AlignEnd, 0, zero, 2) == 0);       // longest 0
+    const uint16_t one[1] = {10};
+    CHECK(slotLength(AlignStart, 8191, one, 1) == 8191);
+    CHECK(slotLength(AlignStart, 8192, one, 1) == 0);   // above kMaxSlotLength
+    const uint16_t eight[8] = {100, 100, 100, 100, 100, 100, 100, 100};
+    CHECK(slotLength(AlignEnd, 2047, eight, 8) == 2047); // 8 x 2047 = 16376 <= 16383
+    CHECK(slotLength(AlignEnd, 2048, eight, 8) == 0);    // 8 x 2048 = 16384 > 16383 (segment end limit)
+    CHECK(slotLength(AlignEnd, 8191, eight, 8) == 0);    // 65528 LEDs: no longer allowed
+    const uint16_t two[2] = {100, 100};
+    CHECK(slotLength(AlignStart, 8191, two, 2) == 8191); // 2 x 8191 = 16382
+    const uint16_t wintergarten[8] = {300, 300, 300, 300, 300, 280, 260, 240};
+    CHECK(slotLength(AlignEnd, 0, wintergarten, 8) == 300); // layout 8 x 300 = 2400
+    CHECK(slotLength(AlignEnd, 250, wintergarten, 8) == 0); // 300 > 250
+    const uint16_t withEmpty[3] = {300, 0, 280};
+    CHECK(slotLength(AlignStart, 0, withEmpty, 3) == 300); // a strip without LEDs keeps its slot: layout 900
+    // Slot 0..2 of 300: 300 LEDs at 0; 260 at the end of slot 1 (300 + 40); 240 at the end of slot 2 (600 + 60)
+    CHECK(slotStart(0, 300, 300, AlignEnd) == 0);
+    CHECK(slotStart(1, 300, 260, AlignEnd) == 340);
+    CHECK(slotStart(2, 300, 240, AlignEnd) == 660);
+    CHECK(slotStart(2, 300, 240, AlignEnd) + 240 - 1 == 3 * 300 - 1); // last LED on the last row of slot 2
+    CHECK(slotStart(2, 300, 240, AlignStart) == 600);
+    CHECK(slotStart(1, 300, 300, AlignEnd) == 300);
+    CHECK(slotStart(7, 2047, 1, AlignEnd) == 16375); // 7 x 2047 + 2046
+    CHECK(slotStart(2, 300, 280, AlignStart) == 600); // strip 3 behind the empty slot 2
+}
+
 int main()
 {
     static EffektManagerData data[EM_COUNT];
@@ -492,7 +531,8 @@ int main()
     testFollowState();
     testOwnState();
     testMasterCommandChanged();
+    testColumnSlots();
     if (failures) { std::fprintf(stderr, "%d check(s) failed\n", failures); return 1; }
-    std::printf("PASS: Effektkette EM bytes, band during an EM, payload padding, slave cue follow, brightness, own state, master command\n");
+    std::printf("PASS: Effektkette EM bytes, band during an EM, payload padding, slave cue follow, brightness, own state, master command, column slots\n");
     return 0;
 }
