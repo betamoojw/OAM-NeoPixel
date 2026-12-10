@@ -20,6 +20,19 @@ namespace EffektketteSync
     static constexpr uint8_t kCueBriByte = 11; ///< cue brightness, 0 without an EM
     static constexpr uint32_t kFollowLostMs = 10000; ///< master silent this long (3 heartbeats of 3 s): own state again
 
+    /**
+     * @brief A command on the master between two telegrams: power, brightness or EM changed; without a running EM
+     *        also effect, speed or colour. A heartbeat and the cue progress of a running EM are no command.
+     * @param prev last received payload (kPayloadLen bytes), nullptr = none received yet: nothing to compare, no command
+     */
+    inline bool masterCommandChanged(const uint8_t* prev, const uint8_t* cur)
+    {
+        if (!prev) return false;
+        if ((prev[0] & 0x01) != (cur[0] & 0x01) || prev[7] != cur[7] || prev[kEmByte] != cur[kEmByte]) return true;
+        if (cur[kEmByte] != EM_NONE) return false;
+        return memcmp(prev + 1, cur + 1, 8) != 0; // effect, speed, R, G, B, WW, brightness, CW
+    }
+
     /** @brief Master: write bytes 9-11 from its EM controller. */
     inline void writeEmState(const EffektManagerController& em, uint8_t* payload)
     {

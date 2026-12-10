@@ -2648,6 +2648,10 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
     uint8_t p[kSyncPayloadLen];
     if (!EffektketteSync::readPayload(payload, len, p)) return;
 
+    // A change on the master since the last telegram (no heartbeat, no cue progress of its EM); the first telegram
+    // after a restart has nothing to compare and is no change
+    const bool masterCommand = EffektketteSync::masterCommandChanged(cfg.rxPayloadValid ? cfg.lastRxPayload : nullptr, p);
+
     // Any telegram proves the master is alive, also when it is not applied.
     cfg.lastSyncMs = millis();
     cfg.lastSyncRxMs = cfg.lastSyncMs | 1;
@@ -2658,8 +2662,13 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
     if (cfg.locked) return;
     // The slave's own EM (running, paused or power-suspended) owns the segment.
     if (cfg.emController.isRunning()) return;
-    // Policy "Lokal hat Vorrang": a local command keeps the slave until reboot.
-    if (cfg.syncOverridePolicy == 1 && cfg.localOverride) return;
+    // Policy "Lokal hat Vorrang": a local command keeps the slave until the master state changes (a repeated
+    // identical command on the master leaves the telegram unchanged and is not seen).
+    if (cfg.syncOverridePolicy == 1 && cfg.localOverride)
+    {
+        if (!masterCommand) return;
+        rejoinChain(cfg);
+    }
     cfg.cancelDimming();
 
     bool powerOn = (p[0] & 0x01) != 0;
@@ -3219,11 +3228,8 @@ bool NeoPixelBusModule::executeEmChainAction(uint8_t action, int arg1, int arg2)
         case NEO_CHAIN_OVERRIDE:
         {
             if (arg2 != 0 && arg2 != 1) return false;
-            // "Lokal hat Vorrang": the follow state changes; own state back, the next telegram keeps it aside again
-            if (_segments[seg].syncOverridePolicy == 1) EffektketteSync::endMasterEm(_segments[seg]);
+            rejoinChain(_segments[seg]);
             _segments[seg].localOverride = (arg2 == 1);
-            _segments[seg].lastRxPower = 0xFF;
-            _segments[seg].followCueNum = 0; // the next telegram applies the master cue again (followEmId marks the cue left)
             return true;
         }
         case NEO_CHAIN_TRIGGER:
@@ -6739,6 +6745,18 @@ void NeoPixelBusModule::leaveMasterEm(size_t segmentIndex)
         hideIfNotVisible(segmentIndex);
     }
     renderFromMaster(cfg);
+}
+
+/**
+ * @brief Slave leaves a local override: the next telegram applies power and cue of the master again.
+ * @note Under "Lokal hat Vorrang" saved* hold the local command; endMasterEm() then only clears the shown flag.
+ */
+void NeoPixelBusModule::rejoinChain(SegmentConfig& cfg)
+{
+    if (cfg.syncOverridePolicy == 1) EffektketteSync::endMasterEm(cfg);
+    cfg.localOverride = false;
+    cfg.lastRxPower = 0xFF;
+    cfg.followCueNum = 0; // the next telegram applies the master cue again (followEmId marks the cue left)
 }
 
 /**

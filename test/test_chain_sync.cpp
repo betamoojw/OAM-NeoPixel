@@ -438,6 +438,46 @@ static void testOwnState()
     }
 }
 
+// A command on the master: power bit, brightness, EM byte; without an EM also bytes 1-8. Heartbeat and cue progress: none.
+static void testMasterCommandChanged()
+{
+    using namespace EffektketteSync;
+    uint8_t a[kPayloadLen] = {0x01, 3, 50, 10, 20, 30, 40, 200, 0, 0, 0, 0};
+    uint8_t b[kPayloadLen];
+    CHECK(!masterCommandChanged(nullptr, a)); // first telegram after a restart: nothing to compare
+    memcpy(b, a, sizeof(a));
+    CHECK(!masterCommandChanged(a, b)); // heartbeat
+    b[0] = 0x00;
+    CHECK(masterCommandChanged(a, b)); // power off
+    memcpy(b, a, sizeof(a));
+    b[0] = 0x03;
+    CHECK(!masterCommandChanged(a, b)); // only bit 0 is power
+    memcpy(b, a, sizeof(a));
+    b[7] = 199;
+    CHECK(masterCommandChanged(a, b)); // brightness
+    for (uint8_t i : {1, 2, 3, 4, 5, 6, 8})
+    {
+        memcpy(b, a, sizeof(a));
+        b[i] ^= 0x01;
+        CHECK(masterCommandChanged(a, b)); // effect, speed, colour, CW without an EM
+    }
+    // EM 1 cue 2 running: cue progress changes effect, colour, cue and cue brightness - no command
+    uint8_t e1[kPayloadLen] = {0x01, 5, 80, 1, 2, 3, 4, 200, 0, 1, 2, 128};
+    uint8_t e2[kPayloadLen] = {0x01, 7, 90, 9, 8, 7, 6, 200, 5, 1, 3, 255};
+    CHECK(!masterCommandChanged(e1, e2));
+    e2[7] = 100;
+    CHECK(masterCommandChanged(e1, e2)); // brightness during the EM
+    memcpy(e2, e1, sizeof(e1));
+    e2[0] = 0x00;
+    CHECK(masterCommandChanged(e1, e2)); // power during the EM
+    memcpy(e2, e1, sizeof(e1));
+    e2[kEmByte] = 2;
+    CHECK(masterCommandChanged(e1, e2)); // EM to EM
+    e2[kEmByte] = 0;
+    CHECK(masterCommandChanged(e1, e2)); // EM ends
+    CHECK(masterCommandChanged(a, e1));  // EM starts
+}
+
 int main()
 {
     static EffektManagerData data[EM_COUNT];
@@ -451,7 +491,8 @@ int main()
     testReadPayload();
     testFollowState();
     testOwnState();
+    testMasterCommandChanged();
     if (failures) { std::fprintf(stderr, "%d check(s) failed\n", failures); return 1; }
-    std::printf("PASS: Effektkette EM bytes, band during an EM, payload padding, slave cue follow, brightness, own state\n");
+    std::printf("PASS: Effektkette EM bytes, band during an EM, payload padding, slave cue follow, brightness, own state, master command\n");
     return 0;
 }

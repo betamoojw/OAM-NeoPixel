@@ -102,7 +102,7 @@ class NeoPixelBusModule : public OpenKNX::Module
 
         // ── Effektkette (virtual band) config ────────────────────────────
         uint8_t syncMode = 0;                 ///< 0=Aus, 1=Master, 2=Slave
-        uint8_t syncOverridePolicy = 0;       ///< 0=Sync immer, 1=Lokal hat Vorrang
+        uint8_t syncOverridePolicy = 0;       ///< 0=Sync immer, 1=Lokal hat Vorrang (until the master state changes)
         uint8_t syncTimeoutSteps = 0;         ///< 0=Aus; N×10s timeout for slaves
         uint16_t virtualTotalLength = 0;      ///< total band length (0=standalone)
         uint16_t virtualOffset = 0;           ///< this segment's start in band
@@ -573,6 +573,7 @@ class NeoPixelBusModule : public OpenKNX::Module
     void renderFromMaster(SegmentConfig& cfg);       ///< render = master, x cue under a running EM or a followed master cue
     void clearEmActionScene(size_t segmentIndex);   ///< before an EM ends: drop an EM-action scene marker
     void leaveMasterEm(size_t segmentIndex);         ///< slave: back to its own direct state from a master EM state
+    static void rejoinChain(SegmentConfig& cfg);      ///< slave: end a local override, the next telegram applies the master again
     void hideIfNotVisible(size_t segmentIndex);      ///< after an effect/cue change: keep a hidden segment dark
     void globalSuspendSegment(size_t segmentIndex);  ///< global OFF step for one segment (no show)
     void globalResumeSegment(size_t segmentIndex);   ///< global ON step for one segment
