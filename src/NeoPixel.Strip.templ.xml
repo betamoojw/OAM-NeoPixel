@@ -380,21 +380,25 @@
               <choose ParamRefId="%AID%_UP-%TT%00020_R-%TT%0002001">
                 <when test=">=%C%">
                   <choose ParamRefId="%AID%_UP-%TT%9%C%081_R-%TT%9%C%08101">
-                    <when test="2">
-                      <!-- KOs anzeigen wenn Benutzerdefiniert (Fester Wert) -->
+                    <when test="2 3">
+                      <!-- Own limit (fixed value or per LED): the strip reports its objects in every global mode -->
                       <ParameterBlock Id="%AID%_PB-nnn" Name="PowerLimitStrip%C%KOs" Text="LED Streifen %C%: {{0:-}}" Icon="ledstrip" Inline="true" ShowInComObjectTree="true" TextParameterRefId="%AID%_P-%TT%9%C%000_R-%TT%9%C%00001">
                         <ComObjectRefRef RefId="%AID%_O-%TT%9%C%005_R-%TT%9%C%00501" />
                         <ComObjectRefRef RefId="%AID%_O-%TT%9%C%006_R-%TT%9%C%00601" />
                         <ComObjectRefRef RefId="%AID%_O-%TT%9%C%007_R-%TT%9%C%00701" />
                       </ParameterBlock>
                     </when>
-                    <when test="3">
-                      <!-- KOs anzeigen wenn Benutzerdefiniert (Pro LED) -->
-                      <ParameterBlock Id="%AID%_PB-nnn" Name="PowerLimitStrip%C%KOs" Text="LED Streifen %C%: {{0:-}}" Icon="ledstrip" Inline="true" ShowInComObjectTree="true" TextParameterRefId="%AID%_P-%TT%9%C%000_R-%TT%9%C%00001">
-                        <ComObjectRefRef RefId="%AID%_O-%TT%9%C%005_R-%TT%9%C%00501" />
-                        <ComObjectRefRef RefId="%AID%_O-%TT%9%C%006_R-%TT%9%C%00601" />
-                        <ComObjectRefRef RefId="%AID%_O-%TT%9%C%007_R-%TT%9%C%00701" />
-                      </ParameterBlock>
+                    <when test="0 1">
+                      <!-- No own limit: the firmware reports every strip while the global limit is active -->
+                      <choose ParamRefId="%AID%_UP-%TT%00081_R-%TT%0008101">
+                        <when test="!=0">
+                          <ParameterBlock Id="%AID%_PB-nnn" Name="PowerLimitStrip%C%KOs" Text="LED Streifen %C%: {{0:-}}" Icon="ledstrip" Inline="true" ShowInComObjectTree="true" TextParameterRefId="%AID%_P-%TT%9%C%000_R-%TT%9%C%00001">
+                            <ComObjectRefRef RefId="%AID%_O-%TT%9%C%005_R-%TT%9%C%00501" />
+                            <ComObjectRefRef RefId="%AID%_O-%TT%9%C%006_R-%TT%9%C%00601" />
+                            <ComObjectRefRef RefId="%AID%_O-%TT%9%C%007_R-%TT%9%C%00701" />
+                          </ParameterBlock>
+                        </when>
+                      </choose>
                     </when>
                   </choose>
                 </when>
