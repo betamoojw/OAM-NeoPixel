@@ -9,3 +9,5 @@ Für eine Matrix aus mehreren Streifen unterschiedlicher Länge, je Streifen ein
 **Bündig am Streifenanfang:** die erste LED liegt am Anfang des Platzes, die Lücke am Ende. Richtig, wenn alle Streifen auf der Einspeiseseite auf einer Linie beginnen und am anderen Ende unterschiedlich weit reichen.
 
 Alle Streifen müssen von derselben Seite eingespeist sein. Die Spalten folgen der Reihenfolge der Positionen; Start- und End-LED der Tabelle zeigen die Plätze. Segment und Matrix dann über alle Plätze legen: Ende = Anzahl Streifen × Spaltenlänge, Matrix-Topologie „Linear, Spalten“, Breite = Anzahl Streifen, Höhe = Spaltenlänge.
+
+Nach dem Umschalten die Segmente prüfen: ein Segment, das keine LED eines Streifens trifft (z. B. noch auf den alten Positionen in einer Lücke), meldet die Segment-Übersicht als Fehler, es bliebe dunkel.

@@ -131,6 +131,8 @@ Auf dem virtuellen Streifen können bis zu 16 Segmente gebildet werden. Jedes Se
 
 Durch die Segmentierung lassen sich auf einem gemeinsamen LED-Aufbau unterschiedliche Lichtzonen mit eigenständigen Funktionen realisieren.
 
+Die Segment-Übersicht prüft die Bereiche: ein Fehler erscheint, wenn bei einem Segment Start-LED größer als Ende-LED ist, und eigens, wenn ein Segment keine LED eines Streifens trifft (es bliebe dunkel, z. B. nach „Streifen als Matrix-Spalten“ in einer Lücke zwischen den Plätzen). Der Bereich wird dabei wie in der Firmware gebildet: Start/Ende getauscht, wenn Start größer ist, hinter der letzten LED auf den Streifen begrenzt; bei doppelt zugeordneten Streifen in der Reihenfolge der Streifennummern. Nicht geprüft: Streifen, die das Gerät nicht startet, übersprungene erste LEDs, ein Live-Layout aus dem Studio und Spalten-Plätze ohne genug freien Speicher.
+
 ## Effekte
 
 Für jedes Segment kann ein statischer oder dynamischer Effekt gewählt werden. Neben Vollfarbe stehen unterschiedliche Lauf-, Farbwechsel-, Funken-, Feuer-, Regenbogen- und weitere Effektarten zur Verfügung. Die zugehörigen Parameter werden automatisch in die ETS-Applikation eingebunden und sind abhängig vom jeweils gewählten Effekt sichtbar.
