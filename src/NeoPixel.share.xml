@@ -129,9 +129,9 @@
                   <Enumeration Text="Ja"   Value="1" Id="%ENID%" />
                 </TypeRestriction>
               </ParameterType>
-              <!-- Segment numbers without a strip LED (text written by SegmentStartEndCheck, no memory) -->
+              <!-- Clause naming the segments without a strip LED (text written by SegmentStartEndCheck, no memory; up to 115 characters) -->
               <ParameterType Id="%AID%_PT-SegmentNoStripList" Name="SegmentNoStripList">
-                <TypeText SizeInBit="512" />
+                <TypeText SizeInBit="1024" />
               </ParameterType>
               <!-- RGB Color Type for Color Picker -->
               <ParameterType Id="%AID%_PT-ColorRGB" Name="ColorRGB">
@@ -3517,7 +3517,7 @@
                 </choose>
                 <choose ParamRefId="%AID%_P-%TT%00430_R-%TT%0043001">
                   <when test="=1">
-                    <ParameterSeparator Id="%AID%_PS-SegmentNoStrip" Text="Fehler: Segment {{0:?}} trifft keine LED eines Streifens und bleibt dunkel. Start-/End-LED der Segmente an die Plätze der Streifen anpassen (Virtueller LED Streifen, z. B. nach „Streifen als Matrix-Spalten“)." TextParameterRefId="%AID%_P-%TT%00431_R-%TT%0043101" UIHint="Error" />
+                    <ParameterSeparator Id="%AID%_PS-SegmentNoStrip" Text="Fehler: {{0:?}}. Start-/End-LED der Segmente an die Plätze der Streifen anpassen (Virtueller LED Streifen, z. B. nach „Streifen als Matrix-Spalten“)." TextParameterRefId="%AID%_P-%TT%00431_R-%TT%0043101" UIHint="Error" />
                   </when>
                   <when test="=0">
                     <choose ParamRefId="%AID%_UP-%TT%00080_R-%TT%0008001">

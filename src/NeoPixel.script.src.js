@@ -471,7 +471,10 @@ function NEO_CheckSegmentStartEndRanges(input, output, context) {
     if (!hit) noStrip.push(s);
   }
   output.SegmentNoStrip = noStrip.length ? 1 : 0;
-  output.SegmentNoStripList = noStrip.join(", ");
+  // Whole clause in the text parameter, so singular and plural read correctly
+  output.SegmentNoStripList = (noStrip.length > 1)
+    ? "Segmente " + noStrip.join(", ") + " treffen keine LED eines Streifens und bleiben dunkel"
+    : (noStrip.length ? "Segment " + noStrip[0] + " trifft keine LED eines Streifens und bleibt dunkel" : "");
 
   info("SegmentStartEndCheck: numSeg=" + numSeg +
        " hasError=" + hasError + " noStrip=" + noStrip.join(","));
