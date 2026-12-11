@@ -5882,7 +5882,7 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
     {
         queuePowerKo(KoNEO_PowerCurrentTotal, (uint32_t)0, DPT_UElCurrentmA, powerCurrentMinDelta(0));
         queuePowerKo(KoNEO_PowerLoadTotal, (uint8_t)0, DPT_Scaling, kPowerLoadMinDelta);
-        for (size_t i = 0; i < _physicalStrips.size() && i < NEOPIXEL_MAX_PHYSICAL_STRIPS; i++)
+        for (size_t i = 0; i < _physicalStrips.size() && i < _physicalStripEtsIds.size() && i < NEOPIXEL_MAX_PHYSICAL_STRIPS; i++)
         {
             auto* phys = _physicalStrips[i];
             auto* cfg = phys ? phys->getConfig() : nullptr;
@@ -5896,7 +5896,7 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
             if (!mgr->getStripPowerStats(phys, stripCurrent, stripLimit, stripLoad) && !_powerKoDark) continue; // not measured yet
 
             const uint8_t savedChannelIndex = _channelIndex;
-            _channelIndex = i;
+            _channelIndex = _physicalStripEtsIds[i]; // ETS strip channel: a skipped strip leaves no entry in _physicalStrips
             queuePowerKo(KoNEOSTRIP_PowerCurrent, stripCurrent, DPT_UElCurrentmA, powerCurrentMinDelta(stripLimit));
             queuePowerKo(KoNEOSTRIP_PowerLoad, stripLoad, DPT_Scaling, kPowerLoadMinDelta);
             queuePowerKo(KoNEOSTRIP_PowerWatts, phys->getPowerWatts(stripCurrent), DPT_Value_Power, kPowerWattsMinDelta);
@@ -5938,7 +5938,7 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
         queuePowerKo(KoNEO_PowerWattsTotal, totalWatts, DPT_Value_Power, kPowerWattsMinDelta);
 
         // Per-strip KOs (for ALL strips, regardless of power mode)
-        for (size_t i = 0; i < _physicalStrips.size() && i < NEOPIXEL_MAX_PHYSICAL_STRIPS; i++)
+        for (size_t i = 0; i < _physicalStrips.size() && i < _physicalStripEtsIds.size() && i < NEOPIXEL_MAX_PHYSICAL_STRIPS; i++)
         {
             auto* phys = _physicalStrips[i];
             if (!phys) continue;
@@ -5956,7 +5956,7 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
 
             // Set channel index to access correct strip KOs
             uint8_t savedChannelIndex = _channelIndex;
-            _channelIndex = i;
+            _channelIndex = _physicalStripEtsIds[i]; // ETS strip channel: a skipped strip leaves no entry in _physicalStrips
 
             queuePowerKo(KoNEOSTRIP_PowerCurrent, stripCurrent, DPT_UElCurrentmA, powerCurrentMinDelta(stripLimit));
             queuePowerKo(KoNEOSTRIP_PowerLoad, stripLoad, DPT_Scaling, kPowerLoadMinDelta);
@@ -5993,7 +5993,7 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
         queuePowerKo(KoNEO_PowerWattsTotal, totalWatts, DPT_Value_Power, kPowerWattsMinDelta);
 
         // Per-strip KOs (for ALL strips)
-        for (size_t i = 0; i < _physicalStrips.size() && i < NEOPIXEL_MAX_PHYSICAL_STRIPS; i++)
+        for (size_t i = 0; i < _physicalStrips.size() && i < _physicalStripEtsIds.size() && i < NEOPIXEL_MAX_PHYSICAL_STRIPS; i++)
         {
             auto* phys = _physicalStrips[i];
             if (!phys) continue;
@@ -6011,7 +6011,7 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
 
             // Set channel index to access correct strip KOs
             uint8_t savedChannelIndex = _channelIndex;
-            _channelIndex = i;
+            _channelIndex = _physicalStripEtsIds[i]; // ETS strip channel: a skipped strip leaves no entry in _physicalStrips
 
             queuePowerKo(KoNEOSTRIP_PowerCurrent, stripCurrent, DPT_UElCurrentmA, powerCurrentMinDelta(limitMa));
             queuePowerKo(KoNEOSTRIP_PowerLoad, loadPercent, DPT_Scaling, kPowerLoadMinDelta);
@@ -6048,7 +6048,7 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
         queuePowerKo(KoNEO_PowerWattsTotal, totalWatts, DPT_Value_Power, kPowerWattsMinDelta);
 
         // Per-strip KOs (for ALL strips)
-        for (size_t i = 0; i < _physicalStrips.size() && i < NEOPIXEL_MAX_PHYSICAL_STRIPS; i++)
+        for (size_t i = 0; i < _physicalStrips.size() && i < _physicalStripEtsIds.size() && i < NEOPIXEL_MAX_PHYSICAL_STRIPS; i++)
         {
             auto* phys = _physicalStrips[i];
             if (!phys) continue;
@@ -6066,7 +6066,7 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
 
             // Set channel index to access correct strip KOs
             uint8_t savedChannelIndex = _channelIndex;
-            _channelIndex = i;
+            _channelIndex = _physicalStripEtsIds[i]; // ETS strip channel: a skipped strip leaves no entry in _physicalStrips
 
             queuePowerKo(KoNEOSTRIP_PowerCurrent, stripCurrent, DPT_UElCurrentmA, powerCurrentMinDelta(limitMa));
             queuePowerKo(KoNEOSTRIP_PowerLoad, loadPercent, DPT_Scaling, kPowerLoadMinDelta);
