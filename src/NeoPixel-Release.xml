@@ -12,11 +12,11 @@
   <!-- Info LED 1 default: "NeoPixel aktiv" (NeoPixel.share.xml), as OPENKNX_INFOLED1_DEFAULT of the firmware -->
   <op:config name="%BASE_Info1LedFunc%" value="20" />
   <!-- Product version text (page "Allgemein"), per variant; keep it in sync with ApplicationVersion below. -->
-  <op:config name="%NEO_ProductVersion%" value="1.0" />
+  <op:config name="%NEO_ProductVersion%" value="1.1" />
   <op:ETS
     OpenKnxId="0xAD"
     ApplicationNumber="0"
-    ApplicationVersion="1.0"
+    ApplicationVersion="1.1"
     ReplacesVersionsDownTo="0.1"
     ApplicationRevision="0"
     ProductName="NeoPixel"
