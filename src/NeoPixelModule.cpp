@@ -173,6 +173,16 @@ NeoPixelBusModule::NeoPixelBusModule()
     _colorManagement = new ColorManagement(this);
     _segmentController = new SegmentController(this);
     _sceneManager = new SceneManager(this);
+
+    // The module keeps raw pointers to its strips, virtual strip and segments: the console must not delete them
+    _neoPixel.setInUseCheck([this](const void* object) {
+        if (object == _virtualStrip) return true;
+        for (const auto* phys : _physicalStrips)
+            if (phys == object) return true;
+        for (const auto& cfg : _segments)
+            if (cfg.segment == object) return true;
+        return false;
+    });
 }
 
 NeoPixelBusModule::~NeoPixelBusModule()
