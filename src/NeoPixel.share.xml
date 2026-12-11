@@ -129,6 +129,10 @@
                   <Enumeration Text="Ja"   Value="1" Id="%ENID%" />
                 </TypeRestriction>
               </ParameterType>
+              <!-- Segment numbers without a strip LED (text written by SegmentStartEndCheck, no memory) -->
+              <ParameterType Id="%AID%_PT-SegmentNoStripList" Name="SegmentNoStripList">
+                <TypeText SizeInBit="512" />
+              </ParameterType>
               <!-- RGB Color Type for Color Picker -->
               <ParameterType Id="%AID%_PT-ColorRGB" Name="ColorRGB">
                 <TypeColor Space="RGB" />
@@ -1432,6 +1436,9 @@
               <Parameter Id="%AID%_P-%TT%00420" Name="ChainPicSlave"  ParameterType="%AID%_PT-ChainPicSlave"  Text="" Access="Read" Value="" />
               <!-- NeoPixel Studio import/compare in the segment page: 0 on hardware without Studio (HardwareManifest.xml Fix StudioOff) -->
               <Parameter Id="%AID%_P-%TT%00421" Name="StudioAvailable" ParameterType="%AID%_PT-CheckBox" Text="NeoPixel Studio verfügbar" Access="None" Value="1" />
+              <!-- Segment check (SegmentStartEndCheck, no memory): a segment that hits no LED of a strip -->
+              <Parameter Id="%AID%_P-%TT%00430" Name="SegmentNoStrip" ParameterType="%AID%_PT-CheckBox" Text="Segment ohne Streifen-LED" Access="None" Value="0" />
+              <Parameter Id="%AID%_P-%TT%00431" Name="SegmentNoStripList" ParameterType="%AID%_PT-SegmentNoStripList" Text="" Access="None" Value="" />
               <Parameter Id="%AID%_P-%TT%00000" Name="TriggerName" ParameterType="%AID%_PT-Text40Byte" Text="Beschreibung" Value="" />
               <!-- HCL / LightManager Parameters -->
               <Union SizeInBit="160">
@@ -1690,6 +1697,8 @@
               <ParameterRef Id="%AID%_P-%TT%00419_R-%TT%0041901" RefId="%AID%_P-%TT%00419" />
               <ParameterRef Id="%AID%_P-%TT%00420_R-%TT%0042001" RefId="%AID%_P-%TT%00420" />
               <ParameterRef Id="%AID%_P-%TT%00421_R-%TT%0042101" RefId="%AID%_P-%TT%00421" />
+              <ParameterRef Id="%AID%_P-%TT%00430_R-%TT%0043001" RefId="%AID%_P-%TT%00430" />
+              <ParameterRef Id="%AID%_P-%TT%00431_R-%TT%0043101" RefId="%AID%_P-%TT%00431" />
               <ParameterRef Id="%AID%_P-%TT%00000_R-%TT%0000001" RefId="%AID%_P-%TT%00000" />
               <!-- LightManager Parameter References -->
               <ParameterRef Id="%AID%_UP-%TT%00001_R-%TT%0000101" RefId="%AID%_UP-%TT%00001" />
@@ -1982,11 +1991,63 @@
 
                 <ParameterRefRef RefId="%AID%_UP-%TT%16050_R-%TT%1605001" AliasName="Seg16Start" />
                 <ParameterRefRef RefId="%AID%_UP-%TT%16051_R-%TT%1605101" AliasName="Seg16End" />
+
+                <!-- Strip layout, the same inputs as VirtualStripStartOffsets: segments are checked against the strip ranges -->
+                <ParameterRefRef RefId="%AID%_UP-%TT%00020_R-%TT%0002001" AliasName="NumberOfLEDStrips" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00030_R-%TT%0003001" AliasName="Pos1" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00031_R-%TT%0003101" AliasName="Pos2" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00032_R-%TT%0003201" AliasName="Pos3" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00033_R-%TT%0003301" AliasName="Pos4" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00034_R-%TT%0003401" AliasName="Pos5" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00035_R-%TT%0003501" AliasName="Pos6" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00082_R-%TT%0008201" AliasName="Pos7" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00083_R-%TT%0008301" AliasName="Pos8" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00036_R-%TT%0003601" AliasName="Pos1_1" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00037_R-%TT%0003701" AliasName="Pos1_2" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00038_R-%TT%0003801" AliasName="Pos1_3" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00039_R-%TT%0003901" AliasName="Pos1_4" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00040_R-%TT%0004001" AliasName="Pos1_5" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00084_R-%TT%0008401" AliasName="Pos1_6" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00085_R-%TT%0008501" AliasName="Pos1_7" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00041_R-%TT%0004101" AliasName="Pos2_2" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00042_R-%TT%0004201" AliasName="Pos2_3" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00043_R-%TT%0004301" AliasName="Pos2_4" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00044_R-%TT%0004401" AliasName="Pos2_5" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00086_R-%TT%0008601" AliasName="Pos2_6" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00087_R-%TT%0008701" AliasName="Pos2_7" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00045_R-%TT%0004501" AliasName="Pos3_3" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00046_R-%TT%0004601" AliasName="Pos3_4" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00047_R-%TT%0004701" AliasName="Pos3_5" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00088_R-%TT%0008801" AliasName="Pos3_6" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00089_R-%TT%0008901" AliasName="Pos3_7" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00048_R-%TT%0004801" AliasName="Pos4_4" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00049_R-%TT%0004901" AliasName="Pos4_5" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00171_R-%TT%0017101" AliasName="Pos4_6" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00172_R-%TT%0017201" AliasName="Pos4_7" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00050_R-%TT%0005001" AliasName="Pos5_5" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00173_R-%TT%0017301" AliasName="Pos5_6" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00174_R-%TT%0017401" AliasName="Pos5_7" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00175_R-%TT%0017501" AliasName="Pos6_6" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00176_R-%TT%0017601" AliasName="Pos6_7" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00177_R-%TT%0017701" AliasName="Pos7_7" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%91037_R-%TT%9103701" AliasName="Len1" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%92037_R-%TT%9203701" AliasName="Len2" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%93037_R-%TT%9303701" AliasName="Len3" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%94037_R-%TT%9403701" AliasName="Len4" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%95037_R-%TT%9503701" AliasName="Len5" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%96037_R-%TT%9603701" AliasName="Len6" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%97037_R-%TT%9703701" AliasName="Len7" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%98037_R-%TT%9803701" AliasName="Len8" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00197_R-%TT%0019701" AliasName="ColumnAlign" />
+                <ParameterRefRef RefId="%AID%_UP-%TT%00198_R-%TT%0019801" AliasName="ColumnLength" />
               </LParameters>
 
             <RParameters>
               <!-- 1 = at least one segment has StartLED > EndLED -->
               <ParameterRefRef RefId="%AID%_UP-%TT%00080_R-%TT%0008001" AliasName="HasSegmentError" />
+              <!-- 1 = at least one segment hits no LED of a strip; the list names them (no memory) -->
+              <ParameterRefRef RefId="%AID%_P-%TT%00430_R-%TT%0043001" AliasName="SegmentNoStrip" />
+              <ParameterRefRef RefId="%AID%_P-%TT%00431_R-%TT%0043101" AliasName="SegmentNoStripList" />
             </RParameters>
           </ParameterCalculation>
 
@@ -3444,16 +3505,26 @@
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Definieren Sie bis zu 16 unabhängige Segmente auf dem virtuellen LED-Streifen. Jedes Segment kann einen eigenen Effekt, eigene Farben und Timing-Einstellungen haben." />
                 <ParameterSeparator Id="%AID%_PS-nnn" Text="Die Segmente werden durch Start- und End-LED-Positionen definiert und können sich überlappen oder Lücken lassen." />
                 <ParameterRefRef RefId="%AID%_UP-%TT%00021_R-%TT%0002101" IndentLevel="1" HelpContext="%DOC%" />  
-                <!-- Segment Start/End Status Display: the flag is referenced (hidden) so the choose can read it -->
+                <!-- Segment checks: flags and list referenced (hidden) so the chooses and the text can read them; each error shows on its own -->
                 <ParameterRefRef RefId="%AID%_UP-%TT%00080_R-%TT%0008001" />
+                <ParameterRefRef RefId="%AID%_P-%TT%00430_R-%TT%0043001" />
+                <ParameterRefRef RefId="%AID%_P-%TT%00431_R-%TT%0043101" />
                 <choose ParamRefId="%AID%_UP-%TT%00080_R-%TT%0008001">
                   <when test="=1">
                     <ParameterSeparator
                       Id="%AID%_PS-SegmentStartEndError" Text="Fehler: Mindestens ein Segment hat eine ungültige LED-Bereichsdefinition (Start-LED ist größer als Ende-LED)!" UIHint="Error" />
                   </when>
+                </choose>
+                <choose ParamRefId="%AID%_P-%TT%00430_R-%TT%0043001">
+                  <when test="=1">
+                    <ParameterSeparator Id="%AID%_PS-SegmentNoStrip" Text="Fehler: Segment {{0:?}} trifft keine LED eines Streifens und bleibt dunkel. Start-/End-LED der Segmente an die Plätze der Streifen anpassen (Virtueller LED Streifen, z. B. nach „Streifen als Matrix-Spalten“)." TextParameterRefId="%AID%_P-%TT%00431_R-%TT%0043101" UIHint="Error" />
+                  </when>
                   <when test="=0">
-                    <!-- optional: OK-Info -->
-                    <ParameterSeparator Id="%AID%_PS-SegmentStartEndOk" Text="Alle Segment Start-/Ende-LED Bereiche sind gültig." UIHint="Information" />
+                    <choose ParamRefId="%AID%_UP-%TT%00080_R-%TT%0008001">
+                      <when test="=0">
+                        <ParameterSeparator Id="%AID%_PS-SegmentStartEndOk" Text="Alle Segment Start-/Ende-LED Bereiche sind gültig." UIHint="Information" />
+                      </when>
+                    </choose>
                   </when>
                 </choose>
                 <ParameterBlock Id="%AID%_PB-nnn" Inline="true" Layout="Grid" HelpContext="Empty">

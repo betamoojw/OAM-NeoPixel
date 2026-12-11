@@ -149,9 +149,10 @@ function NEO_columnSlot(align, configured, lengths, count) {
   return result;
 }
 
-function NEO_UpdateVirtualStripStartIndices(input, output, context) {
-  info("NEO_UpdateVirtualStripStartIndices called");
-
+// Strip layout of the virtual strip from the inputs of VirtualStripStartOffsets (also read by SegmentStartEndCheck):
+// numStrips, pos[] (physical strip 1..8 per position), len[], column slot, 1-based start[]/end[] per position (0 = none), total.
+// byNumber: position i holds strip i+1 (the order the firmware falls back to when a strip is assigned twice)
+function NEO_virtualStripLayout(input, byNumber) {
   // Number of physical strips in use (1..8)
   var numStrips = toInt(input.NumberOfLEDStrips, 8);
   if (numStrips < 1) numStrips = 1;
@@ -227,6 +228,10 @@ function NEO_UpdateVirtualStripStartIndices(input, output, context) {
       break;
   }
 
+  if (byNumber) {
+    for (var b = 0; b < 8; b++) pos[b] = (b < numStrips) ? (b + 1) : 0;
+  }
+
   // Physical strip lengths (per physical index 1..8)
   // Always use canonical length params; they are independent of NumberOfLEDStrips.
   var len = [
@@ -239,6 +244,67 @@ function NEO_UpdateVirtualStripStartIndices(input, output, context) {
     toInt(input.Len7),
     toInt(input.Len8)
   ];
+
+  var align = toInt(input.ColumnAlign, 0);
+  var column = NEO_columnSlot(align, input.ColumnLength, len, numStrips);
+  var slot = column.slot;
+
+  // Start-LED and End-LED per position (column slots: the same rule as the firmware, src/VirtualStripSlots.h)
+  var start = [0, 0, 0, 0, 0, 0, 0, 0];
+  var end = [0, 0, 0, 0, 0, 0, 0, 0];
+  var current = 1; // 1-based LED index
+
+  for (var i = 0; i < 8; i++) {
+    var p2 = pos[i];
+
+    if (p2 < 1 || p2 > numStrips) {
+      start[i] = 0;
+      end[i] = 0;
+      continue;
+    }
+
+    var l = len[p2 - 1];
+    if (l < 0) l = 0;
+
+    if (slot > 0) {
+      // Slot i: the strip at its start or end, the rest of the slot stays a gap
+      var first = i * slot + ((align == 2 && l < slot) ? (slot - l) : 0) + 1;
+      start[i] = first;
+      end[i] = (l > 0) ? (first + l - 1) : 0;
+      current = (i + 1) * slot + 1;
+      continue;
+    }
+
+    start[i] = current;
+    end[i] = (l > 0) ? (current + l - 1) : 0;
+    current += l;
+  }
+  if (slot > 0) current = numStrips * slot + 1;
+
+  return { numStrips: numStrips, pos: pos, len: len, column: column, start: start, end: end, total: current - 1 };
+}
+
+// 1 when a physical strip sits at two positions (same rule as the duplicate check below)
+function NEO_hasDuplicatePositions(pos, numStrips) {
+  var seen = {};
+  for (var i = 0; i < 8; i++) {
+    var p = pos[i];
+    if (p < 1 || p > numStrips) continue;
+    if (seen[p]) return 1;
+    seen[p] = 1;
+  }
+  return 0;
+}
+
+function NEO_UpdateVirtualStripStartIndices(input, output, context) {
+  info("NEO_UpdateVirtualStripStartIndices called");
+
+  var layout = NEO_virtualStripLayout(input);
+  var numStrips = layout.numStrips;
+  var pos = layout.pos;
+  var len = layout.len;
+  var start = layout.start;
+  var end = layout.end;
 
   // ------------------------------------------------------------------
   // Duplicate check → HasDuplicate flag + optional info log
@@ -277,8 +343,7 @@ function NEO_UpdateVirtualStripStartIndices(input, output, context) {
   // Column slots (same rule as the firmware, src/VirtualStripSlots.h): every position gets the slot length,
   // 0 = longest of strips 1..numStrips; a strip sits at the slot start (1) or end (2)
   // ------------------------------------------------------------------
-  var align = toInt(input.ColumnAlign, 0);
-  var column = NEO_columnSlot(align, input.ColumnLength, len, numStrips);
+  var column = layout.column;
   var slot = column.slot;
   if (column.error) {
     var slotMsg = "Virtuelle LED-Streifen: ein Streifen (längster: " + column.longest + " LEDs) ist länger als die Spaltenlänge, " +
@@ -290,40 +355,6 @@ function NEO_UpdateVirtualStripStartIndices(input, output, context) {
     }
   }
   output.ColumnError = column.error;
-
-  // ------------------------------------------------------------------
-  // Compute Start-LED and End-LED indices
-  // ------------------------------------------------------------------
-  var start = [0, 0, 0, 0, 0, 0, 0, 0];
-  var end = [0, 0, 0, 0, 0, 0, 0, 0];
-  var current = 1; // 1-based LED index
-
-  for (var i = 0; i < 8; i++) {
-    var p2 = pos[i];
-
-    if (p2 < 1 || p2 > numStrips) {
-      start[i] = 0;
-      end[i] = 0;
-      continue;
-    }
-
-    var l = len[p2 - 1];
-    if (l < 0) l = 0;
-
-    if (slot > 0) {
-      // Slot i: the strip at its start or end, the rest of the slot stays a gap
-      var first = i * slot + ((align == 2 && l < slot) ? (slot - l) : 0) + 1;
-      start[i] = first;
-      end[i] = (l > 0) ? (first + l - 1) : 0;
-      current = (i + 1) * slot + 1;
-      continue;
-    }
-
-    start[i] = current;
-    end[i] = (l > 0) ? (current + l - 1) : 0;
-    current += l;
-  }
-  if (slot > 0) current = numStrips * slot + 1;
 
   output.Start1 = start[0];
   output.Start2 = start[1];
@@ -350,7 +381,7 @@ function NEO_UpdateVirtualStripStartIndices(input, output, context) {
     " starts=" + start.join(",") +
     " hasDuplicate=" + hasDup +
     " columnSlot=" + slot +
-    " totalLEDs=" + (current - 1)
+    " totalLEDs=" + layout.total
   );
 }
 
@@ -421,8 +452,29 @@ function NEO_CheckSegmentStartEndRanges(input, output, context) {
 
   output.HasSegmentError = hasError;
 
+  // Segments that hit no LED of a strip (e.g. column slots switched on, segments left on the old positions).
+  // Range as the firmware builds it (NeoPixelModule.cpp, segment config): 0 counts as 1, Start > End is swapped,
+  // a Start behind the last LED moves to LED 1, an End behind it to the last LED.
+  var layout = NEO_virtualStripLayout(input);
+  // Duplicate positions: the firmware ignores the order and places the strips by number (configureVirtualStripOrder)
+  if (NEO_hasDuplicatePositions(layout.pos, layout.numStrips)) layout = NEO_virtualStripLayout(input, true);
+  var noStrip = [];
+  for (var s = 1; s <= numSeg && layout.total > 0; s++) {
+    var first = (start[s] > 0) ? start[s] : 1;
+    var last = (end[s] > 0) ? end[s] : 1;
+    if (first > last) { var swap = first; first = last; last = swap; }
+    if (first > layout.total) first = 1;
+    if (last > layout.total) last = layout.total;
+    var hit = false;
+    for (var k = 0; k < 8 && !hit; k++)
+      if (layout.end[k] > 0 && first <= layout.end[k] && last >= layout.start[k]) hit = true;
+    if (!hit) noStrip.push(s);
+  }
+  output.SegmentNoStrip = noStrip.length ? 1 : 0;
+  output.SegmentNoStripList = noStrip.join(", ");
+
   info("SegmentStartEndCheck: numSeg=" + numSeg +
-       " hasError=" + hasError);
+       " hasError=" + hasError + " noStrip=" + noStrip.join(","));
 }
 
 // BEGIN AUTO-GENERATED: Scene Effect Defaults
