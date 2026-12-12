@@ -6,6 +6,8 @@
   <op:nowarn id="3" regex="toInt" />
   <op:nowarn id="3" regex="NEO_LedTypeToRGB_Impl" />
   <op:nowarn id="3" regex="NEO_MarkLedTypeChange_Impl" />
+  <!-- Virtual strip layout helpers, reached from the calculations VirtualStripStartOffsets / SegmentStartEndCheck (NEO_columnSlot also from the Studio commissioning check) -->
+  <op:nowarn id="3" regex="Function with name (NEO_columnSlot|NEO_virtualStripLayout|NEO_hasDuplicatePositions) was never called" />
   <!-- Studio import/compare helpers, called only from NEO_compareStudioSettings / NEO_importStudioSettings -->
   <op:nowarn id="3" regex="Function with name (NEO_hasHostMethod|NEO_parseStudioJson|NEO_readStudioSettings|NEO_studio[A-Za-z]+|showProgress) was never called" />
   <!-- Nested functions inside those helpers; the empty name is an anonymous function(ch) the scanner picks up -->
