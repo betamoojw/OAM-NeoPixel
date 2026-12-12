@@ -187,7 +187,7 @@ $script:Config = @{
   EffectNamePattern2         = "Effect*.h"   # EffectSolid.h, EffectWipe.h
 
   # Special files to exclude
-  ExcludeHeaders             = @("Effect.h", "EffectPool.h", "ScrollTextFonts.h")
+  ExcludeHeaders             = @("Effect.h", "EffectPool.h", "ScrollTextFonts.h", "EffectGrid.h", "EffectSimTime.h")
 
   # File patterns for cleanup
   GeneratedXmlPattern        = "NeoPixel.Effects.*.generated.xml"
@@ -948,7 +948,7 @@ if ($Clean) {
       # For each parameter, generate help filename using SAME logic as Generate-HelpFiles
       if ($paramCount -gt 0 -and $effectDisplayName) {
         # IMPORTANT: Must match Generate-HelpFiles logic: spaces → hyphens
-        $effectNameClean = $effectDisplayName -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'
+        $effectNameClean = (ConvertTo-AsciiName $effectDisplayName) -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'
 
         for ($i = 0; $i -lt $paramCount; $i++) {
           # Extract parameter name using dotall regex
@@ -1640,6 +1640,21 @@ function Get-EffectDisplayNameFromHeader {
   }
 
   throw "Could not find getName() return in: $HeaderPath"
+}
+
+function ConvertTo-AsciiName {
+  <#
+  .SYNOPSIS
+    Transliterates German umlauts and sharp s (ae, oe, ue, ss) so a display name yields ASCII IDs and file names.
+  #>
+  param([string]$Text)
+  if (-not $Text) { return $Text }
+  $map = @(
+    @([char]0x00C4, 'Ae'), @([char]0x00D6, 'Oe'), @([char]0x00DC, 'Ue'),
+    @([char]0x00E4, 'ae'), @([char]0x00F6, 'oe'), @([char]0x00FC, 'ue'), @([char]0x00DF, 'ss')
+  )
+  foreach ($m in $map) { $Text = $Text.Replace([string]$m[0], $m[1]) }
+  return $Text
 }
 
 function Get-EffectDropdownText {
@@ -2520,7 +2535,7 @@ function Generate-ParameterTypes {
     foreach ($param in $effect.Parameters) {
       # ParameterType ID format: %AID%_PT-{EffectName}{ParamName}
       # Replace hyphens/spaces with nothing for clean names
-      $effectNameClean = $effect.NameDE -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, ''
+      $effectNameClean = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, ''
       $paramNameClean = $param.Name -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, ''
       $ptId = "%AID%_PT-$($effectNameClean)$($paramNameClean)"
       $paramNameWithEffect = "$($param.Name) ($($effect.NameDE))"
@@ -2768,7 +2783,7 @@ function Generate-UnionParameters {
 
     foreach ($param in $effect.Parameters) {
       # Parameter Type ID format: %AID%_PT-{EffectName}{ParamName}
-      $effectNameClean = $effect.NameDE -replace $script:Config.CleanPatterns.AlphanumericOnly, ''
+      $effectNameClean = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.AlphanumericOnly, ''
       $paramNameClean = $param.Name -replace $script:Config.CleanPatterns.AlphanumericOnly, ''
       $ptId = "%AID%_PT-$($effectNameClean)$($paramNameClean)"
 
@@ -2909,7 +2924,7 @@ function Generate-DynamicChoose {
     $lines += '<ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>'
 
     # HelpContext of the help file NEO-{ParamName}-{EffectName}.md, as for scenes and cues (%DOC% would follow the German text)
-    $effectNameClean = $effect.NameDE -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'
+    $effectNameClean = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'
     foreach ($param in $effect.Parameters) {
       $paramIdNum = Get-EffectParameterIdSuffix -EffectId ([int]$effect.EffectID) -ParameterIndex ([int]$param.Index)
       $pfx = $script:Config.EffectParameterIdPrefix
@@ -2949,7 +2964,7 @@ function Generate-HelpFiles {
       # Must match Text attribute: "ParamName (EffectName)"
       # OpenKNXproducer derives: NEO-ParamName-EffectName
       # IMPORTANT: OpenKNXproducer replaces spaces with hyphens, so we must do the same
-      $effectNameCleaned = $effect.NameDE -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'  # Space → Hyphen
+      $effectNameCleaned = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'  # Space → Hyphen
       $paramNameCleaned = $param.Name -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'            # Space → Hyphen
       $helpFileName = "$($script:Config.HelpFilePrefix)$paramNameCleaned-$effectNameCleaned$($script:Config.HelpFileSuffix)"
       $helpFilePath = Join-Path $helpDir $helpFileName
@@ -4096,7 +4111,7 @@ function Generate-CppMapping {
     $cpp += "        case PT_NEOEffectType::${enumName}:  // $($effect.NameDE) Effect"
 
     # Effect name for macro (remove spaces/hyphens)
-    $effectNameClean = $effect.NameDE -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, ''
+    $effectNameClean = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, ''
 
     for ($i = 0; $i -lt $effect.Parameters.Count; $i++) {
       $param = $effect.Parameters[$i]
@@ -4133,7 +4148,7 @@ function Generate-CppMapping {
   $cpp += '    {'
   foreach ($effect in $Effects | Where-Object { $_.Parameters.Count -gt 0 } | Sort-Object { [int]$_.EffectID }) {
     $enumName = $effect.ClassName -replace 'Effect$', '' -replace '^Effect', ''
-    $effectNameClean = $effect.NameDE -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, ''
+    $effectNameClean = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, ''
     $cpp += "        case PT_NEOEffectType::${enumName}:"
     $cpp += '            switch (index)'
     $cpp += '            {'
@@ -4215,7 +4230,7 @@ function Generate-SceneEffectParameterRefs {
     $xml += '                            <!-- Aliased ParameterRefs: per-effect labels pointing to generic slots -->'
 
     foreach ($effect in $effectsWithParams) {
-      $effectClean = $effect.NameDE -replace $script:Config.CleanPatterns.AlphanumericOnly, ''
+      $effectClean = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.AlphanumericOnly, ''
       $xml += "                            <!-- $($effect.NameDE) (ID $($effect.EffectID)) -->"
 
       for ($i = 0; $i -lt $effect.Parameters.Count; $i++) {
@@ -4271,7 +4286,7 @@ function Generate-SceneEffectDynamicChoose {
   foreach ($effect in $effectsWithParams) {
     $lines = @()
     $lines += "<!-- $($effect.NameDE) Effect -->"
-    $effectNameClean = $effect.NameDE -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'
+    $effectNameClean = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'
 
     for ($i = 0; $i -lt $effect.Parameters.Count; $i++) {
       $param = $effect.Parameters[$i]
@@ -4359,7 +4374,7 @@ function Get-CueTypedParamPlan {
   $effectsWithParams = $Effects | Where-Object { $_.Parameters.Count -gt 0 } | Sort-Object { [int]$_.EffectID }
 
   foreach ($effect in $effectsWithParams) {
-    $effectNameClean = $effect.NameDE -replace $script:Config.CleanPatterns.AlphanumericOnly, ''
+    $effectNameClean = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.AlphanumericOnly, ''
 
     for ($i = 0; $i -lt $effect.Parameters.Count; $i++) {
       $param = $effect.Parameters[$i]
@@ -4392,7 +4407,7 @@ function Get-CueTypedParamPlan {
       # NEO-{ParamName}-{EffectName} with spaces -> hyphens (must match the scene
       # 5b formula exactly so the same NEO-*.md files are shared, no new files).
       $helpParamHyphen  = $param.Name   -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'
-      $helpEffectHyphen = $effect.NameDE -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'
+      $helpEffectHyphen = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.SpaceToHyphen, '-'
       $helpContext = "NEO-$helpParamHyphen-$helpEffectHyphen"
       # All typed cue params OVERLAY the same generic slot bytes (CUE_OFF+1..+10),
       # unlike segments where every param has its own offset. Because the producer
@@ -5138,7 +5153,7 @@ Write-Host "Dynamic choose/when blocks" -ForegroundColor White
 # Studio ETS readback must use the same IDs and parameter order as the firmware.
 $studioNames = [ordered]@{}
 foreach ($effect in $effects | Sort-Object { [int]$_.EffectID }) {
-  $effectNameClean = $effect.NameDE -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, ''
+  $effectNameClean = (ConvertTo-AsciiName $effect.NameDE) -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, ''
   $names = @($effect.Parameters | ForEach-Object { $effectNameClean + ($_.Name -replace $script:Config.CleanPatterns.RemoveSpacesHyphens, '') })
   $studioNames[[string]$effect.EffectID] = $names
 }
