@@ -220,8 +220,6 @@ void EffectConfiguration::setupEffectConfiguration(Segment* segment, bool loadDe
             logInfoP("  param[%d] '%s' = %lu", i, effect->getParameterName(i),
                      (unsigned long)effect->getParameter(segment, i));
         }
-        // Not a listed effect parameter, but several effects use it as HSV value.
-        logInfoP("  intensity = %d", segment->getConfig().intensity);
 #else
         logDebugP("Effect '%s' loaded (no parameters - run Build-EffectParameters.ps1 to generate)",
                   effect->getName());
