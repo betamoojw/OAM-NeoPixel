@@ -13,7 +13,7 @@ Whether you want a discreet indirect-lighting glow behind the TV, a circadian wh
 - **It just speaks KNX.** Every colour, every effect, every brightness step is a Group Object. Drop it into your ETS project, link your group addresses, done. Visualisations, push-buttons, logic, time schedules — if it talks KNX, it can drive your light.
 - **Colour, the way you think about it.** RGB, HSV, white channels, or true colour temperature in Kelvin — pick whatever fits the moment. 5-channel RGBCCT strips get real warm/cool white mixing, not a faked tint.
 - **Light that follows the day.** Built-in **Human Centric Lighting** shifts the white point from energising cool daylight to cosy warm evening light, driven by the sun's position or a simple schedule. Set it once and forget it.
-- **Effects that actually look good.** A library of **34 effects** — from elegant (Rainbow, Breathing, Comet, Fire) to playful — including a whole suite of **2D matrix effects** for LED panels.
+- **Effects that actually look good.** A library of **37 effects** — from elegant (Rainbow, Breathing, Comet, Fire) to playful — including a whole suite of **2D matrix effects** for LED panels.
 - **Scenes at your fingertips.** Store complete looks per segment and recall them with a single KNX scene telegram (DPT 18.001).
 - **It remembers.** Colours, brightness, the active effect and scene are persisted to flash, so your light comes back exactly the way you left it after any power cycle.
 - **One controller, many zones.** Carve a single strip into up to 16 independently controlled segments — hallway, shelf and cove, each doing its own thing.
@@ -98,7 +98,7 @@ That said, the firmware is **developed and tuned on the OpenKNXiao KNeoPiX** —
 
 ## Effects
 
-The firmware ships with a growing library of **34 effects**, and new ones are added regularly. Rather than memorising IDs, just browse the live, always-up-to-date list directly in **ETS** (the effect dropdown per segment) or on the device console with `neo effects` — the firmware is the single source of truth, so the catalogue you see there is never out of date.
+The firmware ships with a growing library of **37 effects**, and new ones are added regularly. Rather than memorising IDs, just browse the live, always-up-to-date list directly in **ETS** (the effect dropdown per segment) or on the device console with `neo effects` — the firmware is the single source of truth, so the catalogue you see there is never out of date.
 
 To give you a feel for what's on board, the effects fall into a few families:
 
