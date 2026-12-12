@@ -35,6 +35,9 @@ Auf einem Segment mit Matrix-Geometrie laufen sie entlang der LED-Reihenfolge.
 * **Cylon** (Nr. 6) - Klassischer KITT/Cylon-Effekt mit hin- und herspringendem Lichtauge und verblassendem Schweif. Unterstützt 1D-Streifen und 2D-Matrizen. Modus 1 öffnet zwei Augen aus der Mitte. Scanner Dual spiegelt zwei Augen, die sich kreuzen und an den Enden umkehren
 * **Fire** (Nr. 8) - Realistische Feuersimulation mit Flackern
 * **Noise** (Nr. 14) - Sanftes Rauschen entlang Streifen oder als 2D-Feld (inoise8-inspiriert)
+* **Feuerwerk** (Nr. 34) - Raketen steigen auf und zerplatzen in Funken, die auseinanderfliegen, absinken und verglühen. Auf einer Matrix verteilen sich die Funken über die Nachbarspalten. Mit Weißkanal leuchten Blitz und weißglühende Funken in Weiß
+* **Pacifica** (Nr. 35) - Ruhige Meereswellen: vier überlagerte Wellenschichten in Blau und Türkis mit weißen Schaumkronen. Auf einer Matrix laufen die Wellen auch quer über die Spalten. Mit Weißkanal kommen die Schaumkronen aus Weiß
+* **Hüpfende Bälle** (Nr. 36) - Bälle hüpfen mit Schwerkraft und verlieren bei jedem Aufprall an Höhe, dann starten sie neu. Auf einer Matrix hat jede Spalte eigene Bälle, auf einem Streifen hüpfen sie entlang des Streifens
 
 ### 2D: nur für Matrix
 

@@ -267,6 +267,23 @@
                             <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%35" RefId="%AID%_UP-%TT%%CC%%PPP+9%" Text="Dichte" Value="96" />
                             <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%35" RefId="%AID%_UP-%TT%%CC%%PPP+10%" Text="Farbpalette" Value="1" />
                             <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%35" RefId="%AID%_UP-%TT%%CC%%PPP+11%" Text="Hintergrundhelligkeit" Value="0" />
+                            <!-- Feuerwerk (ID 34) -->
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%36" RefId="%AID%_UP-%TT%%CC%%PPP+8%" Text="Geschwindigkeit" Value="128" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%36" RefId="%AID%_UP-%TT%%CC%%PPP+9%" Text="Raketen gleichzeitig" Value="4" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%36" RefId="%AID%_UP-%TT%%CC%%PPP+10%" Text="Funken je Rakete" Value="32" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%36" RefId="%AID%_UP-%TT%%CC%%PPP+11%" Text="Farbmodus" Value="0" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+12%_R-%TT%%CC%%PPP+12%36" RefId="%AID%_UP-%TT%%CC%%PPP+12%" Text="Richtung umkehren" Value="0" />
+                            <!-- Pacifica (ID 35) -->
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%37" RefId="%AID%_UP-%TT%%CC%%PPP+8%" Text="Geschwindigkeit" Value="128" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%37" RefId="%AID%_UP-%TT%%CC%%PPP+9%" Text="Wellengröße" Value="128" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%37" RefId="%AID%_UP-%TT%%CC%%PPP+10%" Text="Schaumkronen" Value="96" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%37" RefId="%AID%_UP-%TT%%CC%%PPP+11%" Text="Farbmodus" Value="0" />
+                            <!-- Hüpfende Bälle (ID 36) -->
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%38" RefId="%AID%_UP-%TT%%CC%%PPP+8%" Text="Geschwindigkeit" Value="128" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%38" RefId="%AID%_UP-%TT%%CC%%PPP+9%" Text="Bälle je Spalte" Value="3" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%38" RefId="%AID%_UP-%TT%%CC%%PPP+10%" Text="Ballgröße (LEDs)" Value="3" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%38" RefId="%AID%_UP-%TT%%CC%%PPP+11%" Text="Farbmodus" Value="0" />
+                            <ParameterRef Id="%AID%_UP-%TT%%CC%%PPP+12%_R-%TT%%CC%%PPP+12%38" RefId="%AID%_UP-%TT%%CC%%PPP+12%" Text="Richtung umkehren" Value="0" />
                             <!-- END AUTO-GENERATED: Scene Effect ParameterRefs -->
                         </ParameterRefs>
                         <ParameterCalculations>
@@ -456,6 +473,23 @@
                                     <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%35" AliasName="E33S1" />
                                     <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%35" AliasName="E33S2" />
                                     <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%35" AliasName="E33S3" />
+                                    <!-- Feuerwerk (ID 34) -->
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%36" AliasName="E34S0" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%36" AliasName="E34S1" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%36" AliasName="E34S2" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%36" AliasName="E34S3" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+12%_R-%TT%%CC%%PPP+12%36" AliasName="E34S4" />
+                                    <!-- Pacifica (ID 35) -->
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%37" AliasName="E35S0" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%37" AliasName="E35S1" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%37" AliasName="E35S2" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%37" AliasName="E35S3" />
+                                    <!-- Hüpfende Bälle (ID 36) -->
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%38" AliasName="E36S0" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%38" AliasName="E36S1" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%38" AliasName="E36S2" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%38" AliasName="E36S3" />
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+12%_R-%TT%%CC%%PPP+12%38" AliasName="E36S4" />
                                     <!-- Generic Slot refs -->
                                     <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%01" AliasName="Slot0" />
                                     <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%01" AliasName="Slot1" />
@@ -763,6 +797,29 @@
                                     <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%35" IndentLevel="3" HelpContext="NEO-Density-Twinklefox"/>
                                     <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%35" IndentLevel="3" HelpContext="NEO-ColorMode-Twinklefox"/>
                                     <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%35" IndentLevel="3" HelpContext="NEO-BackgroundLevel-Twinklefox"/>
+                                  </when>
+                                  <when test="34">
+                                    <!-- Feuerwerk Effect -->
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%36" IndentLevel="3" HelpContext="NEO-Speed-Feuerwerk"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%36" IndentLevel="3" HelpContext="NEO-Rockets-Feuerwerk"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%36" IndentLevel="3" HelpContext="NEO-Sparks-Feuerwerk"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%36" IndentLevel="3" HelpContext="NEO-ColorMode-Feuerwerk"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+12%_R-%TT%%CC%%PPP+12%36" IndentLevel="3" HelpContext="NEO-ReverseDirection-Feuerwerk"/>
+                                  </when>
+                                  <when test="35">
+                                    <!-- Pacifica Effect -->
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%37" IndentLevel="3" HelpContext="NEO-Speed-Pacifica"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%37" IndentLevel="3" HelpContext="NEO-WaveSize-Pacifica"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%37" IndentLevel="3" HelpContext="NEO-Foam-Pacifica"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%37" IndentLevel="3" HelpContext="NEO-ColorMode-Pacifica"/>
+                                  </when>
+                                  <when test="36">
+                                    <!-- Hüpfende Bälle Effect -->
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+8%_R-%TT%%CC%%PPP+8%38" IndentLevel="3" HelpContext="NEO-Speed-Huepfende-Baelle"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+9%_R-%TT%%CC%%PPP+9%38" IndentLevel="3" HelpContext="NEO-BallCount-Huepfende-Baelle"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+10%_R-%TT%%CC%%PPP+10%38" IndentLevel="3" HelpContext="NEO-BallSize-Huepfende-Baelle"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+11%_R-%TT%%CC%%PPP+11%38" IndentLevel="3" HelpContext="NEO-ColorMode-Huepfende-Baelle"/>
+                                    <ParameterRefRef RefId="%AID%_UP-%TT%%CC%%PPP+12%_R-%TT%%CC%%PPP+12%38" IndentLevel="3" HelpContext="NEO-ReverseDirection-Huepfende-Baelle"/>
                                   </when>
                                 </choose>
 

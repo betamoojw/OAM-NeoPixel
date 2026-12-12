@@ -296,6 +296,29 @@ inline void loadEffectParameters(Effect* effect, Segment* segment, uint8_t effec
             if (paramCount >= 4) effect->setParameter(segment, 3, ParamNEO_NEOTwinklefoxBackgroundLevel);
             break;
 
+        case PT_NEOEffectType::Fireworks:  // Feuerwerk Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, ParamNEO_NEOFeuerwerkSpeed);
+            if (paramCount >= 2) effect->setParameter(segment, 1, ParamNEO_NEOFeuerwerkRockets);
+            if (paramCount >= 3) effect->setParameter(segment, 2, ParamNEO_NEOFeuerwerkSparks);
+            if (paramCount >= 4) effect->setParameter(segment, 3, ParamNEO_NEOFeuerwerkColorMode);
+            if (paramCount >= 5) effect->setParameter(segment, 4, ParamNEO_NEOFeuerwerkReverseDirection);
+            break;
+
+        case PT_NEOEffectType::Pacifica:  // Pacifica Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, ParamNEO_NEOPacificaSpeed);
+            if (paramCount >= 2) effect->setParameter(segment, 1, ParamNEO_NEOPacificaWaveSize);
+            if (paramCount >= 3) effect->setParameter(segment, 2, ParamNEO_NEOPacificaFoam);
+            if (paramCount >= 4) effect->setParameter(segment, 3, ParamNEO_NEOPacificaColorMode);
+            break;
+
+        case PT_NEOEffectType::BouncingBalls:  // Hüpfende Bälle Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, ParamNEO_NEOHuepfendeBaelleSpeed);
+            if (paramCount >= 2) effect->setParameter(segment, 1, ParamNEO_NEOHuepfendeBaelleBallCount);
+            if (paramCount >= 3) effect->setParameter(segment, 2, ParamNEO_NEOHuepfendeBaelleBallSize);
+            if (paramCount >= 4) effect->setParameter(segment, 3, ParamNEO_NEOHuepfendeBaelleColorMode);
+            if (paramCount >= 5) effect->setParameter(segment, 4, ParamNEO_NEOHuepfendeBaelleReverseDirection);
+            break;
+
         default:
             // No effect-specific parameters to load
             break;
@@ -619,6 +642,35 @@ inline const char* effectParameterEtsName(uint8_t effectID, uint8_t index)
                 case 3: return "TwinklefoxBackgroundLevel";
                 default: return nullptr;
             }
+        case PT_NEOEffectType::Fireworks:
+            switch (index)
+            {
+                case 0: return "FeuerwerkSpeed";
+                case 1: return "FeuerwerkRockets";
+                case 2: return "FeuerwerkSparks";
+                case 3: return "FeuerwerkColorMode";
+                case 4: return "FeuerwerkReverseDirection";
+                default: return nullptr;
+            }
+        case PT_NEOEffectType::Pacifica:
+            switch (index)
+            {
+                case 0: return "PacificaSpeed";
+                case 1: return "PacificaWaveSize";
+                case 2: return "PacificaFoam";
+                case 3: return "PacificaColorMode";
+                default: return nullptr;
+            }
+        case PT_NEOEffectType::BouncingBalls:
+            switch (index)
+            {
+                case 0: return "HuepfendeBaelleSpeed";
+                case 1: return "HuepfendeBaelleBallCount";
+                case 2: return "HuepfendeBaelleBallSize";
+                case 3: return "HuepfendeBaelleColorMode";
+                case 4: return "HuepfendeBaelleReverseDirection";
+                default: return nullptr;
+            }
         default: return nullptr;
     }
 }
@@ -913,6 +965,29 @@ inline void loadSceneEffectParameters(Effect* effect, Segment* segment, uint8_t 
             if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
             if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));
             if (paramCount >= 4) effect->setParameter(segment, 3, knx.paramByte(sceneEffectParamBase + 3));
+            break;
+
+        case PT_NEOEffectType::Fireworks:  // Feuerwerk Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, knx.paramByte(sceneEffectParamBase + 0));
+            if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
+            if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));
+            if (paramCount >= 4) effect->setParameter(segment, 3, knx.paramByte(sceneEffectParamBase + 3));
+            if (paramCount >= 5) effect->setParameter(segment, 4, knx.paramByte(sceneEffectParamBase + 4));
+            break;
+
+        case PT_NEOEffectType::Pacifica:  // Pacifica Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, knx.paramByte(sceneEffectParamBase + 0));
+            if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
+            if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));
+            if (paramCount >= 4) effect->setParameter(segment, 3, knx.paramByte(sceneEffectParamBase + 3));
+            break;
+
+        case PT_NEOEffectType::BouncingBalls:  // Hüpfende Bälle Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, knx.paramByte(sceneEffectParamBase + 0));
+            if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
+            if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));
+            if (paramCount >= 4) effect->setParameter(segment, 3, knx.paramByte(sceneEffectParamBase + 3));
+            if (paramCount >= 5) effect->setParameter(segment, 4, knx.paramByte(sceneEffectParamBase + 4));
             break;
 
         default:

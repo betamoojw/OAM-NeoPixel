@@ -84,7 +84,7 @@
                 <!-- BEGIN AUTO-GENERATED: Effect Parameters Union -->
                 <!-- DO NOT REMOVE THIS MARKER - Used by Build-EffectParameters.ps1 -->
                 <!-- IDs: UP-21%CC%EEPP (EE = effect number, PP = parameter index), Start Offset: 30 (FIXED - do not change!) -->
-                <!-- Generated: Offset 30-553 -->
+                <!-- Generated: Offset 30-567 -->
 
                 <!-- Wipe Effect (ID 1) Parameters -->
                 <Parameter Id="%AID%_UP-21%CC%0100" Offset="30" BitOffset="0" Name="NEO%C%WipeSpeed" ParameterType="%AID%_PT-WipeSpeed" Text="Geschwindigkeit (Wipe)" Value="25"/>
@@ -298,6 +298,26 @@
                 <Parameter Id="%AID%_UP-21%CC%3301" Offset="551" BitOffset="0" Name="NEO%C%TwinklefoxDensity" ParameterType="%AID%_PT-TwinklefoxDensity" Text="Dichte (Twinklefox)" Value="96"/>
                 <Parameter Id="%AID%_UP-21%CC%3302" Offset="552" BitOffset="0" Name="NEO%C%TwinklefoxColorMode" ParameterType="%AID%_PT-TwinklefoxColorMode" Text="Farbpalette (Twinklefox)" Value="1"/>
                 <Parameter Id="%AID%_UP-21%CC%3303" Offset="553" BitOffset="0" Name="NEO%C%TwinklefoxBackgroundLevel" ParameterType="%AID%_PT-TwinklefoxBackgroundLevel" Text="Hintergrundhelligkeit (Twinklefox)" Value="0"/>
+
+                <!-- Feuerwerk Effect (ID 34) Parameters -->
+                <Parameter Id="%AID%_UP-21%CC%3400" Offset="554" BitOffset="0" Name="NEO%C%FeuerwerkSpeed" ParameterType="%AID%_PT-FeuerwerkSpeed" Text="Geschwindigkeit (Feuerwerk)" Value="128"/>
+                <Parameter Id="%AID%_UP-21%CC%3401" Offset="555" BitOffset="0" Name="NEO%C%FeuerwerkRockets" ParameterType="%AID%_PT-FeuerwerkRockets" Text="Raketen gleichzeitig (Feuerwerk)" Value="4"/>
+                <Parameter Id="%AID%_UP-21%CC%3402" Offset="556" BitOffset="0" Name="NEO%C%FeuerwerkSparks" ParameterType="%AID%_PT-FeuerwerkSparks" Text="Funken je Rakete (Feuerwerk)" Value="32"/>
+                <Parameter Id="%AID%_UP-21%CC%3403" Offset="557" BitOffset="0" Name="NEO%C%FeuerwerkColorMode" ParameterType="%AID%_PT-FeuerwerkColorMode" Text="Farbmodus (Feuerwerk)" Value="0"/>
+                <Parameter Id="%AID%_UP-21%CC%3404" Offset="558" BitOffset="7" Name="NEO%C%FeuerwerkReverseDirection" ParameterType="%AID%_PT-FeuerwerkReverseDirection" Text="Richtung umkehren (Feuerwerk)" Value="0"/>
+
+                <!-- Pacifica Effect (ID 35) Parameters -->
+                <Parameter Id="%AID%_UP-21%CC%3500" Offset="559" BitOffset="0" Name="NEO%C%PacificaSpeed" ParameterType="%AID%_PT-PacificaSpeed" Text="Geschwindigkeit (Pacifica)" Value="128"/>
+                <Parameter Id="%AID%_UP-21%CC%3501" Offset="560" BitOffset="0" Name="NEO%C%PacificaWaveSize" ParameterType="%AID%_PT-PacificaWaveSize" Text="Wellengröße (Pacifica)" Value="128"/>
+                <Parameter Id="%AID%_UP-21%CC%3502" Offset="561" BitOffset="0" Name="NEO%C%PacificaFoam" ParameterType="%AID%_PT-PacificaFoam" Text="Schaumkronen (Pacifica)" Value="96"/>
+                <Parameter Id="%AID%_UP-21%CC%3503" Offset="562" BitOffset="0" Name="NEO%C%PacificaColorMode" ParameterType="%AID%_PT-PacificaColorMode" Text="Farbmodus (Pacifica)" Value="0"/>
+
+                <!-- Hüpfende Bälle Effect (ID 36) Parameters -->
+                <Parameter Id="%AID%_UP-21%CC%3600" Offset="563" BitOffset="0" Name="NEO%C%HuepfendeBaelleSpeed" ParameterType="%AID%_PT-HuepfendeBaelleSpeed" Text="Geschwindigkeit (Hüpfende Bälle)" Value="128"/>
+                <Parameter Id="%AID%_UP-21%CC%3601" Offset="564" BitOffset="0" Name="NEO%C%HuepfendeBaelleBallCount" ParameterType="%AID%_PT-HuepfendeBaelleBallCount" Text="Bälle je Spalte (Hüpfende Bälle)" Value="3"/>
+                <Parameter Id="%AID%_UP-21%CC%3602" Offset="565" BitOffset="0" Name="NEO%C%HuepfendeBaelleBallSize" ParameterType="%AID%_PT-HuepfendeBaelleBallSize" Text="Ballgröße (LEDs) (Hüpfende Bälle)" Value="3"/>
+                <Parameter Id="%AID%_UP-21%CC%3603" Offset="566" BitOffset="0" Name="NEO%C%HuepfendeBaelleColorMode" ParameterType="%AID%_PT-HuepfendeBaelleColorMode" Text="Farbmodus (Hüpfende Bälle)" Value="0"/>
+                <Parameter Id="%AID%_UP-21%CC%3604" Offset="567" BitOffset="7" Name="NEO%C%HuepfendeBaelleReverseDirection" ParameterType="%AID%_PT-HuepfendeBaelleReverseDirection" Text="Richtung umkehren (Hüpfende Bälle)" Value="0"/>
                 <!-- END AUTO-GENERATED: Effect Parameters Union -->
 
                  <!-- ═══════════════════════════════════════════════════════════════════════════════════
@@ -547,6 +567,23 @@
               <ParameterRef Id="%AID%_UP-21%CC%3301_R-21%CC%330101" RefId="%AID%_UP-21%CC%3301" Value="96" />
               <ParameterRef Id="%AID%_UP-21%CC%3302_R-21%CC%330201" RefId="%AID%_UP-21%CC%3302" Value="1" />
               <ParameterRef Id="%AID%_UP-21%CC%3303_R-21%CC%330301" RefId="%AID%_UP-21%CC%3303" Value="0" />
+              <!-- Feuerwerk Effect ParameterRefs -->
+              <ParameterRef Id="%AID%_UP-21%CC%3400_R-21%CC%340001" RefId="%AID%_UP-21%CC%3400" Value="128" />
+              <ParameterRef Id="%AID%_UP-21%CC%3401_R-21%CC%340101" RefId="%AID%_UP-21%CC%3401" Value="4" />
+              <ParameterRef Id="%AID%_UP-21%CC%3402_R-21%CC%340201" RefId="%AID%_UP-21%CC%3402" Value="32" />
+              <ParameterRef Id="%AID%_UP-21%CC%3403_R-21%CC%340301" RefId="%AID%_UP-21%CC%3403" Value="0" />
+              <ParameterRef Id="%AID%_UP-21%CC%3404_R-21%CC%340401" RefId="%AID%_UP-21%CC%3404" Value="0" />
+              <!-- Pacifica Effect ParameterRefs -->
+              <ParameterRef Id="%AID%_UP-21%CC%3500_R-21%CC%350001" RefId="%AID%_UP-21%CC%3500" Value="128" />
+              <ParameterRef Id="%AID%_UP-21%CC%3501_R-21%CC%350101" RefId="%AID%_UP-21%CC%3501" Value="128" />
+              <ParameterRef Id="%AID%_UP-21%CC%3502_R-21%CC%350201" RefId="%AID%_UP-21%CC%3502" Value="96" />
+              <ParameterRef Id="%AID%_UP-21%CC%3503_R-21%CC%350301" RefId="%AID%_UP-21%CC%3503" Value="0" />
+              <!-- Hüpfende Bälle Effect ParameterRefs -->
+              <ParameterRef Id="%AID%_UP-21%CC%3600_R-21%CC%360001" RefId="%AID%_UP-21%CC%3600" Value="128" />
+              <ParameterRef Id="%AID%_UP-21%CC%3601_R-21%CC%360101" RefId="%AID%_UP-21%CC%3601" Value="3" />
+              <ParameterRef Id="%AID%_UP-21%CC%3602_R-21%CC%360201" RefId="%AID%_UP-21%CC%3602" Value="3" />
+              <ParameterRef Id="%AID%_UP-21%CC%3603_R-21%CC%360301" RefId="%AID%_UP-21%CC%3603" Value="0" />
+              <ParameterRef Id="%AID%_UP-21%CC%3604_R-21%CC%360401" RefId="%AID%_UP-21%CC%3604" Value="0" />
               <!-- END AUTO-GENERATED: Effect ParameterRefs -->
 
               <!-- Scene Count ParameterRef -->
@@ -1204,6 +1241,32 @@
                         <ParameterRefRef RefId="%AID%_UP-21%CC%3301_R-21%CC%330101" IndentLevel="2" HelpContext="NEO-Density-Twinklefox"/>
                         <ParameterRefRef RefId="%AID%_UP-21%CC%3302_R-21%CC%330201" IndentLevel="2" HelpContext="NEO-ColorMode-Twinklefox"/>
                         <ParameterRefRef RefId="%AID%_UP-21%CC%3303_R-21%CC%330301" IndentLevel="2" HelpContext="NEO-BackgroundLevel-Twinklefox"/>
+                      </when>
+                      <when test="34">
+                        <!-- Feuerwerk Effect Parameters -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3400_R-21%CC%340001" IndentLevel="2" HelpContext="NEO-Speed-Feuerwerk"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3401_R-21%CC%340101" IndentLevel="2" HelpContext="NEO-Rockets-Feuerwerk"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3402_R-21%CC%340201" IndentLevel="2" HelpContext="NEO-Sparks-Feuerwerk"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3403_R-21%CC%340301" IndentLevel="2" HelpContext="NEO-ColorMode-Feuerwerk"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3404_R-21%CC%340401" IndentLevel="2" HelpContext="NEO-ReverseDirection-Feuerwerk"/>
+                      </when>
+                      <when test="35">
+                        <!-- Pacifica Effect Parameters -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3500_R-21%CC%350001" IndentLevel="2" HelpContext="NEO-Speed-Pacifica"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3501_R-21%CC%350101" IndentLevel="2" HelpContext="NEO-WaveSize-Pacifica"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3502_R-21%CC%350201" IndentLevel="2" HelpContext="NEO-Foam-Pacifica"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3503_R-21%CC%350301" IndentLevel="2" HelpContext="NEO-ColorMode-Pacifica"/>
+                      </when>
+                      <when test="36">
+                        <!-- Hüpfende Bälle Effect Parameters -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3600_R-21%CC%360001" IndentLevel="2" HelpContext="NEO-Speed-Huepfende-Baelle"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3601_R-21%CC%360101" IndentLevel="2" HelpContext="NEO-BallCount-Huepfende-Baelle"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3602_R-21%CC%360201" IndentLevel="2" HelpContext="NEO-BallSize-Huepfende-Baelle"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3603_R-21%CC%360301" IndentLevel="2" HelpContext="NEO-ColorMode-Huepfende-Baelle"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3604_R-21%CC%360401" IndentLevel="2" HelpContext="NEO-ReverseDirection-Huepfende-Baelle"/>
                       </when>
                     </choose>
                     <!-- END AUTO-GENERATED: Effect Dynamic UI -->

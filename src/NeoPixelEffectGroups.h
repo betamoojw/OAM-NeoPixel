@@ -176,3 +176,18 @@
 #else
     #define NEO_FXOFF_33 0
 #endif
+#if defined(NEOPIXEL_DISABLE_FIREWORKS) || defined(NEOPIXEL_MINIMAL_EFFECTS)
+    #define NEO_FXOFF_34 1
+#else
+    #define NEO_FXOFF_34 0
+#endif
+#if defined(NEOPIXEL_DISABLE_PACIFICA) || defined(NEOPIXEL_MINIMAL_EFFECTS)
+    #define NEO_FXOFF_35 1
+#else
+    #define NEO_FXOFF_35 0
+#endif
+#if defined(NEOPIXEL_DISABLE_BOUNCINGBALLS) || defined(NEOPIXEL_MINIMAL_EFFECTS)
+    #define NEO_FXOFF_36 1
+#else
+    #define NEO_FXOFF_36 0
+#endif

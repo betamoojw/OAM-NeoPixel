@@ -96,6 +96,9 @@
                 <Enumeration Text="1D/2D · Cylon" Value="6" Id="%AID%_PT-CueEffect_EN-06"/>
                 <Enumeration Text="1D/2D · Fire" Value="8" Id="%AID%_PT-CueEffect_EN-08"/>
                 <Enumeration Text="1D/2D · Noise" Value="14" Id="%AID%_PT-CueEffect_EN-14"/>
+                <Enumeration Text="1D/2D · Feuerwerk" Value="34" Id="%AID%_PT-CueEffect_EN-34"/>
+                <Enumeration Text="1D/2D · Pacifica" Value="35" Id="%AID%_PT-CueEffect_EN-35"/>
+                <Enumeration Text="1D/2D · Hüpfende Bälle" Value="36" Id="%AID%_PT-CueEffect_EN-36"/>
                 <Enumeration Text="2D · Laufschrift" Value="19" Id="%AID%_PT-CueEffect_EN-19"/>
                 <Enumeration Text="2D · Uhr" Value="20" Id="%AID%_PT-CueEffect_EN-20"/>
                 <Enumeration Text="2D · Snake" Value="21" Id="%AID%_PT-CueEffect_EN-21"/>

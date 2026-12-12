@@ -23,7 +23,7 @@
  * This function is synchronized with the Effect Type enumeration in
  * NeoPixel.share.xml and the registration order in EffectPool.cpp
  * 
- * @param effectType Effect type ID from ETS (0-33)
+ * @param effectType Effect type ID from ETS (0-36)
  * @return Pointer to Effect instance, or Solid effect for unknown types
  */
 inline Effect* getEffectFromType(uint8_t effectType)
@@ -130,6 +130,15 @@ inline Effect* getEffectFromType(uint8_t effectType)
 #if !defined(NEOPIXEL_DISABLE_TWINKLEFOX) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
         case PT_NEOEffectType::TwinkleFox: return EffectPool::getTwinkleFox(); // Twinklefox
 #endif
+#if !defined(NEOPIXEL_DISABLE_FIREWORKS) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+        case PT_NEOEffectType::Fireworks: return EffectPool::getFireworks(); // Fireworks (DE: Feuerwerk)
+#endif
+#if !defined(NEOPIXEL_DISABLE_PACIFICA) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+        case PT_NEOEffectType::Pacifica: return EffectPool::getPacifica(); // Pacifica
+#endif
+#if !defined(NEOPIXEL_DISABLE_BOUNCINGBALLS) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+        case PT_NEOEffectType::BouncingBalls: return EffectPool::getBouncingBalls(); // Bouncing Balls (DE: Hüpfende Bälle)
+#endif
         default: return EffectPool::getSolid(); // Fallback to Solid
     }
 }
@@ -141,7 +150,7 @@ inline Effect* getEffectFromType(uint8_t effectType)
  * Used for power-off snapshots to save the currently active effect type ID.
  * 
  * @param effect Pointer to Effect instance
- * @return Effect type ID (0-33), or 0 (Solid) if effect is nullptr or unknown
+ * @return Effect type ID (0-36), or 0 (Solid) if effect is nullptr or unknown
  */
 inline uint8_t getTypeFromEffect(Effect* effect)
 {
@@ -246,6 +255,15 @@ inline uint8_t getTypeFromEffect(Effect* effect)
 #endif
 #if !defined(NEOPIXEL_DISABLE_TWINKLEFOX) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
     if (effect == EffectPool::getTwinkleFox()) return static_cast<uint8_t>(PT_NEOEffectType::TwinkleFox); // Twinklefox
+#endif
+#if !defined(NEOPIXEL_DISABLE_FIREWORKS) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+    if (effect == EffectPool::getFireworks()) return static_cast<uint8_t>(PT_NEOEffectType::Fireworks); // Fireworks (DE: Feuerwerk)
+#endif
+#if !defined(NEOPIXEL_DISABLE_PACIFICA) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+    if (effect == EffectPool::getPacifica()) return static_cast<uint8_t>(PT_NEOEffectType::Pacifica); // Pacifica
+#endif
+#if !defined(NEOPIXEL_DISABLE_BOUNCINGBALLS) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+    if (effect == EffectPool::getBouncingBalls()) return static_cast<uint8_t>(PT_NEOEffectType::BouncingBalls); // Bouncing Balls (DE: Hüpfende Bälle)
 #endif
 
     return 0; // Unknown effect -> fallback to Solid

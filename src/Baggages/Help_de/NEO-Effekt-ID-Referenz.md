@@ -39,3 +39,6 @@ Format pro Zeile: ID - DE - EN
 - 31 - Lissajous 2D - Lissajous 2D
 - 32 - Metaballs 2D - Metaballs 2D
 - 33 - Twinklefox - Twinklefox
+- 34 - Feuerwerk - Fireworks
+- 35 - Pacifica - Pacifica
+- 36 - Hüpfende Bälle - Bouncing Balls

@@ -180,6 +180,9 @@
                 <Enumeration Text="1D/2D · Cylon" Value="6" Id="%ENID%" op:headerName="Cylon"/>
                 <Enumeration Text="1D/2D · Fire" Value="8" Id="%ENID%" op:headerName="Fire"/>
                 <Enumeration Text="1D/2D · Noise" Value="14" Id="%ENID%" op:headerName="Noise"/>
+                <Enumeration Text="1D/2D · Feuerwerk" Value="34" Id="%ENID%" op:headerName="Fireworks"/> <!-- EN: Fireworks -->
+                <Enumeration Text="1D/2D · Pacifica" Value="35" Id="%ENID%" op:headerName="Pacifica"/>
+                <Enumeration Text="1D/2D · Hüpfende Bälle" Value="36" Id="%ENID%" op:headerName="BouncingBalls"/> <!-- EN: Bouncing Balls -->
                 <Enumeration Text="2D · Laufschrift" Value="19" Id="%ENID%" op:headerName="ScrollText"/> <!-- EN: Scroll Text -->
                 <Enumeration Text="2D · Uhr" Value="20" Id="%ENID%" op:headerName="Clock2D"/> <!-- EN: Clock 2D -->
                 <Enumeration Text="2D · Snake" Value="21" Id="%ENID%" op:headerName="Snake2D"/>
@@ -223,6 +226,9 @@
                 <Enumeration Text="1D/2D · Cylon" Value="6" Id="%AID%_PT-NEOSceneEffectType_EN-06"/>
                 <Enumeration Text="1D/2D · Fire" Value="8" Id="%AID%_PT-NEOSceneEffectType_EN-08"/>
                 <Enumeration Text="1D/2D · Noise" Value="14" Id="%AID%_PT-NEOSceneEffectType_EN-14"/>
+                <Enumeration Text="1D/2D · Feuerwerk" Value="34" Id="%AID%_PT-NEOSceneEffectType_EN-34"/>
+                <Enumeration Text="1D/2D · Pacifica" Value="35" Id="%AID%_PT-NEOSceneEffectType_EN-35"/>
+                <Enumeration Text="1D/2D · Hüpfende Bälle" Value="36" Id="%AID%_PT-NEOSceneEffectType_EN-36"/>
                 <Enumeration Text="2D · Laufschrift" Value="19" Id="%AID%_PT-NEOSceneEffectType_EN-19"/>
                 <Enumeration Text="2D · Uhr" Value="20" Id="%AID%_PT-NEOSceneEffectType_EN-20"/>
                 <Enumeration Text="2D · Snake" Value="21" Id="%AID%_PT-NEOSceneEffectType_EN-21"/>
@@ -773,6 +779,30 @@
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="0" maxInclusive="255"/>
               </ParameterType>
 
+              <!-- Hüpfende Bälle Effect Parameters -->
+              <ParameterType Id="%AID%_PT-HuepfendeBaelleSpeed" Name="Speed (Hüpfende Bälle)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-HuepfendeBaelleBallCount" Name="BallCount (Hüpfende Bälle)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="8"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-HuepfendeBaelleBallSize" Name="BallSize (Hüpfende Bälle)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="16"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-HuepfendeBaelleColorMode" Name="ColorMode (Hüpfende Bälle)">
+                <TypeRestriction Base="Value" SizeInBit="8">
+                  <Enumeration Text="Bunt" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Primärfarbe" Value="1" Id="%ENID%"/>
+                  <Enumeration Text="Farbe je Wurf" Value="2" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-HuepfendeBaelleReverseDirection" Name="ReverseDirection (Hüpfende Bälle)">
+                <TypeRestriction Base="Value" SizeInBit="1">
+                  <Enumeration Text="Aus" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Ein" Value="1" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+
               <!-- BPM Effect Parameters -->
               <ParameterType Id="%AID%_PT-BPMBPM" Name="BPM (BPM)">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="0" maxInclusive="255"/>
@@ -988,6 +1018,31 @@
                 </TypeRestriction>
               </ParameterType>
 
+              <!-- Feuerwerk Effect Parameters -->
+              <ParameterType Id="%AID%_PT-FeuerwerkSpeed" Name="Speed (Feuerwerk)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-FeuerwerkRockets" Name="Rockets (Feuerwerk)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="8"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-FeuerwerkSparks" Name="Sparks (Feuerwerk)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="8" maxInclusive="48"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-FeuerwerkColorMode" Name="ColorMode (Feuerwerk)">
+                <TypeRestriction Base="Value" SizeInBit="8">
+                  <Enumeration Text="Bunt" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Primärfarbe" Value="1" Id="%ENID%"/>
+                  <Enumeration Text="Gold" Value="2" Id="%ENID%"/>
+                  <Enumeration Text="Mehrfarbig" Value="3" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-FeuerwerkReverseDirection" Name="ReverseDirection (Feuerwerk)">
+                <TypeRestriction Base="Value" SizeInBit="1">
+                  <Enumeration Text="Aus" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Ein" Value="1" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+
               <!-- Game of Life 2D Effect Parameters -->
               <ParameterType Id="%AID%_PT-GameofLife2DSpeed" Name="Speed (Game of Life 2D)">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
@@ -1117,6 +1172,24 @@
                 <TypeRestriction Base="Value" SizeInBit="8">
                   <Enumeration Text="HSV-Farbrad" Value="0" Id="%ENID%"/>
                   <Enumeration Text="Primaerfarbe" Value="1" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+
+              <!-- Pacifica Effect Parameters -->
+              <ParameterType Id="%AID%_PT-PacificaSpeed" Name="Speed (Pacifica)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-PacificaWaveSize" Name="WaveSize (Pacifica)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-PacificaFoam" Name="Foam (Pacifica)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="0" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-PacificaColorMode" Name="ColorMode (Pacifica)">
+                <TypeRestriction Base="Value" SizeInBit="8">
+                  <Enumeration Text="Pazifik" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Lagune" Value="1" Id="%ENID%"/>
+                  <Enumeration Text="Primärfarbe" Value="2" Id="%ENID%"/>
                 </TypeRestriction>
               </ParameterType>
 
