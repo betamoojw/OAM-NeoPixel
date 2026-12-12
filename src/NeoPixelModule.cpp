@@ -5938,9 +5938,7 @@ void NeoPixelBusModule::sendPowerMonitoringKOs(bool dark)
             auto* cfg = phys->getConfig();
             if (!cfg || cfg->getPowerLimitMode() != 1) continue; // Only UseGlobal
 
-            uint32_t stripCurrent = mgr->getPowerManager()->calculateStripCurrent(
-                phys->getBuffer(), phys->getLedCount(),
-                phys->getProtocol(), phys->getColorOrder(), true);
+            uint32_t stripCurrent = mgr->measureStripCurrent(phys);
 
             totalWatts += phys->getPowerWatts(stripCurrent);
         }
