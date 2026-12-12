@@ -614,7 +614,7 @@ class NeoPixelBusModule : public OpenKNX::Module
     LedCurrentProfile powerMeasureProfile(uint8_t currentPerLed, bool perLedMode) const; // LED profile for power measurement
     // Power monitoring KO: sent on the first value, a drop to 0 or a change >= minDelta; one status credit each
     bool sendPowerKo(GroupObject& ko, const KNXValue& value, const Dpt& type, double minDelta);
-    static double powerCurrentMinDelta(uint32_t limitMa); // max(50 mA, 2 % of the limit)
+    static double powerCurrentMinDelta(uint32_t limitMa); // max(50 mA, 2 % of the limit or strip load reference)
     static constexpr double kPowerLoadMinDelta = 2.0;     ///< percentage points
     static constexpr double kPowerWattsMinDelta = 1.0;    ///< W
 

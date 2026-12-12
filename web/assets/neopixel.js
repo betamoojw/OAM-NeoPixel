@@ -73,7 +73,7 @@
     L.strips = j.strips.filter(Boolean).map(function (s) {
       var pm = ['none', 'global', 'fix', 'led'][s.pm] || 'global', lim = s.sl || (pm === 'fix' ? s.lim : pm === 'led' ? s.n * s.perLed : 0);
       return { name: '', chip: esc(s.p), leds: s.n, port: (s.ch >= 0 ? 'Kanal ' + (s.ch + 1) + ' · ' : '') + 'GPIO ' + s.pin + (s.spi ? ' / CLK ' + s.clk : ''), order: esc(s.order), ch: j.bpl, drv: s.spi ? 'SPI' : 'RMT',
-        tim: s.spi ? '<span class="np-f">— SPI</span>' : s.tim + ' kHz · ' + (s.tov ? 'Override' : 'Chipprofil'), pm: pm, lim: lim, perLed: s.perLed, thr: s.thr, abl: s.abl, spi: s.spi, vs: s.vs, ma: s.ma, load: s.load };
+        tim: s.spi ? '<span class="np-f">— SPI</span>' : s.tim + ' kHz · ' + (s.tov ? 'Override' : 'Chipprofil'), pm: pm, lim: lim, perLed: s.perLed, thr: s.thr, abl: s.abl, spi: s.spi, vs: s.vs, ma: s.ma, ref: s.ref || 0, load: s.load };
     });
     L.segs = j.segs.map(function (s, i) {
       var c = s.ch, scenes = [];
@@ -120,7 +120,7 @@
     if (WARNN[j.bar.warn]) n.push(j.bar.warn === 2 ? 'Daten verworfen' : 'unbekannter Effekt');
     // live current from the device
     var P = { strips: [], limited: false, active: j.bar.warn === 1, total: 0, gMa: j.pwr.ma, load: j.pwr.load };
-    L.strips.forEach(function (s) { var ma = s.ma > 0 ? s.ma : 0; P.total += ma; P.strips.push({ ma: ma, lim: s.lim, load: s.load }); });
+    L.strips.forEach(function (s) { var ma = s.ma > 0 ? s.ma : 0; P.total += ma; P.strips.push({ ma: ma, lim: s.lim, ref: s.ref, load: s.load }); });
     if (L.pw.mode === 'off') P.gMa = P.total;
     L.power = P;
     // default arrangement: one part per segment (first segment 3D: cube, 2D: matrix)
@@ -767,10 +767,10 @@
       '<i>KOs</i><b class="np-m">Stromverbrauch Gesamt und je Streifen als DPT 7.012 (mA)</b></div></div>';
     h += '<div class="np-tw"><table class="np-tbl"><tr><th>Streifen</th><th>Anschluss</th><th>Chip</th><th>LEDs</th><th>Farbfolge</th><th>Treiber</th><th>Timing</th><th>Strom</th><th>Begrenzung</th></tr>';
     sc.strips.forEach(function (s, i) {
-      var p = P.strips[i], lim = p.lim, ref = lim || (pw.mode !== 'off' ? pw.lim : 0), pct = ref ? Math.round(p.ma / ref * 100) : 0;
+      var p = P.strips[i], lim = p.lim, ref = p.ref || lim || (pw.mode !== 'off' ? pw.lim : 0), pct = p.ref ? p.load : ref ? Math.round(p.ma / ref * 100) : 0;
       var mode = s.pm === 'none' ? 'keine<small>dieser Streifen wird nicht begrenzt</small>' : s.pm === 'global' ? (pw.mode !== 'off' ? 'Global verwenden' : 'Global verwenden<small>global deaktiviert: keine Grenze</small>') : s.pm === 'fix' ? 'Fester Wert<small>' + fmt(lim) + ' mA</small>' : 'Pro LED ' + s.perLed + ' mA<small>' + s.leds + ' × ' + s.perLed + ' = ' + fmt(lim) + ' mA</small>';
       h += '<tr><td>' + badge(i % 8, 'S' + (i + 1)) + stripLabel(i) + '</td><td>' + s.port + '</td><td>' + s.chip + '</td><td class="np-num">' + s.leds + '</td><td>' + s.order + '</td><td>' + s.drv + '</td><td class="np-num">' + s.tim + '</td>' +
-        '<td class="np-num">' + (ref ? meter(pct, '') : '') + fmt(p.ma) + ' mA' + (lim ? ' / ' + fmt(lim) : '') + (s.spi ? ' ' + pill('idle', 'nicht gedimmt (SPI)') : '') + '</td><td>' + mode + '</td></tr>';
+        '<td class="np-num">' + (ref ? meter(pct, '') : '') + fmt(p.ma) + ' mA' + (lim ? ' / ' + fmt(lim) : '') + (p.ref && p.ref !== lim ? '<small>' + pct + ' % von ' + fmt(p.ref) + ' mA (Höchststrom)</small>' : '') + (s.spi ? ' ' + pill('idle', 'nicht gedimmt (SPI)') : '') + '</td><td>' + mode + '</td></tr>';
     });
     h += '</table></div><div class="np-note">' + (own ? '<b>Eigene Grenze:</b> Streifen mit „Fester Wert“ oder „Pro LED“ werden immer begrenzt, auch wenn die globale Strombegrenzung „Deaktiviert“ ist, und melden ihren Strom über ihr eigenes KO. ' : '') +
       '<b>SPI-Streifen</b> (APA102/SK9822) zählen beim Strom mit, werden aber nicht gedimmt' + (spi ? '' : ' (hier keiner angeschlossen)') + '. Berechnet wird je LED und Kanal aus dem Ausgabewert nach Gamma: „Strom pro LED“ (global, ' + (pw.perLed ? pw.perLed + ' mA' : '0 = Tabelle des LED-Typs') + ') geteilt durch die Kanäle; mit 0 gilt die Tabelle (20 mA je Kanal, APA102 15 mA).</div>';

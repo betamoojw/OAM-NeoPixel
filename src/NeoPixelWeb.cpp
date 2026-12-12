@@ -517,10 +517,11 @@ void NeoPixelWeb::appendStrips(std::string& j)
         addf(j, ",\"n\":%u,\"pin\":%lu,\"clk\":%ld,\"spi\":%u,\"ch\":%d,\"vs\":%d,\"tim\":%u", (unsigned)p->getLedCount(),
              (unsigned long)p->getDataPin(), p->isSpiStrip() ? (long)p->getClockPin() : -1L, p->isSpiStrip() ? 1 : 0,
              _stripChannel[i] == 0xFF ? -1 : (int)_stripChannel[i], vs == 0xFFFF ? -1 : (int)vs, (unsigned)NeoPixelTimingSelection::bitrateKhz(_stripTiming[i]));
-        addf(j, ",\"tov\":%u,\"pm\":%u,\"lim\":%u,\"perLed\":%u,\"thr\":%u,\"abl\":%u,\"ma\":%ld,\"sl\":%lu,\"load\":%u}",
+        addf(j, ",\"tov\":%u,\"pm\":%u,\"lim\":%u,\"perLed\":%u,\"thr\":%u,\"abl\":%u,\"ma\":%ld,\"sl\":%lu,\"ref\":%lu,\"load\":%u}",
              NeoPixelTimingSelection::isProtocolDefault(_stripTiming[i]) ? 0 : 1, c ? (unsigned)c->getPowerLimitMode() : 1u,
              c ? (unsigned)c->getMaxCurrentMa() : 0u, c ? (unsigned)c->getCurrentPerLedMa() : 0u, c ? (unsigned)c->getPowerLimitThreshold() : 0u,
-             c ? (unsigned)c->getAutoBrightnessLimit() : 0u, stats ? (long)ma : -1L, (unsigned long)lim, (unsigned)load);
+             c ? (unsigned)c->getAutoBrightnessLimit() : 0u, stats ? (long)ma : -1L, (unsigned long)lim,
+             stats ? (unsigned long)mgr->getStripLoadReferenceMa(p) : 0ul, (unsigned)load);
     }
     j += ']';
 }
