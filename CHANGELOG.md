@@ -82,6 +82,7 @@ the device in ETS and download it completely.
 * Effects at full level: Pride, BPM, Breathing, Comet, Cylon, Fire, Gradient, Juggle, Noise, Palette, Rainbow, RGBW test, Sparkle, Strobe, Theater Chase and Twinklefox scaled by an internal intensity value that was 128 (half level) unless „Blitz" or „Kerze" had set it last; the segment brightness dims them as before
 * LED type „SK6812“ with a colour order without white drives a 3-channel SK6812 (3 bytes per LED; before 4, which shifts the colours); with a white order it stays RGBW
 * TM1914: the type sets GRB (was GRBW); with a white colour order on a chip without white, a white mode no longer moves the white share of a colour into a channel that is not sent
+* Effektkette 2D: on a segment whose band length or offset is not a multiple of its matrix height, or whose panel (the matrix columns its LEDs fill) does not lie inside the band, effects with global coordinates (Matrix, Noise, Cylon 2D, TRON, Plasma Nebula, Starfield Warp, UFO Swarm, effects 34-41) draw on the local matrix; before, they drew nothing and the last frame of the previous effect stayed
 
 **Shared libraries since v0.3** (the changes a user notices; versions in `dependencies.txt`)
 
