@@ -634,6 +634,7 @@ static int chainAlignedFrom(uint32_t masterStart, uint32_t slaveStart, uint8_t r
     master.setEffectTime(masterStart);
     slave.setEffectTime(slaveStart);
     bool high = highFirst;
+    uint32_t last = 0;
     uint8_t pending[kPayloadLen] = {};
     int pendingAt = -1, alignedFrom = -1;
     // Gap after a shift: one frame of master time (50 x rate / 128, rounded up) + 1 for the remainder setEffectTime
@@ -647,7 +648,7 @@ static int chainAlignedFrom(uint32_t masterStart, uint32_t slaveStart, uint8_t r
         if (frame % 60 == 0)
         {
             uint8_t p[kPayloadLen] = {0x01};
-            writeMasterTime(master.getEffectTime(), true, 0, high, p);
+            writeMasterTime(master.getEffectTime(), true, 0, high, last, p);
             memcpy(pending, p, sizeof(p));
             pendingAt = frame + 1;
         }
@@ -683,6 +684,7 @@ static int chainJumpsAfterPause(uint8_t rate, int pauseFrames, int phase, uint32
     master.setEffectTime(masterStart);
     slave.setEffectTime(masterStart);
     bool high = false;
+    uint32_t last = 0;
     uint8_t pending[kPayloadLen] = {};
     int pendingAt = -1, jumps = 0;
     const int resumeAt = pauseAt + pauseFrames, end = resumeAt + 600;
@@ -695,7 +697,8 @@ static int chainJumpsAfterPause(uint8_t rate, int pauseFrames, int phase, uint32
         if (frame % 60 == phase)
         {
             uint8_t p[kPayloadLen] = {0x01};
-            writeMasterTime(master.getEffectTime(), !master.isPaused(), 0, high, p);
+            // the stopped master stands for one that is off (no time); a paused visible master sends its standing time
+            writeMasterTime(master.getEffectTime(), !master.isPaused(), 0, high, last, p);
             memcpy(pending, p, sizeof(p));
             pendingAt = frame + 1;
         }
@@ -736,17 +739,18 @@ static void testChainEffectTime()
     // A replaced telegram that never reached the bus: its word goes again
     uint8_t p[kPayloadLen] = {0x01};
     bool high = false;
-    writeMasterTime(0x00365000, true, 0, high, p);                          // low word, high next
+    uint32_t last = 0;
+    writeMasterTime(0x00365000, true, 0, high, last, p);                                      // low word, high next
     CHECK(high && !(p[0] & kFlagTimeHigh));
-    writeMasterTime(0x00365000, true, kFlagPower | kFlagTime, high, p);     // the low word was not sent: low again
+    writeMasterTime(0x00365000, true, kFlagPower | kFlagTime, high, last, p);                 // low word not sent: again
     CHECK(high && (p[0] & kFlagTime) && !(p[0] & kFlagTimeHigh));
-    writeMasterTime(0x00365000, true, 0, high, p);                          // high word, low next
+    writeMasterTime(0x00365000, true, 0, high, last, p);                                      // high word, low next
     CHECK(!high && (p[0] & kFlagTimeHigh));
-    writeMasterTime(0x00365000, true, kFlagPower | kFlagTime | kFlagTimeHigh, high, p); // high again
+    writeMasterTime(0x00365000, true, kFlagPower | kFlagTime | kFlagTimeHigh, high, last, p); // high again
     CHECK(!high && (p[0] & kFlagTimeHigh));
     uint8_t q[kPayloadLen] = {0x01};
     high = true;
-    writeMasterTime(0x00365000, false, 0, high, q);                         // paused: no time, low word next
+    writeMasterTime(0x00365000, false, 0, high, last, q);                                     // paused: no time, low next
     CHECK(!high && q[0] == 0x01 && q[kTimeByte] == 0 && q[kTimeByte + 1] == 0);
     // After a pause the slave is ahead by its length plus its gap before (deadband up to 79 ms, latency one frame):
     // one jump while that stays <= 32767 ms effect time, else two, never more.
@@ -776,6 +780,104 @@ static void testChainEffectTime()
             CHECK(chainJumpsAfterPause(128, pause, phase, 0x0036730C, 660) == 1);
         }
     }
+}
+
+/** @brief Effect time that stops at 2^31 ms, as Sonnenaufgang does in its sunrise and sunset sequence */
+class StopAtHalfRange : public EffectSolid
+{
+  public:
+    uint8_t timeScale(const Segment* segment) const override { return segment->getEffectTime() >= 0x80000000u ? 0 : 128; }
+};
+
+/**
+ * @brief Master and slave aligned at start; the master sends at frame 0 (word highBefore), starts its effect again
+ *        (time 0) at frame 30 and sends at once, then every 60 frames; arrival with the next frame.
+ * @param maxSlaveTime out: highest slave time from the restart on
+ * @return frame from which the gap stays within the bound up to the end of the 30 s, -1 = never
+ */
+static int chainAlignedAfterRestart(uint32_t start, bool highBefore, bool stopAtHalfRange, uint32_t& maxSlaveTime)
+{
+    using namespace EffektketteSync;
+    static RateSolid me, se;
+    static StopAtHalfRange ms2, ss2;
+    me.rate = se.rate = 128;
+    VirtualStrip ms(10, ColorOrder::GRB), ss(10, ColorOrder::GRB);
+    Segment master(&ms, 0, 9), slave(&ss, 0, 9);
+    master.setEffect(stopAtHalfRange ? static_cast<Effect*>(&ms2) : &me, true);
+    slave.setEffect(stopAtHalfRange ? static_cast<Effect*>(&ss2) : &se, true);
+    master.setEffectTime(start);
+    slave.setEffectTime(start);
+    bool high = highBefore;
+    uint32_t last = 0;
+    uint8_t pending[kPayloadLen] = {};
+    int pendingAt = -1, alignedFrom = -1;
+    const int restartAt = 30;
+    maxSlaveTime = 0;
+    for (int frame = 0; frame < 630; ++frame)
+    {
+        if (frame == restartAt) master.resetEffectState();
+        master.update(50);
+        slave.update(50);
+        if (frame == 0 || (frame >= restartAt && (frame - restartAt) % 60 == 0))
+        {
+            uint8_t p[kPayloadLen] = {0x01};
+            writeMasterTime(master.getEffectTime(), true, 0, high, last, p);
+            memcpy(pending, p, sizeof(p));
+            pendingAt = frame + 1;
+        }
+        if (frame == pendingAt)
+        {
+            const uint32_t t = followEffectTime(pending, slave.getEffectTime());
+            if (t != slave.getEffectTime()) slave.setEffectTime(t);
+        }
+        if (frame < restartAt) continue;
+        if (slave.getEffectTime() > maxSlaveTime) maxSlaveTime = slave.getEffectTime();
+        const int32_t gap = static_cast<int32_t>(master.getEffectTime() - slave.getEffectTime());
+        const bool within = gap > -kTimeDeadbandMs && gap <= 51; // one frame + 1 after a shift
+        if (!within) alignedFrom = -1;
+        else if (alignedFrom < 0) alignedFrom = frame;
+    }
+    return alignedFrom;
+}
+
+// Effect started again on the master (time back to 0): the low word goes first, so the slave is aligned with the
+// second telegram after the restart (arrival at frame 91), with the first one (frame 31) when it was at most 32768 ms
+// ahead. The low word moves it by at most 32768 ms; a high word first would set a slave whose time modulo 65536 is
+// 32768 or more to just below 2^32 (where Sonnenaufgang stops). A stopping slave at 2^31 or up to 32 s below stays at or above
+// 2^31 after the low word and needs the high word: third telegram (arrival at frame 151)
+static void testChainEffectRestart()
+{
+    // 32000: the slave's low word at the restart (33600) lies in [32768, 32768 + 3050), where a slave stopped just
+    // below 2^32 by a high word first would need the fourth telegram
+    static const uint32_t starts[8] = {10000, 32000, 40000, 100000, 3600000, 0x0036F3F4, 0x7FFFF000, 0x80000100};
+    for (uint8_t i = 0; i < 8; ++i)
+        for (int before = 0; before < 2; ++before)
+            for (int stops = 0; stops < 2; ++stops)
+            {
+                uint32_t maxSlave = 0;
+                const int from = chainAlignedAfterRestart(starts[i], before != 0, stops != 0, maxSlave);
+                const bool nearHalfRange = stops != 0 && starts[i] >= 0x7FFF8000u;
+                CHECK(from >= 30 && from <= (nearHalfRange ? 151 : starts[i] + 1550 <= 32768 ? 31 : 91));
+                // 32 updates to the first arrival (1600), a shift below 32768, 60 updates to the next telegram (3000)
+                CHECK(starts[i] >= 0x80000000u || maxSlave <= starts[i] + 1600 + 32767 + 3000);
+            }
+    // The low word after a restart also when the word before was low: the restart forces it, not the alternation
+    uint8_t p[EffektketteSync::kPayloadLen] = {0x01};
+    bool high = true;
+    uint32_t last = 100000;
+    EffektketteSync::writeMasterTime(5, true, 0, high, last, p);
+    CHECK(!(p[0] & EffektketteSync::kFlagTimeHigh) && high && last == 5);
+    // A pending high word that a restart replaces goes as a low word
+    high = true;
+    last = 100000;
+    EffektketteSync::writeMasterTime(5, true, EffektketteSync::kFlagPower | EffektketteSync::kFlagTime |
+                                                  EffektketteSync::kFlagTimeHigh, high, last, p);
+    CHECK(!(p[0] & EffektketteSync::kFlagTimeHigh) && high);
+    // The wrap of the time at 2^32 is no restart: the high word stays in turn
+    high = true;
+    last = 0xFFFFF000u;
+    EffektketteSync::writeMasterTime(0x00000400u, true, 0, high, last, p);
+    CHECK((p[0] & EffektketteSync::kFlagTimeHigh) && !high && last == 0x00000400u);
 }
 
 // Column slots of the virtual strip; expected values worked out by hand
@@ -833,6 +935,7 @@ int main()
     testEffectTimeWords();
     testSegmentEffectTime();
     testChainEffectTime();
+    testChainEffectRestart();
     testColumnSlots();
     if (failures) { std::fprintf(stderr, "%d check(s) failed\n", failures); return 1; }
     std::printf("PASS: Effektkette EM bytes, band during an EM, payload padding, slave cue follow, brightness, own state, master command, effect time, column slots\n");

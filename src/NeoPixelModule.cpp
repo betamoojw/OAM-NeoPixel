@@ -2683,7 +2683,8 @@ void NeoPixelBusModule::sendSyncTelegram(size_t segmentIndex)
     // the standing time, a master that is off sends none. A value still waiting for the bus is replaced (two sends in
     // one loop pass): its word goes again.
     EffektketteSync::writeMasterTime(cfg.segment->getEffectTime(), cfg.segment->getEffect() && isSegmentVisible(cfg),
-                                     ko.commFlag() == WriteRequest ? ref[0] : 0, cfg.syncTimeHighNext, payload);
+                                     ko.commFlag() == WriteRequest ? ref[0] : 0, cfg.syncTimeHighNext, cfg.syncLastTimeMs,
+                                     payload);
 
     const uint8_t size = ko.valueSize();
     for (uint8_t b = 0; b < size; b++)

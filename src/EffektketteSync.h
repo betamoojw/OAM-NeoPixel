@@ -95,8 +95,13 @@ namespace EffektketteSync
      * @param pendingFlags byte 0 of an earlier telegram this one replaces before it reached the bus, else 0: its word
      *        goes again, so the bus keeps the low/high order
      * @param highNext in: word for this telegram, out: word for the next one
+     * @param lastTimeMs in: time of the last telegram with a time, out: this one's; a time below it (effect started
+     *        again) sends the low word first; a high word first would set a slave whose time modulo 65536 is 32768
+     *        or more just below 2^32, where a sunrise slave stops; a step back of 2^32 - 65536 ms or more is the
+     *        wrap of the time, no restart
      */
-    inline void writeMasterTime(uint32_t timeMs, bool running, uint8_t pendingFlags, bool& highNext, uint8_t* payload)
+    inline void writeMasterTime(uint32_t timeMs, bool running, uint8_t pendingFlags, bool& highNext,
+                                uint32_t& lastTimeMs, uint8_t* payload)
     {
         if (pendingFlags & kFlagTime) highNext = (pendingFlags & kFlagTimeHigh) != 0;
         if (!running)
@@ -104,6 +109,8 @@ namespace EffektketteSync
             highNext = false;
             return;
         }
+        if (timeMs < lastTimeMs && lastTimeMs - timeMs < 0xFFFF0000u) highNext = false;
+        lastTimeMs = timeMs;
         writeEffectTime(timeMs, highNext, payload);
         highNext = !highNext;
     }

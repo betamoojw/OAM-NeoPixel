@@ -121,6 +121,7 @@ class NeoPixelBusModule : public OpenKNX::Module
         uint32_t lastSyncSentMs = 0;     ///< millis() when master last sent a sync telegram
         bool syncPayloadValid = false;   ///< lastSyncPayload contains a sent payload
         bool syncTimeHighNext = false;   ///< master: the next telegram carries the high word of the effect time
+        uint32_t syncLastTimeMs = 0;     ///< master: effect time of the last telegram with a time
         bool chainPaused = false;        ///< slave: segment paused because the master's EM is paused
         bool chainPausePending = false;  ///< slave: pause once the segment has drawn a frame (time moved on)
         uint32_t chainPauseFromTime = 0; ///< slave: effect time when the pause was requested
