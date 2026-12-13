@@ -857,8 +857,8 @@ bool NeoPixelBusModule::deferKo(GroupObject& ko, uint16_t koNumber)
 #ifdef NEO_KoSyncChain
     // A master's own sync telegram comes back through this callback: nothing to replay
     if (koIndex == NEO_KoSyncChain && (channel >= _segments.size() || _segments[channel].syncMode != 2)) return false;
-    // The master repeats an unchanged state every few seconds: an identical sync telegram with no
-    // telegram for this segment or the module in between has no effect when processed twice, so the
+    // The master repeats an unchanged state every few seconds: a sync telegram with the same state (the effect
+    // time aside) and no telegram for this segment or the module in between has no further effect, so the
     // older copy is dropped and the newest one queued (an overflow drop then cannot lose it).
     if (koIndex == NEO_KoSyncChain)
     {
@@ -869,7 +869,10 @@ bool NeoPixelBusModule::deferKo(GroupObject& ko, uint16_t koNumber)
             const uint16_t nr = _deferredKo[i].number;
             if (nr == koNumber)
             {
-                if (_deferredKo[i].size == size && memcmp(_deferredKo[i].value, ko.valueRef(), size) == 0)
+                const bool same = size >= EffektketteSync::kStateLen
+                                      ? !EffektketteSync::stateChanged(_deferredKo[i].value, ko.valueRef())
+                                      : memcmp(_deferredKo[i].value, ko.valueRef(), size) == 0;
+                if (_deferredKo[i].size == size && same)
                 {
                     memmove(&_deferredKo[i], &_deferredKo[i + 1], (size_t)(_deferredKoCount - i - 1) * sizeof(_deferredKo[0]));
                     --_deferredKoCount;
@@ -915,6 +918,10 @@ bool NeoPixelBusModule::deferKo(GroupObject& ko, uint16_t koNumber)
     entry.number = koNumber;
     entry.size = (uint8_t)std::min<size_t>(ko.valueSize(), kDeferredKoValueMax);
     memcpy(entry.value, ko.valueRef(), entry.size);
+#ifdef NEO_KoSyncChain
+    // The effect time of a queued sync telegram is stale when it is processed: the next live telegram brings it
+    if (koIndex == NEO_KoSyncChain && entry.size > 0) entry.value[0] &= (uint8_t)~EffektketteSync::kFlagTime;
+#endif
     return true;
 }
 
@@ -1565,7 +1572,11 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             syncKo = emKoIndex == NEO_KoSyncChain;
     #endif
             // A local controlling KO overrides the sync master.
-            if (!statusKo && !syncKo && _segments[emChannel].syncMode == 2) _segments[emChannel].localOverride = true;
+            if (!statusKo && !syncKo && _segments[emChannel].syncMode == 2)
+            {
+                _segments[emChannel].localOverride = true;
+                endChainPause(_segments[emChannel]);
+            }
             switch (emKoIndex)
             {
                 case NEO_KoEmStart:
@@ -1888,7 +1899,10 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
 
         // Effektkette slave: a local controlling KO overrides the master (policy "Lokal hat Vorrang")
         if (!segmentStatusKo && !dpt3Stop && koIndex != NEO_KoLock && _segments[channel].syncMode == 2)
+        {
             _segments[channel].localOverride = true;
+            endChainPause(_segments[channel]);
+        }
 
         // A direct manual command takes over from a running EM on this segment: halt the EM
         // (without restoring pre-EM state — the command below sets the new visual). Excluded:
@@ -2211,6 +2225,8 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 const bool wasLocked = cfgL.locked;
                 cfgL.locked = lock;
                 logInfoP("Segment %d: Sperre %s", channel, lock ? "EIN" : "AUS");
+                // Locked: telegrams are ignored, so a pause of the master would last as long as the lock
+                if (lock) endChainPause(cfgL);
                 // Locked: a running dim ramp stops at its current value (its stop telegram is gated)
                 if (lock && cfgL.isDimming())
                 {
@@ -2609,7 +2625,8 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
  * @brief Compose the sync telegram of a master segment (kSyncPayloadLen bytes).
  *
  * Payload layout:
- *   Byte 0: Flags  (bit0 = power on/off)
+ *   Byte 0: Flags  (bit0 = power on/off, bit1 = bytes 12-13 carry the effect time, bit2 = its high word,
+ *                   bits 3-4 = bits 14-15 of the effect time with the high word, bit5 = paused (EM pause))
  *   Byte 1: Effect number (while the EM runs: the effect of the active cue)
  *   Byte 2: Speed
  *   Byte 3: R (primary colour)
@@ -2621,14 +2638,17 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
  *   Byte 9: Running EM (0 = none)
  *   Byte 10: Cue number of that EM (1-based)
  *   Byte 11: Cue brightness (render = intent x cue / 255), 0 without an EM
- * KO bytes 12-13 are 0. A 9-byte telegram of an older master reads as "no EM" on the slave.
+ *   Byte 12-13: Effect time word, high byte first (sendSyncTelegram(); here 0)
+ * A 9-byte telegram of an older master reads as "no EM", a 12-byte one as "no effect time" on the slave.
  */
 void NeoPixelBusModule::composeSyncPayload(size_t segmentIndex, uint8_t* payload)
 {
     auto& cfg = _segments[segmentIndex];
     const auto& ecfg = cfg.segment->getConfig();
     const bool emRunning = cfg.emController.isRunning();
-    payload[0] = isSegmentVisible(cfg) ? 0x01 : 0x00;
+    const bool visible = isSegmentVisible(cfg);
+    payload[0] = static_cast<uint8_t>((visible ? EffektketteSync::kFlagPower : 0) |
+                                      (visible && cfg.segment->isPaused() ? EffektketteSync::kFlagPaused : 0));
     // A cue does not set ecfg.effectType: while the EM runs the segment's effect is sent.
     payload[1] = emRunning ? getTypeFromEffect(cfg.segment->getEffect()) : ecfg.effectType;
     payload[2] = ecfg.speed;
@@ -2639,6 +2659,8 @@ void NeoPixelBusModule::composeSyncPayload(size_t segmentIndex, uint8_t* payload
     payload[7] = cfg.savedBrightness;
     payload[8] = (_virtualStrip && _virtualStrip->hasDualWhiteChannel()) ? ecfg.cw() : 0; // CW only on RGBCCT
     EffektketteSync::writeEmState(cfg.emController, payload); // bytes 9-11
+    payload[EffektketteSync::kTimeByte] = 0;
+    payload[EffektketteSync::kTimeByte + 1] = 0;
 }
 
 void NeoPixelBusModule::sendSyncTelegram(size_t segmentIndex)
@@ -2655,9 +2677,14 @@ void NeoPixelBusModule::sendSyncTelegram(size_t segmentIndex)
 
     uint8_t payload[kSyncPayloadLen];
     composeSyncPayload(segmentIndex, payload);
-
     auto& ko = KoNEO_SyncChain;
     uint8_t* ref = ko.valueRef();
+    // Effect time, low and high word in turn: a slave with the same effect shows the same picture; during an EM pause
+    // the standing time, a master that is off sends none. A value still waiting for the bus is replaced (two sends in
+    // one loop pass): its word goes again.
+    EffektketteSync::writeMasterTime(cfg.segment->getEffectTime(), cfg.segment->getEffect() && isSegmentVisible(cfg),
+                                     ko.commFlag() == WriteRequest ? ref[0] : 0, cfg.syncTimeHighNext, payload);
+
     const uint8_t size = ko.valueSize();
     for (uint8_t b = 0; b < size; b++)
         ref[b] = b < kSyncPayloadLen ? payload[b] : 0;
@@ -2669,9 +2696,10 @@ void NeoPixelBusModule::sendSyncTelegram(size_t segmentIndex)
     cfg.lastSyncSentMs = millis();
     cfg.syncTxCount++;
 
-    logDebugP("Effektkette [%zu]: sent sync power=%d effect=%d speed=%d rgb=(%d,%d,%d) w=%d bri=%d cw=%d em=%d cue=%d cueBri=%d",
+    logDebugP("Effektkette [%zu]: sent sync flags=%d effect=%d speed=%d rgb=(%d,%d,%d) w=%d bri=%d cw=%d em=%d cue=%d cueBri=%d time=%lu",
              segmentIndex, payload[0], payload[1], payload[2], payload[3], payload[4], payload[5],
-             payload[6], payload[7], payload[8], payload[9], payload[10], payload[11]);
+             payload[6], payload[7], payload[8], payload[9], payload[10], payload[11],
+             (unsigned long)cfg.segment->getEffectTime());
 
     _channelIndex = oldCh;
 #endif
@@ -2832,7 +2860,8 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
     cfg.lastRxPower = powerOn ? 1 : 0;
     if (applyPower)
     {
-        if (powerOn && (cfg.savedPower == 0 || (!cfg.globalSuspended && cfg.segment->isPaused())))
+        // A segment the chain paused is on: the pause block below resumes it without restarting the effect
+        if (powerOn && (cfg.savedPower == 0 || (!cfg.globalSuspended && cfg.segment->isPaused() && !cfg.chainPaused)))
         {
             segmentOn(segmentIndex);
             // segmentOn() lifts a 0 intent to full; the slave follows the master's value.
@@ -2846,8 +2875,49 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
         }
     }
 
-    logDebugP("Effektkette [%zu]: received sync power=%d effect=%d speed=%d bri=%d em=%d cue=%d%s%s",
-             segmentIndex, powerOn ? 1 : 0, effectId, speed, brightness, emId, cueNum,
+    // EM pause of the master: the slave freezes too and runs on with it. The pause waits for one frame drawn at the
+    // time below (loopChainPause()): an effect or power-on of this telegram has not drawn anything yet.
+    switch (EffektketteSync::chainPauseAction(powerOn && (p[0] & EffektketteSync::kFlagPaused), isSegmentVisible(cfg),
+                                              cfg.segment->isPaused(), cfg.chainPaused))
+    {
+        case EffektketteSync::ChainPause::Pause:
+            cfg.chainPausePending = true;
+            break;
+        case EffektketteSync::ChainPause::Resume:
+            cfg.segment->resume();
+            cfg.chainPaused = false;
+            break;
+        case EffektketteSync::ChainPause::Keep:
+            if (!(p[0] & EffektketteSync::kFlagPaused))
+            {
+                cfg.chainPaused = false;
+                cfg.chainPausePending = false;
+            }
+            break;
+    }
+
+    // Effect time of the master when the slave shows the same effect: effects computed from it show the same
+    // picture. After the power block: switching on restarts the effect at time 0.
+    if (cfg.segment->getEffect() && getTypeFromEffect(cfg.segment->getEffect()) == effectId)
+    {
+        const uint32_t local = cfg.segment->getEffectTime();
+        const uint32_t synced = EffektketteSync::followEffectTime(p, local);
+        if (synced != local)
+        {
+            cfg.segment->setEffectTime(synced);
+            // Frozen at another time (effect start or switch-on in the pause): draw one frame at the new time
+            if (cfg.chainPaused && cfg.segment->isPaused())
+            {
+                cfg.segment->resume();
+                cfg.chainPaused = false;
+                cfg.chainPausePending = true;
+            }
+        }
+    }
+    if (cfg.chainPausePending) cfg.chainPauseFromTime = cfg.segment->getEffectTime();
+
+    logDebugP("Effektkette [%zu]: received sync power=%d paused=%d effect=%d speed=%d bri=%d em=%d cue=%d%s%s",
+             segmentIndex, powerOn ? 1 : 0, cfg.chainPaused ? 1 : 0, effectId, speed, brightness, emId, cueNum,
              cue ? " (own cue)" : "", effectChanged ? " (effect applied)" : "");
 }
 
@@ -2869,7 +2939,8 @@ void NeoPixelBusModule::loopSyncMaster()
         uint8_t payload[kSyncPayloadLen];
         composeSyncPayload(i, payload);
 
-        const bool changed = !cfg.syncPayloadValid || memcmp(payload, cfg.lastSyncPayload, sizeof(payload)) != 0;
+        // The effect time advances all the time: it rides on the telegrams, it does not trigger one
+        const bool changed = !cfg.syncPayloadValid || EffektketteSync::stateChanged(cfg.lastSyncPayload, payload);
         const uint32_t sinceLast = now - cfg.lastSyncSentMs;
         if (changed ? (cfg.syncPayloadValid && sinceLast < kSyncMinGapMs) : (sinceLast < kSyncHeartbeatMs))
             continue; // rate limit / heartbeat not due — retry next loop
@@ -2890,6 +2961,7 @@ void NeoPixelBusModule::loopSyncWatchdog()
     {
         auto& cfg = _segments[i];
         if (cfg.syncMode != 2 || !cfg.segment) continue; // only slaves
+        loopChainPause(cfg);
         // Master silent while the slave shows a state of its EM: back to the own state (also without a timeout).
         // A locked segment or the slave's own EM keeps the state; the return follows once that ends.
         if (!cfg.locked && !cfg.emController.isRunning() &&
@@ -3132,6 +3204,7 @@ bool NeoPixelBusModule::emConsoleGetChainStatus(uint8_t seg, NeoChainSegStatus& 
         out.payloadValid = cfg.rxPayloadValid;
         memcpy(out.payload, cfg.lastRxPayload, sizeof(out.payload));
     }
+    out.effectTime = cfg.segment ? cfg.segment->getEffectTime() : 0;
     out.masterEmShown = cfg.masterEmShown;
     out.followEmId = cfg.followEmId;
     out.followCueNum = cfg.followCueNum;
@@ -3299,6 +3372,7 @@ bool NeoPixelBusModule::executeEmChainAction(uint8_t action, int arg1, int arg2)
             if (arg2 != 0 && arg2 != 1) return false;
             rejoinChain(_segments[seg]);
             _segments[seg].localOverride = (arg2 == 1);
+            if (arg2 == 1) endChainPause(_segments[seg]); // as a local command: no frozen slave under the override
             return true;
         }
         case NEO_CHAIN_TRIGGER:
@@ -6387,6 +6461,7 @@ void NeoPixelBusModule::startEffektManagerFresh(size_t segmentIndex, uint8_t emI
         // the next telegram applies the master cue again, or (master without EM) reloads the master effect:
         // followEmId stays as the "cue left" mark.
         EffektketteSync::ownEmStarts(cfg, wasRunning);
+        endChainPause(cfg); // the own EM runs, not the master's pause
         cfg.followCueNum = 0;
         // A colour ramp would keep changing the cue colour; a brightness ramp dims the EM and stays,
         // unless the start lifted intent 0 (the ramp would dim it again, like applyBrightnessIntent).
@@ -6622,6 +6697,8 @@ void NeoPixelBusModule::segmentOff(size_t segmentIndex, bool show)
     }
 
     cfg.savedPower = 0;
+    cfg.chainPaused = false; // off: the next ON restarts the effect
+    cfg.chainPausePending = false;
     seg->stop(); // also when already off: a direct-state restore may have resumed it
     if (show && !cfg.globalSuspended) showVirtualStripIfIdle();
 }
@@ -6883,6 +6960,7 @@ void NeoPixelBusModule::leaveMasterEm(size_t segmentIndex)
     auto& cfg = _segments[segmentIndex];
     Segment* seg = cfg.segment;
     if (!seg) return;
+    endChainPause(cfg); // the master is gone or runs no EM: no pause to follow
     const bool showsEm = showsMasterEm(cfg) && !cfg.locked && !cfg.emController.isRunning();
     cfg.followEmId = EM_NONE;
     cfg.followCueNum = 0;
@@ -6924,6 +7002,7 @@ void NeoPixelBusModule::leaveMasterShow(size_t segmentIndex)
     if (segmentIndex >= _segments.size()) return;
     auto& cfg = _segments[segmentIndex];
     if (!cfg.segment) return;
+    endChainPause(cfg); // the master is gone or runs no EM: no pause to follow
     const bool shown = showsMasterEm(cfg) && !cfg.locked && !cfg.emController.isRunning();
     leaveMasterEm(segmentIndex);
     cfg.lastRxPower = 0xFF;
@@ -6940,6 +7019,42 @@ void NeoPixelBusModule::leaveMasterShow(size_t segmentIndex)
     }
     renderFromMaster(cfg);
     queueStatus(static_cast<uint8_t>(1 + segmentIndex), false);
+}
+
+/**
+ * @brief Slave: end a pause that follows the master's EM pause (or one still waiting for its frame); resume the
+ *        segment unless it is off or the own EM paused it.
+ */
+void NeoPixelBusModule::endChainPause(SegmentConfig& cfg)
+{
+    cfg.chainPausePending = false;
+    if (!cfg.chainPaused) return;
+    cfg.chainPaused = false;
+    if (cfg.segment && isSegmentVisible(cfg) && cfg.segment->isPaused() &&
+        !(cfg.emController.isRunning() && cfg.emController.isPaused()))
+        cfg.segment->resume();
+}
+
+/**
+ * @brief Slave: a requested chain pause takes effect once the segment has drawn a frame since the request (its effect
+ *        time moved on), so it freezes a picture of the current effect; dropped when the segment is off or paused.
+ *        The time goes back to the requested one: the picture is one frame ahead of it.
+ */
+void NeoPixelBusModule::loopChainPause(SegmentConfig& cfg)
+{
+    if (!cfg.chainPausePending || !cfg.segment) return;
+    if (!isSegmentVisible(cfg) || cfg.segment->isPaused() || cfg.emController.isRunning())
+    {
+        cfg.chainPausePending = false;
+        return;
+    }
+    if (cfg.segment->getEffectTime() == cfg.chainPauseFromTime) return;
+    cfg.segment->pause();
+    // Back to the requested time (update() advanced it before drawing): the master's standing time, so the next low
+    // word finds no difference and does not draw again
+    cfg.segment->setEffectTime(cfg.chainPauseFromTime);
+    cfg.chainPaused = true;
+    cfg.chainPausePending = false;
 }
 
 /**
@@ -6981,6 +7096,8 @@ void NeoPixelBusModule::globalSuspendSegment(size_t segmentIndex)
     }
     cfg.cancelDimming(); // OFF freezes every channel at its last committed target
 
+    cfg.chainPaused = false; // global ON restarts the effect
+    cfg.chainPausePending = false;
     cfg.segment->stop();
 }
 
@@ -7165,7 +7282,11 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
             cfg.savedSceneNumber = 0;
             if (item == NEO_KoCCTRel || item == NEO_KoCCTPercent)
                 for (auto c : {SegmentConfig::WHITE, SegmentConfig::WARM_WHITE, SegmentConfig::COOL_WHITE, SegmentConfig::CCT}) cfg.cancelDimming(c);
-            if (cfg.syncMode == 2) cfg.localOverride = true;
+            if (cfg.syncMode == 2)
+            {
+                cfg.localOverride = true;
+                endChainPause(cfg);
+            }
         }
         if (item == NEO_KoCCTRel)
         {

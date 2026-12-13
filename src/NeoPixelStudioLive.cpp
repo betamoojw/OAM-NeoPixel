@@ -112,6 +112,8 @@ std::string NeoPixelStudio::applyLiveCommissioning(size_t index, const Reader& v
             if (!segment) return false;
             segment->getConfig() = states[i].config;
             segment->setEffect(states[i].effect);
+            // A chain pause waiting for a frame measures the effect time this restore resets: the next telegram asks again
+            _module._segments[i].chainPausePending = false;
             if (states[i].paused) segment->pause();
             else
                 segment->resume();

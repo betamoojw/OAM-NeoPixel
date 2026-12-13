@@ -1,6 +1,6 @@
 /**
  * @file EffektketteSync.h
- * @brief Effektkette sync telegram: EM bytes of the master, cue follow and brightness of the slave
+ * @brief Effektkette sync telegram: EM bytes and effect time of the master, cue follow and brightness of the slave
  * @note Free of KO and module state so the host test (test/Test-ChainSync.ps1) compiles it with the OFM sources.
  *
  * @copyright Copyright (c) 2026 Erkan Çolak - OpenKNX (Licensed under GNU GPL v3.0)
@@ -13,12 +13,21 @@
 namespace EffektketteSync
 {
     /// Bytes in use of the 14-byte KO "Effektkette Sync" (layout: NeoPixelBusModule::composeSyncPayload)
-    static constexpr uint8_t kPayloadLen = 12;
+    static constexpr uint8_t kPayloadLen = 14;
+    static constexpr uint8_t kStateLen = 12;     ///< state bytes 0-11; bytes 12-13 carry the effect time
     static constexpr uint8_t kLegacyLen = 9;   ///< telegram length of a master before the EM bytes
     static constexpr uint8_t kEmByte = 9;      ///< running EM of the master (0 = none)
     static constexpr uint8_t kCueByte = 10;    ///< cue number of that EM (1-based)
     static constexpr uint8_t kCueBriByte = 11; ///< cue brightness, 0 without an EM
     static constexpr uint32_t kFollowLostMs = 10000; ///< master silent this long (3 heartbeats of 3 s): own state again
+    static constexpr uint8_t kFlagPower = 0x01;      ///< byte 0: segment on
+    static constexpr uint8_t kFlagTime = 0x02;       ///< byte 0: bytes 12-13 carry the master's effect time
+    static constexpr uint8_t kFlagTimeHigh = 0x04;   ///< byte 0: that word is bits 16-31, else bits 0-15
+    static constexpr uint8_t kTimeOverlapShift = 3;  ///< byte 0 bits 3-4: bits 14-15 of the time, with the high word
+    static constexpr uint8_t kTimeOverlapMask = 0x18;
+    static constexpr uint8_t kFlagPaused = 0x20;     ///< byte 0: the master's segment is on and paused (EM pause)
+    static constexpr uint8_t kTimeByte = 12;         ///< effect time word, high byte first
+    static constexpr int32_t kTimeDeadbandMs = 80;   ///< a slave keeps its effect time while it is this close to the master's
 
     /// ETS "Effektkette: Slave folgt" (2 bit)
     static constexpr uint8_t kFollowAll = 0;    ///< power, brightness, colour, effect and EM of the master
@@ -26,15 +35,100 @@ namespace EffektketteSync
 
     /**
      * @brief A command on the master between two telegrams: power, brightness or EM changed; without a running EM
-     *        also effect, speed or colour. A heartbeat and the cue progress of a running EM are no command.
+     *        also effect, speed or colour. A heartbeat, the cue progress and the pause of a running EM are no command.
      * @param prev last received payload (kPayloadLen bytes), nullptr = none received yet: nothing to compare, no command
      */
     inline bool masterCommandChanged(const uint8_t* prev, const uint8_t* cur)
     {
         if (!prev) return false;
-        if ((prev[0] & 0x01) != (cur[0] & 0x01) || prev[7] != cur[7] || prev[kEmByte] != cur[kEmByte]) return true;
+        if ((prev[0] & kFlagPower) != (cur[0] & kFlagPower) || prev[7] != cur[7] || prev[kEmByte] != cur[kEmByte])
+            return true;
         if (cur[kEmByte] != EM_NONE) return false;
         return memcmp(prev + 1, cur + 1, 8) != 0; // effect, speed, R, G, B, WW, brightness, CW
+    }
+
+    /** @brief Master: the state bytes changed (power and pause bit, bytes 1-11); the effect time is no change. */
+    inline bool stateChanged(const uint8_t* prev, const uint8_t* cur)
+    {
+        return (prev[0] & (kFlagPower | kFlagPaused)) != (cur[0] & (kFlagPower | kFlagPaused)) ||
+               memcmp(prev + 1, cur + 1, kStateLen - 1) != 0;
+    }
+
+    /** @brief Slave: what a telegram does to its pause. */
+    enum class ChainPause : uint8_t
+    {
+        Keep,   ///< nothing
+        Pause,  ///< pause the segment like the master, after it has drawn a frame
+        Resume, ///< the master runs again: resume the segment paused by the chain
+    };
+
+    /**
+     * @brief Slave: follow the master's pause on a shown segment.
+     * @param segmentPaused the slave's segment is paused (by the chain, or off)
+     * @param chainPaused the chain paused it
+     */
+    inline ChainPause chainPauseAction(bool masterPaused, bool visible, bool segmentPaused, bool chainPaused)
+    {
+        if (masterPaused) return (visible && !segmentPaused) ? ChainPause::Pause : ChainPause::Keep;
+        return (chainPaused && visible && segmentPaused) ? ChainPause::Resume : ChainPause::Keep;
+    }
+
+    /**
+     * @brief Master: bytes 12-13 and the time flags of byte 0 from its effect time.
+     * @param high bits 16-31 in bytes 12-13 and bits 14-15 in byte 0 bits 3-4; else bits 0-15
+     */
+    inline void writeEffectTime(uint32_t timeMs, bool high, uint8_t* payload)
+    {
+        const uint16_t word = high ? static_cast<uint16_t>(timeMs >> 16) : static_cast<uint16_t>(timeMs);
+        const uint8_t overlap = high ? static_cast<uint8_t>(((timeMs >> 14) & 0x3u) << kTimeOverlapShift) : 0;
+        payload[0] = static_cast<uint8_t>((payload[0] & ~(kFlagTime | kFlagTimeHigh | kTimeOverlapMask)) | kFlagTime |
+                                          (high ? kFlagTimeHigh : 0) | overlap);
+        payload[kTimeByte] = static_cast<uint8_t>(word >> 8);
+        payload[kTimeByte + 1] = static_cast<uint8_t>(word);
+    }
+
+    /**
+     * @brief Master: time word of a telegram, low and high in turn.
+     * @param running the master has an effect time to send (effect set, segment on; during an EM pause it stands);
+     *        else no time, and the low word next: a slave running meanwhile is ahead, the low word corrects up to
+     *        32767 ms in one step
+     * @param pendingFlags byte 0 of an earlier telegram this one replaces before it reached the bus, else 0: its word
+     *        goes again, so the bus keeps the low/high order
+     * @param highNext in: word for this telegram, out: word for the next one
+     */
+    inline void writeMasterTime(uint32_t timeMs, bool running, uint8_t pendingFlags, bool& highNext, uint8_t* payload)
+    {
+        if (pendingFlags & kFlagTime) highNext = (pendingFlags & kFlagTimeHigh) != 0;
+        if (!running)
+        {
+            highNext = false;
+            return;
+        }
+        writeEffectTime(timeMs, highNext, payload);
+        highNext = !highNext;
+    }
+
+    /**
+     * @brief Slave: its effect time after a telegram.
+     *        Low word: shift by the signed difference, unless it is within kTimeDeadbandMs (latency jitter).
+     *        High word: bits 14-31 of the master, bits 0-15 the own ones; the two overlapping bits decide a carry.
+     *        Right while the own bits 0-15 are -32768..+16384 ms from the master's (after one low word: the latency).
+     * @return local unchanged without a time in the telegram (older master) or within the deadband
+     */
+    inline uint32_t followEffectTime(const uint8_t* payload, uint32_t local)
+    {
+        if (!(payload[0] & kFlagTime)) return local;
+        const uint16_t word = static_cast<uint16_t>((payload[kTimeByte] << 8) | payload[kTimeByte + 1]);
+        if (payload[0] & kFlagTimeHigh)
+        {
+            const uint32_t base = (static_cast<uint32_t>(word) << 16) |
+                                  (static_cast<uint32_t>((payload[0] & kTimeOverlapMask) >> kTimeOverlapShift) << 14);
+            const int32_t offset = static_cast<int16_t>(static_cast<uint16_t>(local - base));
+            return base + static_cast<uint32_t>(offset);
+        }
+        const int32_t diff = static_cast<int16_t>(static_cast<uint16_t>(word - static_cast<uint16_t>(local)));
+        if (diff > -kTimeDeadbandMs && diff < kTimeDeadbandMs) return local;
+        return local + static_cast<uint32_t>(diff);
     }
 
     /** @brief Master: write bytes 9-11 from its EM controller. */

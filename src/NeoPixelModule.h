@@ -120,6 +120,10 @@ class NeoPixelBusModule : public OpenKNX::Module
         uint8_t lastSyncPayload[kSyncPayloadLen] = {}; ///< last payload sent by master (change detection)
         uint32_t lastSyncSentMs = 0;     ///< millis() when master last sent a sync telegram
         bool syncPayloadValid = false;   ///< lastSyncPayload contains a sent payload
+        bool syncTimeHighNext = false;   ///< master: the next telegram carries the high word of the effect time
+        bool chainPaused = false;        ///< slave: segment paused because the master's EM is paused
+        bool chainPausePending = false;  ///< slave: pause once the segment has drawn a frame (time moved on)
+        uint32_t chainPauseFromTime = 0; ///< slave: effect time when the pause was requested
         uint32_t syncTxCount = 0;        ///< master: sync telegrams sent since boot (console)
         uint32_t syncRxCount = 0;        ///< slave: sync telegrams received since boot (console)
         uint8_t followEmId = 0;            ///< slave: master EM whose cue this segment shows (0 = none)
@@ -584,6 +588,8 @@ class NeoPixelBusModule : public OpenKNX::Module
     void leaveMasterEm(size_t segmentIndex);         ///< slave: back to its own direct state from a master EM state
     void leaveMasterShow(size_t segmentIndex);       ///< slave kFollowEmOnly: own state, power and brightness after the master's EM
     static void rejoinChain(SegmentConfig& cfg);      ///< slave: end a local override, the next telegram applies the master again
+    static void endChainPause(SegmentConfig& cfg);    ///< slave: resume a segment the master's EM pause froze
+    static void loopChainPause(SegmentConfig& cfg);   ///< slave: pause a requested chain pause after one drawn frame
     void hideIfNotVisible(size_t segmentIndex);      ///< after an effect/cue change: keep a hidden segment dark
     void globalSuspendSegment(size_t segmentIndex);  ///< global OFF step for one segment (no show)
     void globalResumeSegment(size_t segmentIndex);   ///< global ON step for one segment

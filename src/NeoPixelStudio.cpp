@@ -419,7 +419,11 @@ std::string NeoPixelStudio::applyDoc(const Reader& doc, bool validateOnly, uint8
     _module._channelIndex = index;
     if (action != "brightness") _module.interruptEmIfRunning(index);
     cfg.cancelDimming();
-    if (cfg.syncMode == 2) cfg.localOverride = true;
+    if (cfg.syncMode == 2)
+    {
+        cfg.localOverride = true;
+        NeoPixelBusModule::endChainPause(cfg); // the action shows on a slave the master's pause froze
+    }
     if (action == "restoreEts")
     {
         _commissioning[index].clear();
