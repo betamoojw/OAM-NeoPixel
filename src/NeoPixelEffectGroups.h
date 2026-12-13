@@ -191,3 +191,28 @@
 #else
     #define NEO_FXOFF_36 0
 #endif
+#if defined(NEOPIXEL_DISABLE_FIREFLIES) || defined(NEOPIXEL_MINIMAL_EFFECTS)
+    #define NEO_FXOFF_37 1
+#else
+    #define NEO_FXOFF_37 0
+#endif
+#if defined(NEOPIXEL_DISABLE_SUNRISE) || defined(NEOPIXEL_MINIMAL_EFFECTS)
+    #define NEO_FXOFF_38 1
+#else
+    #define NEO_FXOFF_38 0
+#endif
+#if defined(NEOPIXEL_DISABLE_LAVALAMP) || defined(NEOPIXEL_MINIMAL_EFFECTS)
+    #define NEO_FXOFF_39 1
+#else
+    #define NEO_FXOFF_39 0
+#endif
+#if defined(NEOPIXEL_DISABLE_SNOWFALL) || defined(NEOPIXEL_MINIMAL_EFFECTS)
+    #define NEO_FXOFF_40 1
+#else
+    #define NEO_FXOFF_40 0
+#endif
+#if defined(NEOPIXEL_DISABLE_STARRYSKY) || defined(NEOPIXEL_MINIMAL_EFFECTS)
+    #define NEO_FXOFF_41 1
+#else
+    #define NEO_FXOFF_41 0
+#endif

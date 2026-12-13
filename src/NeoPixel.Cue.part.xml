@@ -234,6 +234,34 @@
               <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+362%" Offset="%CUE_OFF+3%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%HuepfendeBaelleBallSize" ParameterType="%AID%_PT-HuepfendeBaelleBallSize" Text="Ballgröße (LEDs)" Value="0" op:nowarn="true"/>
               <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+363%" Offset="%CUE_OFF+4%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%HuepfendeBaelleColorMode" ParameterType="%AID%_PT-HuepfendeBaelleColorMode" Text="Farbmodus" Value="0" op:nowarn="true"/>
               <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+364%" Offset="%CUE_OFF+5%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%HuepfendeBaelleReverseDirection" ParameterType="%AID%_PT-HuepfendeBaelleReverseDirection" Text="Richtung umkehren" Value="0" op:nowarn="true"/>
+              <!-- Glühwürmchen (ID 37) -->
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+370%" Offset="%CUE_OFF+1%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%GluehwuermchenSpeed" ParameterType="%AID%_PT-GluehwuermchenSpeed" Text="Geschwindigkeit" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+371%" Offset="%CUE_OFF+2%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%GluehwuermchenCount" ParameterType="%AID%_PT-GluehwuermchenCount" Text="Anzahl" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+372%" Offset="%CUE_OFF+3%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%GluehwuermchenGlowSize" ParameterType="%AID%_PT-GluehwuermchenGlowSize" Text="Leuchtgröße" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+373%" Offset="%CUE_OFF+4%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%GluehwuermchenColorMode" ParameterType="%AID%_PT-GluehwuermchenColorMode" Text="Farbmodus" Value="0" op:nowarn="true"/>
+              <!-- Sonnenaufgang (ID 38) -->
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+380%" Offset="%CUE_OFF+1%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SonnenaufgangDuration" ParameterType="%AID%_PT-SonnenaufgangDuration" Text="Dauer (Minuten)" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+381%" Offset="%CUE_OFF+2%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SonnenaufgangMode" ParameterType="%AID%_PT-SonnenaufgangMode" Text="Ablauf" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+382%" Offset="%CUE_OFF+3%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SonnenaufgangShowSun" ParameterType="%AID%_PT-SonnenaufgangShowSun" Text="Sonne zeigen" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+383%" Offset="%CUE_OFF+4%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SonnenaufgangReverseDirection" ParameterType="%AID%_PT-SonnenaufgangReverseDirection" Text="Richtung umkehren" Value="0" op:nowarn="true"/>
+              <!-- Lavalampe (ID 39) -->
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+390%" Offset="%CUE_OFF+1%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%LavalampeSpeed" ParameterType="%AID%_PT-LavalampeSpeed" Text="Geschwindigkeit" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+391%" Offset="%CUE_OFF+2%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%LavalampeBlobCount" ParameterType="%AID%_PT-LavalampeBlobCount" Text="Blasen je Spalte" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+392%" Offset="%CUE_OFF+3%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%LavalampeBlobSize" ParameterType="%AID%_PT-LavalampeBlobSize" Text="Blasengröße" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+393%" Offset="%CUE_OFF+4%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%LavalampeColorMode" ParameterType="%AID%_PT-LavalampeColorMode" Text="Farbmodus" Value="0" op:nowarn="true"/>
+              <!-- Schneefall (ID 40) -->
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+400%" Offset="%CUE_OFF+1%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SchneefallSpeed" ParameterType="%AID%_PT-SchneefallSpeed" Text="Geschwindigkeit" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+401%" Offset="%CUE_OFF+2%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SchneefallDensity" ParameterType="%AID%_PT-SchneefallDensity" Text="Dichte" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+402%" Offset="%CUE_OFF+3%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SchneefallColorMode" ParameterType="%AID%_PT-SchneefallColorMode" Text="Farbmodus" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+403%" Offset="%CUE_OFF+4%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SchneefallSnowCover" ParameterType="%AID%_PT-SchneefallSnowCover" Text="Schneedecke" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+404%" Offset="%CUE_OFF+5%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SchneefallBackground" ParameterType="%AID%_PT-SchneefallBackground" Text="Nachthimmel" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+405%" Offset="%CUE_OFF+6%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SchneefallReverseDirection" ParameterType="%AID%_PT-SchneefallReverseDirection" Text="Richtung umkehren" Value="0" op:nowarn="true"/>
+              <!-- Sternenhimmel (ID 41) -->
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+410%" Offset="%CUE_OFF+1%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SternenhimmelSpeed" ParameterType="%AID%_PT-SternenhimmelSpeed" Text="Geschwindigkeit" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+411%" Offset="%CUE_OFF+2%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SternenhimmelDensity" ParameterType="%AID%_PT-SternenhimmelDensity" Text="Sterndichte" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+412%" Offset="%CUE_OFF+3%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SternenhimmelShootingStars" ParameterType="%AID%_PT-SternenhimmelShootingStars" Text="Sternschnuppen pro Minute" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+413%" Offset="%CUE_OFF+4%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SternenhimmelColorMode" ParameterType="%AID%_PT-SternenhimmelColorMode" Text="Farbmodus" Value="0" op:nowarn="true"/>
+              <Parameter Id="%AID%_UP-22%CC%%CUE_TPP+414%" Offset="%CUE_OFF+5%" BitOffset="0" Name="NEOEM%C%Cue%CUE_NR%SternenhimmelBackground" ParameterType="%AID%_PT-SternenhimmelBackground" Text="Nachthimmel" Value="0" op:nowarn="true"/>
               <!-- END AUTO-GENERATED: Cue Effect Typed Parameters -->
             </Parameters>
             <!-- effect list of hardware without the 2D effects, no memory (HardwareManifest.xml <Filter name="CueFx">); the EM template
@@ -460,6 +488,34 @@
               <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+362%_R-22%CC%%CUE_TPP+362%01" RefId="%AID%_UP-22%CC%%CUE_TPP+362%" Value="3" />
               <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+363%_R-22%CC%%CUE_TPP+363%01" RefId="%AID%_UP-22%CC%%CUE_TPP+363%" Value="0" />
               <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+364%_R-22%CC%%CUE_TPP+364%01" RefId="%AID%_UP-22%CC%%CUE_TPP+364%" Value="0" />
+              <!-- Glühwürmchen (ID 37) -->
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+370%_R-22%CC%%CUE_TPP+370%01" RefId="%AID%_UP-22%CC%%CUE_TPP+370%" Value="128" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+371%_R-22%CC%%CUE_TPP+371%01" RefId="%AID%_UP-22%CC%%CUE_TPP+371%" Value="32" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+372%_R-22%CC%%CUE_TPP+372%01" RefId="%AID%_UP-22%CC%%CUE_TPP+372%" Value="3" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+373%_R-22%CC%%CUE_TPP+373%01" RefId="%AID%_UP-22%CC%%CUE_TPP+373%" Value="0" />
+              <!-- Sonnenaufgang (ID 38) -->
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+380%_R-22%CC%%CUE_TPP+380%01" RefId="%AID%_UP-22%CC%%CUE_TPP+380%" Value="15" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+381%_R-22%CC%%CUE_TPP+381%01" RefId="%AID%_UP-22%CC%%CUE_TPP+381%" Value="0" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+382%_R-22%CC%%CUE_TPP+382%01" RefId="%AID%_UP-22%CC%%CUE_TPP+382%" Value="1" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+383%_R-22%CC%%CUE_TPP+383%01" RefId="%AID%_UP-22%CC%%CUE_TPP+383%" Value="0" />
+              <!-- Lavalampe (ID 39) -->
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+390%_R-22%CC%%CUE_TPP+390%01" RefId="%AID%_UP-22%CC%%CUE_TPP+390%" Value="128" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+391%_R-22%CC%%CUE_TPP+391%01" RefId="%AID%_UP-22%CC%%CUE_TPP+391%" Value="3" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+392%_R-22%CC%%CUE_TPP+392%01" RefId="%AID%_UP-22%CC%%CUE_TPP+392%" Value="128" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+393%_R-22%CC%%CUE_TPP+393%01" RefId="%AID%_UP-22%CC%%CUE_TPP+393%" Value="0" />
+              <!-- Schneefall (ID 40) -->
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+400%_R-22%CC%%CUE_TPP+400%01" RefId="%AID%_UP-22%CC%%CUE_TPP+400%" Value="128" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+401%_R-22%CC%%CUE_TPP+401%01" RefId="%AID%_UP-22%CC%%CUE_TPP+401%" Value="8" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+402%_R-22%CC%%CUE_TPP+402%01" RefId="%AID%_UP-22%CC%%CUE_TPP+402%" Value="0" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+403%_R-22%CC%%CUE_TPP+403%01" RefId="%AID%_UP-22%CC%%CUE_TPP+403%" Value="1" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+404%_R-22%CC%%CUE_TPP+404%01" RefId="%AID%_UP-22%CC%%CUE_TPP+404%" Value="0" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+405%_R-22%CC%%CUE_TPP+405%01" RefId="%AID%_UP-22%CC%%CUE_TPP+405%" Value="0" />
+              <!-- Sternenhimmel (ID 41) -->
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+410%_R-22%CC%%CUE_TPP+410%01" RefId="%AID%_UP-22%CC%%CUE_TPP+410%" Value="128" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+411%_R-22%CC%%CUE_TPP+411%01" RefId="%AID%_UP-22%CC%%CUE_TPP+411%" Value="6" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+412%_R-22%CC%%CUE_TPP+412%01" RefId="%AID%_UP-22%CC%%CUE_TPP+412%" Value="3" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+413%_R-22%CC%%CUE_TPP+413%01" RefId="%AID%_UP-22%CC%%CUE_TPP+413%" Value="0" />
+              <ParameterRef Id="%AID%_UP-22%CC%%CUE_TPP+414%_R-22%CC%%CUE_TPP+414%01" RefId="%AID%_UP-22%CC%%CUE_TPP+414%" Value="0" />
               <!-- END AUTO-GENERATED: Cue Effect ParameterRefs -->
               <ParameterRef Id="%AID%_UP-%TT%%CC%%CUE_PPP+11%_R-%TT%%CC%%CUE_PPP+11%01" RefId="%AID%_UP-%TT%%CC%%CUE_PPP+11%" />
               <ParameterRef Id="%AID%_UP-%TT%%CC%%CUE_PPP+12%_R-%TT%%CC%%CUE_PPP+12%01" RefId="%AID%_UP-%TT%%CC%%CUE_PPP+12%" />
@@ -809,6 +865,49 @@
                         <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+362%_R-22%CC%%CUE_TPP+362%01" IndentLevel="2" HelpContext="NEO-BallSize-Huepfende-Baelle"/>
                         <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+363%_R-22%CC%%CUE_TPP+363%01" IndentLevel="2" HelpContext="NEO-ColorMode-Huepfende-Baelle"/>
                         <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+364%_R-22%CC%%CUE_TPP+364%01" IndentLevel="2" HelpContext="NEO-ReverseDirection-Huepfende-Baelle"/>
+                      </when>
+                      <when test="37">
+                        <!-- Glühwürmchen Effect -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+370%_R-22%CC%%CUE_TPP+370%01" IndentLevel="2" HelpContext="NEO-Speed-Gluehwuermchen"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+371%_R-22%CC%%CUE_TPP+371%01" IndentLevel="2" HelpContext="NEO-Count-Gluehwuermchen"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+372%_R-22%CC%%CUE_TPP+372%01" IndentLevel="2" HelpContext="NEO-GlowSize-Gluehwuermchen"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+373%_R-22%CC%%CUE_TPP+373%01" IndentLevel="2" HelpContext="NEO-ColorMode-Gluehwuermchen"/>
+                      </when>
+                      <when test="38">
+                        <!-- Sonnenaufgang Effect -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+380%_R-22%CC%%CUE_TPP+380%01" IndentLevel="2" HelpContext="NEO-Duration-Sonnenaufgang"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+381%_R-22%CC%%CUE_TPP+381%01" IndentLevel="2" HelpContext="NEO-Mode-Sonnenaufgang"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+382%_R-22%CC%%CUE_TPP+382%01" IndentLevel="2" HelpContext="NEO-ShowSun-Sonnenaufgang"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+383%_R-22%CC%%CUE_TPP+383%01" IndentLevel="2" HelpContext="NEO-ReverseDirection-Sonnenaufgang"/>
+                      </when>
+                      <when test="39">
+                        <!-- Lavalampe Effect -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+390%_R-22%CC%%CUE_TPP+390%01" IndentLevel="2" HelpContext="NEO-Speed-Lavalampe"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+391%_R-22%CC%%CUE_TPP+391%01" IndentLevel="2" HelpContext="NEO-BlobCount-Lavalampe"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+392%_R-22%CC%%CUE_TPP+392%01" IndentLevel="2" HelpContext="NEO-BlobSize-Lavalampe"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+393%_R-22%CC%%CUE_TPP+393%01" IndentLevel="2" HelpContext="NEO-ColorMode-Lavalampe"/>
+                      </when>
+                      <when test="40">
+                        <!-- Schneefall Effect -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+400%_R-22%CC%%CUE_TPP+400%01" IndentLevel="2" HelpContext="NEO-Speed-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+401%_R-22%CC%%CUE_TPP+401%01" IndentLevel="2" HelpContext="NEO-Density-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+402%_R-22%CC%%CUE_TPP+402%01" IndentLevel="2" HelpContext="NEO-ColorMode-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+403%_R-22%CC%%CUE_TPP+403%01" IndentLevel="2" HelpContext="NEO-SnowCover-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+404%_R-22%CC%%CUE_TPP+404%01" IndentLevel="2" HelpContext="NEO-Background-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+405%_R-22%CC%%CUE_TPP+405%01" IndentLevel="2" HelpContext="NEO-ReverseDirection-Schneefall"/>
+                      </when>
+                      <when test="41">
+                        <!-- Sternenhimmel Effect -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+410%_R-22%CC%%CUE_TPP+410%01" IndentLevel="2" HelpContext="NEO-Speed-Sternenhimmel"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+411%_R-22%CC%%CUE_TPP+411%01" IndentLevel="2" HelpContext="NEO-Density-Sternenhimmel"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+412%_R-22%CC%%CUE_TPP+412%01" IndentLevel="2" HelpContext="NEO-ShootingStars-Sternenhimmel"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+413%_R-22%CC%%CUE_TPP+413%01" IndentLevel="2" HelpContext="NEO-ColorMode-Sternenhimmel"/>
+                        <ParameterRefRef RefId="%AID%_UP-22%CC%%CUE_TPP+414%_R-22%CC%%CUE_TPP+414%01" IndentLevel="2" HelpContext="NEO-Background-Sternenhimmel"/>
                       </when>
                     </choose>
 

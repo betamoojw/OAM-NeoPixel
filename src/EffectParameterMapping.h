@@ -319,6 +319,44 @@ inline void loadEffectParameters(Effect* effect, Segment* segment, uint8_t effec
             if (paramCount >= 5) effect->setParameter(segment, 4, ParamNEO_NEOHuepfendeBaelleReverseDirection);
             break;
 
+        case PT_NEOEffectType::Fireflies:  // Glühwürmchen Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, ParamNEO_NEOGluehwuermchenSpeed);
+            if (paramCount >= 2) effect->setParameter(segment, 1, ParamNEO_NEOGluehwuermchenCount);
+            if (paramCount >= 3) effect->setParameter(segment, 2, ParamNEO_NEOGluehwuermchenGlowSize);
+            if (paramCount >= 4) effect->setParameter(segment, 3, ParamNEO_NEOGluehwuermchenColorMode);
+            break;
+
+        case PT_NEOEffectType::Sunrise:  // Sonnenaufgang Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, ParamNEO_NEOSonnenaufgangDuration);
+            if (paramCount >= 2) effect->setParameter(segment, 1, ParamNEO_NEOSonnenaufgangMode);
+            if (paramCount >= 3) effect->setParameter(segment, 2, ParamNEO_NEOSonnenaufgangShowSun);
+            if (paramCount >= 4) effect->setParameter(segment, 3, ParamNEO_NEOSonnenaufgangReverseDirection);
+            break;
+
+        case PT_NEOEffectType::LavaLamp:  // Lavalampe Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, ParamNEO_NEOLavalampeSpeed);
+            if (paramCount >= 2) effect->setParameter(segment, 1, ParamNEO_NEOLavalampeBlobCount);
+            if (paramCount >= 3) effect->setParameter(segment, 2, ParamNEO_NEOLavalampeBlobSize);
+            if (paramCount >= 4) effect->setParameter(segment, 3, ParamNEO_NEOLavalampeColorMode);
+            break;
+
+        case PT_NEOEffectType::Snowfall:  // Schneefall Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, ParamNEO_NEOSchneefallSpeed);
+            if (paramCount >= 2) effect->setParameter(segment, 1, ParamNEO_NEOSchneefallDensity);
+            if (paramCount >= 3) effect->setParameter(segment, 2, ParamNEO_NEOSchneefallColorMode);
+            if (paramCount >= 4) effect->setParameter(segment, 3, ParamNEO_NEOSchneefallSnowCover);
+            if (paramCount >= 5) effect->setParameter(segment, 4, ParamNEO_NEOSchneefallBackground);
+            if (paramCount >= 6) effect->setParameter(segment, 5, ParamNEO_NEOSchneefallReverseDirection);
+            break;
+
+        case PT_NEOEffectType::StarrySky:  // Sternenhimmel Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, ParamNEO_NEOSternenhimmelSpeed);
+            if (paramCount >= 2) effect->setParameter(segment, 1, ParamNEO_NEOSternenhimmelDensity);
+            if (paramCount >= 3) effect->setParameter(segment, 2, ParamNEO_NEOSternenhimmelShootingStars);
+            if (paramCount >= 4) effect->setParameter(segment, 3, ParamNEO_NEOSternenhimmelColorMode);
+            if (paramCount >= 5) effect->setParameter(segment, 4, ParamNEO_NEOSternenhimmelBackground);
+            break;
+
         default:
             // No effect-specific parameters to load
             break;
@@ -671,6 +709,54 @@ inline const char* effectParameterEtsName(uint8_t effectID, uint8_t index)
                 case 4: return "HuepfendeBaelleReverseDirection";
                 default: return nullptr;
             }
+        case PT_NEOEffectType::Fireflies:
+            switch (index)
+            {
+                case 0: return "GluehwuermchenSpeed";
+                case 1: return "GluehwuermchenCount";
+                case 2: return "GluehwuermchenGlowSize";
+                case 3: return "GluehwuermchenColorMode";
+                default: return nullptr;
+            }
+        case PT_NEOEffectType::Sunrise:
+            switch (index)
+            {
+                case 0: return "SonnenaufgangDuration";
+                case 1: return "SonnenaufgangMode";
+                case 2: return "SonnenaufgangShowSun";
+                case 3: return "SonnenaufgangReverseDirection";
+                default: return nullptr;
+            }
+        case PT_NEOEffectType::LavaLamp:
+            switch (index)
+            {
+                case 0: return "LavalampeSpeed";
+                case 1: return "LavalampeBlobCount";
+                case 2: return "LavalampeBlobSize";
+                case 3: return "LavalampeColorMode";
+                default: return nullptr;
+            }
+        case PT_NEOEffectType::Snowfall:
+            switch (index)
+            {
+                case 0: return "SchneefallSpeed";
+                case 1: return "SchneefallDensity";
+                case 2: return "SchneefallColorMode";
+                case 3: return "SchneefallSnowCover";
+                case 4: return "SchneefallBackground";
+                case 5: return "SchneefallReverseDirection";
+                default: return nullptr;
+            }
+        case PT_NEOEffectType::StarrySky:
+            switch (index)
+            {
+                case 0: return "SternenhimmelSpeed";
+                case 1: return "SternenhimmelDensity";
+                case 2: return "SternenhimmelShootingStars";
+                case 3: return "SternenhimmelColorMode";
+                case 4: return "SternenhimmelBackground";
+                default: return nullptr;
+            }
         default: return nullptr;
     }
 }
@@ -983,6 +1069,44 @@ inline void loadSceneEffectParameters(Effect* effect, Segment* segment, uint8_t 
             break;
 
         case PT_NEOEffectType::BouncingBalls:  // Hüpfende Bälle Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, knx.paramByte(sceneEffectParamBase + 0));
+            if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
+            if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));
+            if (paramCount >= 4) effect->setParameter(segment, 3, knx.paramByte(sceneEffectParamBase + 3));
+            if (paramCount >= 5) effect->setParameter(segment, 4, knx.paramByte(sceneEffectParamBase + 4));
+            break;
+
+        case PT_NEOEffectType::Fireflies:  // Glühwürmchen Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, knx.paramByte(sceneEffectParamBase + 0));
+            if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
+            if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));
+            if (paramCount >= 4) effect->setParameter(segment, 3, knx.paramByte(sceneEffectParamBase + 3));
+            break;
+
+        case PT_NEOEffectType::Sunrise:  // Sonnenaufgang Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, knx.paramByte(sceneEffectParamBase + 0));
+            if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
+            if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));
+            if (paramCount >= 4) effect->setParameter(segment, 3, knx.paramByte(sceneEffectParamBase + 3));
+            break;
+
+        case PT_NEOEffectType::LavaLamp:  // Lavalampe Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, knx.paramByte(sceneEffectParamBase + 0));
+            if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
+            if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));
+            if (paramCount >= 4) effect->setParameter(segment, 3, knx.paramByte(sceneEffectParamBase + 3));
+            break;
+
+        case PT_NEOEffectType::Snowfall:  // Schneefall Effect
+            if (paramCount >= 1) effect->setParameter(segment, 0, knx.paramByte(sceneEffectParamBase + 0));
+            if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
+            if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));
+            if (paramCount >= 4) effect->setParameter(segment, 3, knx.paramByte(sceneEffectParamBase + 3));
+            if (paramCount >= 5) effect->setParameter(segment, 4, knx.paramByte(sceneEffectParamBase + 4));
+            if (paramCount >= 6) effect->setParameter(segment, 5, knx.paramByte(sceneEffectParamBase + 5));
+            break;
+
+        case PT_NEOEffectType::StarrySky:  // Sternenhimmel Effect
             if (paramCount >= 1) effect->setParameter(segment, 0, knx.paramByte(sceneEffectParamBase + 0));
             if (paramCount >= 2) effect->setParameter(segment, 1, knx.paramByte(sceneEffectParamBase + 1));
             if (paramCount >= 3) effect->setParameter(segment, 2, knx.paramByte(sceneEffectParamBase + 2));

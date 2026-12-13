@@ -6,14 +6,14 @@ Gesetzt werden die Flags als `build_flags` im jeweiligen Env in `platformio.cust
 Diese Liste wird von `scripts/Build-EffectParameters.ps1` aus den Effekt-Headern erzeugt.
 
 <!-- BEGIN AUTO-GENERATED: Effect Flags - DO NOT EDIT MANUALLY -->
-Alle 37 Effekte sind im Build, solange kein Flag sie herausnimmt.
+Alle 42 Effekte sind im Build, solange kein Flag sie herausnimmt.
 Solid ist der Rueckfall fuer eine unbekannte Auswahl und laesst sich nicht abschalten.
 
 ## Sammelschalter
 
 ```
   -D NEOPIXEL_DISABLE_2D          alle 14 2D-Effekte
-  -D NEOPIXEL_MINIMAL_EFFECTS     die 15 erweiterten Effekte
+  -D NEOPIXEL_MINIMAL_EFFECTS     die 20 erweiterten Effekte
 ```
 
 ## Einzeln
@@ -30,7 +30,7 @@ Solid ist der Rueckfall fuer eine unbekannte Auswahl und laesst sich nicht absch
   -D NEOPIXEL_DISABLE_RGBWTEST        Test
 ```
 
-### Erweitert (15) - alle von NEOPIXEL_MINIMAL_EFFECTS abgedeckt
+### Erweitert (20) - alle von NEOPIXEL_MINIMAL_EFFECTS abgedeckt
 
 ```
   -D NEOPIXEL_DISABLE_FIRE            Fire
@@ -48,6 +48,11 @@ Solid ist der Rueckfall fuer eine unbekannte Auswahl und laesst sich nicht absch
   -D NEOPIXEL_DISABLE_FIREWORKS       Feuerwerk
   -D NEOPIXEL_DISABLE_PACIFICA        Pacifica
   -D NEOPIXEL_DISABLE_BOUNCINGBALLS   Hüpfende Bälle
+  -D NEOPIXEL_DISABLE_FIREFLIES       Glühwürmchen
+  -D NEOPIXEL_DISABLE_SUNRISE         Sonnenaufgang
+  -D NEOPIXEL_DISABLE_LAVALAMP        Lavalampe
+  -D NEOPIXEL_DISABLE_SNOWFALL        Schneefall
+  -D NEOPIXEL_DISABLE_STARRYSKY       Sternenhimmel
 ```
 
 ### 2D (14) - alle von NEOPIXEL_DISABLE_2D abgedeckt

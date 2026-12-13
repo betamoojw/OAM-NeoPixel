@@ -99,6 +99,11 @@
                 <Enumeration Text="1D/2D · Feuerwerk" Value="34" Id="%AID%_PT-CueEffect_EN-34"/>
                 <Enumeration Text="1D/2D · Pacifica" Value="35" Id="%AID%_PT-CueEffect_EN-35"/>
                 <Enumeration Text="1D/2D · Hüpfende Bälle" Value="36" Id="%AID%_PT-CueEffect_EN-36"/>
+                <Enumeration Text="1D/2D · Glühwürmchen" Value="37" Id="%AID%_PT-CueEffect_EN-37"/>
+                <Enumeration Text="1D/2D · Sonnenaufgang" Value="38" Id="%AID%_PT-CueEffect_EN-38"/>
+                <Enumeration Text="1D/2D · Lavalampe" Value="39" Id="%AID%_PT-CueEffect_EN-39"/>
+                <Enumeration Text="1D/2D · Schneefall" Value="40" Id="%AID%_PT-CueEffect_EN-40"/>
+                <Enumeration Text="1D/2D · Sternenhimmel" Value="41" Id="%AID%_PT-CueEffect_EN-41"/>
                 <Enumeration Text="2D · Laufschrift" Value="19" Id="%AID%_PT-CueEffect_EN-19"/>
                 <Enumeration Text="2D · Uhr" Value="20" Id="%AID%_PT-CueEffect_EN-20"/>
                 <Enumeration Text="2D · Snake" Value="21" Id="%AID%_PT-CueEffect_EN-21"/>

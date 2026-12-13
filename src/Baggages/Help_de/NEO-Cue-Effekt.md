@@ -38,6 +38,11 @@ Auf einem Segment mit Matrix-Geometrie laufen sie entlang der LED-Reihenfolge.
 * **Feuerwerk** (Nr. 34) - Raketen steigen auf und zerplatzen in Funken, die auseinanderfliegen, absinken und verglühen. Auf einer Matrix verteilen sich die Funken über die Nachbarspalten. Mit Weißkanal leuchten Blitz und weißglühende Funken in Weiß
 * **Pacifica** (Nr. 35) - Ruhige Meereswellen: vier überlagerte Wellenschichten in Blau und Türkis mit weißen Schaumkronen. Auf einer Matrix laufen die Wellen auch quer über die Spalten. Mit Weißkanal kommen die Schaumkronen aus Weiß
 * **Hüpfende Bälle** (Nr. 36) - Bälle hüpfen mit Schwerkraft und verlieren bei jedem Aufprall an Höhe, dann starten sie neu. Auf einer Matrix hat jede Spalte eigene Bälle, auf einem Streifen hüpfen sie entlang des Streifens
+* **Glühwürmchen** (Nr. 37) - Glühwürmchen leuchten auf, verglimmen und erscheinen ein Stück weiter wieder. Jedes bleibt in seinem Bereich der Spalte, so verteilen sie sich über die ganze Matrix. In Gelbgrün leuchtet der Kern mit Weißkanal heller
+* **Sonnenaufgang** (Nr. 38) - Der Himmel geht von Nacht über Morgenrot in warmes Tageslicht über, in der Mitte steigt die Sonne auf. Der Ablauf startet beim Einschalten und bei der Effektwahl. Mit Weißkanal endet er in Warmweiß
+* **Lavalampe** (Nr. 39) - Weiche Blasen steigen langsam auf und sinken wieder ab, wo sie sich treffen, fließen sie ineinander. Jede Spalte hat eigene Blasen. Mit Weißkanal glüht der Kern der Blasen in Weiß
+* **Schneefall** (Nr. 40) - Schneeflocken rieseln in jeder Spalte herab, jede in ihrem eigenen Tempo, und am Boden wächst eine glitzernde Schneedecke. In Weiß leuchtet der Schnee mit Weißkanal in Kaltweiß
+* **Sternenhimmel** (Nr. 41) - Feste Sterne funkeln leise, jeder mit eigener Helligkeit und Farbe, ab und zu zieht eine Sternschnuppe mit Schweif vorbei. Mit Weißkanal leuchten die Sterne in Weiß, auf RGBCCT warm und kalt gemischt
 
 ### 2D: nur für Matrix
 

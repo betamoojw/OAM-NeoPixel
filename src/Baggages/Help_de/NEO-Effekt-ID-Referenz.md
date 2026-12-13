@@ -42,3 +42,8 @@ Format pro Zeile: ID - DE - EN
 - 34 - Feuerwerk - Fireworks
 - 35 - Pacifica - Pacifica
 - 36 - Hüpfende Bälle - Bouncing Balls
+- 37 - Glühwürmchen - Fireflies
+- 38 - Sonnenaufgang - Sunrise
+- 39 - Lavalampe - Lava Lamp
+- 40 - Schneefall - Snowfall
+- 41 - Sternenhimmel - Starry Sky

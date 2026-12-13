@@ -23,7 +23,7 @@
  * This function is synchronized with the Effect Type enumeration in
  * NeoPixel.share.xml and the registration order in EffectPool.cpp
  * 
- * @param effectType Effect type ID from ETS (0-36)
+ * @param effectType Effect type ID from ETS (0-41)
  * @return Pointer to Effect instance, or Solid effect for unknown types
  */
 inline Effect* getEffectFromType(uint8_t effectType)
@@ -139,6 +139,21 @@ inline Effect* getEffectFromType(uint8_t effectType)
 #if !defined(NEOPIXEL_DISABLE_BOUNCINGBALLS) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
         case PT_NEOEffectType::BouncingBalls: return EffectPool::getBouncingBalls(); // Bouncing Balls (DE: Hüpfende Bälle)
 #endif
+#if !defined(NEOPIXEL_DISABLE_FIREFLIES) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+        case PT_NEOEffectType::Fireflies: return EffectPool::getFireflies(); // Fireflies (DE: Glühwürmchen)
+#endif
+#if !defined(NEOPIXEL_DISABLE_SUNRISE) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+        case PT_NEOEffectType::Sunrise: return EffectPool::getSunrise(); // Sunrise (DE: Sonnenaufgang)
+#endif
+#if !defined(NEOPIXEL_DISABLE_LAVALAMP) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+        case PT_NEOEffectType::LavaLamp: return EffectPool::getLavaLamp(); // Lava Lamp (DE: Lavalampe)
+#endif
+#if !defined(NEOPIXEL_DISABLE_SNOWFALL) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+        case PT_NEOEffectType::Snowfall: return EffectPool::getSnowfall(); // Snowfall (DE: Schneefall)
+#endif
+#if !defined(NEOPIXEL_DISABLE_STARRYSKY) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+        case PT_NEOEffectType::StarrySky: return EffectPool::getStarrySky(); // Starry Sky (DE: Sternenhimmel)
+#endif
         default: return EffectPool::getSolid(); // Fallback to Solid
     }
 }
@@ -150,7 +165,7 @@ inline Effect* getEffectFromType(uint8_t effectType)
  * Used for power-off snapshots to save the currently active effect type ID.
  * 
  * @param effect Pointer to Effect instance
- * @return Effect type ID (0-36), or 0 (Solid) if effect is nullptr or unknown
+ * @return Effect type ID (0-41), or 0 (Solid) if effect is nullptr or unknown
  */
 inline uint8_t getTypeFromEffect(Effect* effect)
 {
@@ -264,6 +279,21 @@ inline uint8_t getTypeFromEffect(Effect* effect)
 #endif
 #if !defined(NEOPIXEL_DISABLE_BOUNCINGBALLS) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
     if (effect == EffectPool::getBouncingBalls()) return static_cast<uint8_t>(PT_NEOEffectType::BouncingBalls); // Bouncing Balls (DE: Hüpfende Bälle)
+#endif
+#if !defined(NEOPIXEL_DISABLE_FIREFLIES) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+    if (effect == EffectPool::getFireflies()) return static_cast<uint8_t>(PT_NEOEffectType::Fireflies); // Fireflies (DE: Glühwürmchen)
+#endif
+#if !defined(NEOPIXEL_DISABLE_SUNRISE) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+    if (effect == EffectPool::getSunrise()) return static_cast<uint8_t>(PT_NEOEffectType::Sunrise); // Sunrise (DE: Sonnenaufgang)
+#endif
+#if !defined(NEOPIXEL_DISABLE_LAVALAMP) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+    if (effect == EffectPool::getLavaLamp()) return static_cast<uint8_t>(PT_NEOEffectType::LavaLamp); // Lava Lamp (DE: Lavalampe)
+#endif
+#if !defined(NEOPIXEL_DISABLE_SNOWFALL) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+    if (effect == EffectPool::getSnowfall()) return static_cast<uint8_t>(PT_NEOEffectType::Snowfall); // Snowfall (DE: Schneefall)
+#endif
+#if !defined(NEOPIXEL_DISABLE_STARRYSKY) && !defined(NEOPIXEL_MINIMAL_EFFECTS)
+    if (effect == EffectPool::getStarrySky()) return static_cast<uint8_t>(PT_NEOEffectType::StarrySky); // Starry Sky (DE: Sternenhimmel)
 #endif
 
     return 0; // Unknown effect -> fallback to Solid

@@ -164,3 +164,26 @@
 36	BouncingBallsEffect	2	BallSize	number:1..16
 36	BouncingBallsEffect	3	ColorMode	enum:0=Bunt;1=Primärfarbe;2=Farbe je Wurf
 36	BouncingBallsEffect	4	ReverseDirection	bool
+37	FirefliesEffect	0	Speed	number:1..255
+37	FirefliesEffect	1	Count	number:1..64
+37	FirefliesEffect	2	GlowSize	number:1..8
+37	FirefliesEffect	3	ColorMode	enum:0=Gelbgrün;1=Primärfarbe;2=Warmweiß;3=Bunt
+38	SunriseEffect	0	Duration	number:1..120
+38	SunriseEffect	1	Mode	enum:0=Sonnenaufgang;1=Sonnenuntergang;2=Endlos
+38	SunriseEffect	2	ShowSun	bool
+38	SunriseEffect	3	ReverseDirection	bool
+39	LavaLampEffect	0	Speed	number:1..255
+39	LavaLampEffect	1	BlobCount	number:1..6
+39	LavaLampEffect	2	BlobSize	number:1..255
+39	LavaLampEffect	3	ColorMode	enum:0=Lava;1=Primärfarbe;2=Ozean;3=Bunt
+40	SnowfallEffect	0	Speed	number:1..255
+40	SnowfallEffect	1	Density	number:1..32
+40	SnowfallEffect	2	ColorMode	enum:0=Weiß;1=Eisblau;2=Primärfarbe
+40	SnowfallEffect	3	SnowCover	bool
+40	SnowfallEffect	4	Background	number:0..255
+40	SnowfallEffect	5	ReverseDirection	bool
+41	StarrySkyEffect	0	Speed	number:1..255
+41	StarrySkyEffect	1	Density	number:1..30
+41	StarrySkyEffect	2	ShootingStars	number:0..20
+41	StarrySkyEffect	3	ColorMode	enum:0=Natürlich;1=Primärfarbe;2=Bunt
+41	StarrySkyEffect	4	Background	number:0..255

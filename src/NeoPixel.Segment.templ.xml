@@ -84,7 +84,7 @@
                 <!-- BEGIN AUTO-GENERATED: Effect Parameters Union -->
                 <!-- DO NOT REMOVE THIS MARKER - Used by Build-EffectParameters.ps1 -->
                 <!-- IDs: UP-21%CC%EEPP (EE = effect number, PP = parameter index), Start Offset: 30 (FIXED - do not change!) -->
-                <!-- Generated: Offset 30-567 -->
+                <!-- Generated: Offset 30-590 -->
 
                 <!-- Wipe Effect (ID 1) Parameters -->
                 <Parameter Id="%AID%_UP-21%CC%0100" Offset="30" BitOffset="0" Name="NEO%C%WipeSpeed" ParameterType="%AID%_PT-WipeSpeed" Text="Geschwindigkeit (Wipe)" Value="25"/>
@@ -318,6 +318,39 @@
                 <Parameter Id="%AID%_UP-21%CC%3602" Offset="565" BitOffset="0" Name="NEO%C%HuepfendeBaelleBallSize" ParameterType="%AID%_PT-HuepfendeBaelleBallSize" Text="Ballgröße (LEDs) (Hüpfende Bälle)" Value="3"/>
                 <Parameter Id="%AID%_UP-21%CC%3603" Offset="566" BitOffset="0" Name="NEO%C%HuepfendeBaelleColorMode" ParameterType="%AID%_PT-HuepfendeBaelleColorMode" Text="Farbmodus (Hüpfende Bälle)" Value="0"/>
                 <Parameter Id="%AID%_UP-21%CC%3604" Offset="567" BitOffset="7" Name="NEO%C%HuepfendeBaelleReverseDirection" ParameterType="%AID%_PT-HuepfendeBaelleReverseDirection" Text="Richtung umkehren (Hüpfende Bälle)" Value="0"/>
+
+                <!-- Glühwürmchen Effect (ID 37) Parameters -->
+                <Parameter Id="%AID%_UP-21%CC%3700" Offset="568" BitOffset="0" Name="NEO%C%GluehwuermchenSpeed" ParameterType="%AID%_PT-GluehwuermchenSpeed" Text="Geschwindigkeit (Glühwürmchen)" Value="128"/>
+                <Parameter Id="%AID%_UP-21%CC%3701" Offset="569" BitOffset="0" Name="NEO%C%GluehwuermchenCount" ParameterType="%AID%_PT-GluehwuermchenCount" Text="Anzahl (Glühwürmchen)" Value="32"/>
+                <Parameter Id="%AID%_UP-21%CC%3702" Offset="570" BitOffset="0" Name="NEO%C%GluehwuermchenGlowSize" ParameterType="%AID%_PT-GluehwuermchenGlowSize" Text="Leuchtgröße (Glühwürmchen)" Value="3"/>
+                <Parameter Id="%AID%_UP-21%CC%3703" Offset="571" BitOffset="0" Name="NEO%C%GluehwuermchenColorMode" ParameterType="%AID%_PT-GluehwuermchenColorMode" Text="Farbmodus (Glühwürmchen)" Value="0"/>
+
+                <!-- Sonnenaufgang Effect (ID 38) Parameters -->
+                <Parameter Id="%AID%_UP-21%CC%3800" Offset="572" BitOffset="0" Name="NEO%C%SonnenaufgangDuration" ParameterType="%AID%_PT-SonnenaufgangDuration" Text="Dauer (Minuten) (Sonnenaufgang)" Value="15"/>
+                <Parameter Id="%AID%_UP-21%CC%3801" Offset="573" BitOffset="0" Name="NEO%C%SonnenaufgangMode" ParameterType="%AID%_PT-SonnenaufgangMode" Text="Ablauf (Sonnenaufgang)" Value="0"/>
+                <Parameter Id="%AID%_UP-21%CC%3802" Offset="574" BitOffset="7" Name="NEO%C%SonnenaufgangShowSun" ParameterType="%AID%_PT-SonnenaufgangShowSun" Text="Sonne zeigen (Sonnenaufgang)" Value="1"/>
+                <Parameter Id="%AID%_UP-21%CC%3803" Offset="575" BitOffset="7" Name="NEO%C%SonnenaufgangReverseDirection" ParameterType="%AID%_PT-SonnenaufgangReverseDirection" Text="Richtung umkehren (Sonnenaufgang)" Value="0"/>
+
+                <!-- Lavalampe Effect (ID 39) Parameters -->
+                <Parameter Id="%AID%_UP-21%CC%3900" Offset="576" BitOffset="0" Name="NEO%C%LavalampeSpeed" ParameterType="%AID%_PT-LavalampeSpeed" Text="Geschwindigkeit (Lavalampe)" Value="128"/>
+                <Parameter Id="%AID%_UP-21%CC%3901" Offset="577" BitOffset="0" Name="NEO%C%LavalampeBlobCount" ParameterType="%AID%_PT-LavalampeBlobCount" Text="Blasen je Spalte (Lavalampe)" Value="3"/>
+                <Parameter Id="%AID%_UP-21%CC%3902" Offset="578" BitOffset="0" Name="NEO%C%LavalampeBlobSize" ParameterType="%AID%_PT-LavalampeBlobSize" Text="Blasengröße (Lavalampe)" Value="128"/>
+                <Parameter Id="%AID%_UP-21%CC%3903" Offset="579" BitOffset="0" Name="NEO%C%LavalampeColorMode" ParameterType="%AID%_PT-LavalampeColorMode" Text="Farbmodus (Lavalampe)" Value="0"/>
+
+                <!-- Schneefall Effect (ID 40) Parameters -->
+                <Parameter Id="%AID%_UP-21%CC%4000" Offset="580" BitOffset="0" Name="NEO%C%SchneefallSpeed" ParameterType="%AID%_PT-SchneefallSpeed" Text="Geschwindigkeit (Schneefall)" Value="128"/>
+                <Parameter Id="%AID%_UP-21%CC%4001" Offset="581" BitOffset="0" Name="NEO%C%SchneefallDensity" ParameterType="%AID%_PT-SchneefallDensity" Text="Dichte (Schneefall)" Value="8"/>
+                <Parameter Id="%AID%_UP-21%CC%4002" Offset="582" BitOffset="0" Name="NEO%C%SchneefallColorMode" ParameterType="%AID%_PT-SchneefallColorMode" Text="Farbmodus (Schneefall)" Value="0"/>
+                <Parameter Id="%AID%_UP-21%CC%4003" Offset="583" BitOffset="7" Name="NEO%C%SchneefallSnowCover" ParameterType="%AID%_PT-SchneefallSnowCover" Text="Schneedecke (Schneefall)" Value="1"/>
+                <Parameter Id="%AID%_UP-21%CC%4004" Offset="584" BitOffset="0" Name="NEO%C%SchneefallBackground" ParameterType="%AID%_PT-SchneefallBackground" Text="Nachthimmel (Schneefall)" Value="0"/>
+                <Parameter Id="%AID%_UP-21%CC%4005" Offset="585" BitOffset="7" Name="NEO%C%SchneefallReverseDirection" ParameterType="%AID%_PT-SchneefallReverseDirection" Text="Richtung umkehren (Schneefall)" Value="0"/>
+
+                <!-- Sternenhimmel Effect (ID 41) Parameters -->
+                <Parameter Id="%AID%_UP-21%CC%4100" Offset="586" BitOffset="0" Name="NEO%C%SternenhimmelSpeed" ParameterType="%AID%_PT-SternenhimmelSpeed" Text="Geschwindigkeit (Sternenhimmel)" Value="128"/>
+                <Parameter Id="%AID%_UP-21%CC%4101" Offset="587" BitOffset="0" Name="NEO%C%SternenhimmelDensity" ParameterType="%AID%_PT-SternenhimmelDensity" Text="Sterndichte (Sternenhimmel)" Value="6"/>
+                <Parameter Id="%AID%_UP-21%CC%4102" Offset="588" BitOffset="0" Name="NEO%C%SternenhimmelShootingStars" ParameterType="%AID%_PT-SternenhimmelShootingStars" Text="Sternschnuppen pro Minute (Sternenhimmel)" Value="3"/>
+                <Parameter Id="%AID%_UP-21%CC%4103" Offset="589" BitOffset="0" Name="NEO%C%SternenhimmelColorMode" ParameterType="%AID%_PT-SternenhimmelColorMode" Text="Farbmodus (Sternenhimmel)" Value="0"/>
+                <Parameter Id="%AID%_UP-21%CC%4104" Offset="590" BitOffset="0" Name="NEO%C%SternenhimmelBackground" ParameterType="%AID%_PT-SternenhimmelBackground" Text="Nachthimmel (Sternenhimmel)" Value="0"/>
                 <!-- END AUTO-GENERATED: Effect Parameters Union -->
 
                  <!-- ═══════════════════════════════════════════════════════════════════════════════════
@@ -584,6 +617,34 @@
               <ParameterRef Id="%AID%_UP-21%CC%3602_R-21%CC%360201" RefId="%AID%_UP-21%CC%3602" Value="3" />
               <ParameterRef Id="%AID%_UP-21%CC%3603_R-21%CC%360301" RefId="%AID%_UP-21%CC%3603" Value="0" />
               <ParameterRef Id="%AID%_UP-21%CC%3604_R-21%CC%360401" RefId="%AID%_UP-21%CC%3604" Value="0" />
+              <!-- Glühwürmchen Effect ParameterRefs -->
+              <ParameterRef Id="%AID%_UP-21%CC%3700_R-21%CC%370001" RefId="%AID%_UP-21%CC%3700" Value="128" />
+              <ParameterRef Id="%AID%_UP-21%CC%3701_R-21%CC%370101" RefId="%AID%_UP-21%CC%3701" Value="32" />
+              <ParameterRef Id="%AID%_UP-21%CC%3702_R-21%CC%370201" RefId="%AID%_UP-21%CC%3702" Value="3" />
+              <ParameterRef Id="%AID%_UP-21%CC%3703_R-21%CC%370301" RefId="%AID%_UP-21%CC%3703" Value="0" />
+              <!-- Sonnenaufgang Effect ParameterRefs -->
+              <ParameterRef Id="%AID%_UP-21%CC%3800_R-21%CC%380001" RefId="%AID%_UP-21%CC%3800" Value="15" />
+              <ParameterRef Id="%AID%_UP-21%CC%3801_R-21%CC%380101" RefId="%AID%_UP-21%CC%3801" Value="0" />
+              <ParameterRef Id="%AID%_UP-21%CC%3802_R-21%CC%380201" RefId="%AID%_UP-21%CC%3802" Value="1" />
+              <ParameterRef Id="%AID%_UP-21%CC%3803_R-21%CC%380301" RefId="%AID%_UP-21%CC%3803" Value="0" />
+              <!-- Lavalampe Effect ParameterRefs -->
+              <ParameterRef Id="%AID%_UP-21%CC%3900_R-21%CC%390001" RefId="%AID%_UP-21%CC%3900" Value="128" />
+              <ParameterRef Id="%AID%_UP-21%CC%3901_R-21%CC%390101" RefId="%AID%_UP-21%CC%3901" Value="3" />
+              <ParameterRef Id="%AID%_UP-21%CC%3902_R-21%CC%390201" RefId="%AID%_UP-21%CC%3902" Value="128" />
+              <ParameterRef Id="%AID%_UP-21%CC%3903_R-21%CC%390301" RefId="%AID%_UP-21%CC%3903" Value="0" />
+              <!-- Schneefall Effect ParameterRefs -->
+              <ParameterRef Id="%AID%_UP-21%CC%4000_R-21%CC%400001" RefId="%AID%_UP-21%CC%4000" Value="128" />
+              <ParameterRef Id="%AID%_UP-21%CC%4001_R-21%CC%400101" RefId="%AID%_UP-21%CC%4001" Value="8" />
+              <ParameterRef Id="%AID%_UP-21%CC%4002_R-21%CC%400201" RefId="%AID%_UP-21%CC%4002" Value="0" />
+              <ParameterRef Id="%AID%_UP-21%CC%4003_R-21%CC%400301" RefId="%AID%_UP-21%CC%4003" Value="1" />
+              <ParameterRef Id="%AID%_UP-21%CC%4004_R-21%CC%400401" RefId="%AID%_UP-21%CC%4004" Value="0" />
+              <ParameterRef Id="%AID%_UP-21%CC%4005_R-21%CC%400501" RefId="%AID%_UP-21%CC%4005" Value="0" />
+              <!-- Sternenhimmel Effect ParameterRefs -->
+              <ParameterRef Id="%AID%_UP-21%CC%4100_R-21%CC%410001" RefId="%AID%_UP-21%CC%4100" Value="128" />
+              <ParameterRef Id="%AID%_UP-21%CC%4101_R-21%CC%410101" RefId="%AID%_UP-21%CC%4101" Value="6" />
+              <ParameterRef Id="%AID%_UP-21%CC%4102_R-21%CC%410201" RefId="%AID%_UP-21%CC%4102" Value="3" />
+              <ParameterRef Id="%AID%_UP-21%CC%4103_R-21%CC%410301" RefId="%AID%_UP-21%CC%4103" Value="0" />
+              <ParameterRef Id="%AID%_UP-21%CC%4104_R-21%CC%410401" RefId="%AID%_UP-21%CC%4104" Value="0" />
               <!-- END AUTO-GENERATED: Effect ParameterRefs -->
 
               <!-- Scene Count ParameterRef -->
@@ -1267,6 +1328,49 @@
                         <ParameterRefRef RefId="%AID%_UP-21%CC%3602_R-21%CC%360201" IndentLevel="2" HelpContext="NEO-BallSize-Huepfende-Baelle"/>
                         <ParameterRefRef RefId="%AID%_UP-21%CC%3603_R-21%CC%360301" IndentLevel="2" HelpContext="NEO-ColorMode-Huepfende-Baelle"/>
                         <ParameterRefRef RefId="%AID%_UP-21%CC%3604_R-21%CC%360401" IndentLevel="2" HelpContext="NEO-ReverseDirection-Huepfende-Baelle"/>
+                      </when>
+                      <when test="37">
+                        <!-- Glühwürmchen Effect Parameters -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3700_R-21%CC%370001" IndentLevel="2" HelpContext="NEO-Speed-Gluehwuermchen"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3701_R-21%CC%370101" IndentLevel="2" HelpContext="NEO-Count-Gluehwuermchen"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3702_R-21%CC%370201" IndentLevel="2" HelpContext="NEO-GlowSize-Gluehwuermchen"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3703_R-21%CC%370301" IndentLevel="2" HelpContext="NEO-ColorMode-Gluehwuermchen"/>
+                      </when>
+                      <when test="38">
+                        <!-- Sonnenaufgang Effect Parameters -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3800_R-21%CC%380001" IndentLevel="2" HelpContext="NEO-Duration-Sonnenaufgang"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3801_R-21%CC%380101" IndentLevel="2" HelpContext="NEO-Mode-Sonnenaufgang"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3802_R-21%CC%380201" IndentLevel="2" HelpContext="NEO-ShowSun-Sonnenaufgang"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3803_R-21%CC%380301" IndentLevel="2" HelpContext="NEO-ReverseDirection-Sonnenaufgang"/>
+                      </when>
+                      <when test="39">
+                        <!-- Lavalampe Effect Parameters -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3900_R-21%CC%390001" IndentLevel="2" HelpContext="NEO-Speed-Lavalampe"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3901_R-21%CC%390101" IndentLevel="2" HelpContext="NEO-BlobCount-Lavalampe"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3902_R-21%CC%390201" IndentLevel="2" HelpContext="NEO-BlobSize-Lavalampe"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%3903_R-21%CC%390301" IndentLevel="2" HelpContext="NEO-ColorMode-Lavalampe"/>
+                      </when>
+                      <when test="40">
+                        <!-- Schneefall Effect Parameters -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4000_R-21%CC%400001" IndentLevel="2" HelpContext="NEO-Speed-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4001_R-21%CC%400101" IndentLevel="2" HelpContext="NEO-Density-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4002_R-21%CC%400201" IndentLevel="2" HelpContext="NEO-ColorMode-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4003_R-21%CC%400301" IndentLevel="2" HelpContext="NEO-SnowCover-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4004_R-21%CC%400401" IndentLevel="2" HelpContext="NEO-Background-Schneefall"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4005_R-21%CC%400501" IndentLevel="2" HelpContext="NEO-ReverseDirection-Schneefall"/>
+                      </when>
+                      <when test="41">
+                        <!-- Sternenhimmel Effect Parameters -->
+                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Effekt-spezifische Parameter" UIHint="Headline"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4100_R-21%CC%410001" IndentLevel="2" HelpContext="NEO-Speed-Sternenhimmel"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4101_R-21%CC%410101" IndentLevel="2" HelpContext="NEO-Density-Sternenhimmel"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4102_R-21%CC%410201" IndentLevel="2" HelpContext="NEO-ShootingStars-Sternenhimmel"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4103_R-21%CC%410301" IndentLevel="2" HelpContext="NEO-ColorMode-Sternenhimmel"/>
+                        <ParameterRefRef RefId="%AID%_UP-21%CC%4104_R-21%CC%410401" IndentLevel="2" HelpContext="NEO-Background-Sternenhimmel"/>
                       </when>
                     </choose>
                     <!-- END AUTO-GENERATED: Effect Dynamic UI -->

@@ -183,6 +183,11 @@
                 <Enumeration Text="1D/2D · Feuerwerk" Value="34" Id="%ENID%" op:headerName="Fireworks"/> <!-- EN: Fireworks -->
                 <Enumeration Text="1D/2D · Pacifica" Value="35" Id="%ENID%" op:headerName="Pacifica"/>
                 <Enumeration Text="1D/2D · Hüpfende Bälle" Value="36" Id="%ENID%" op:headerName="BouncingBalls"/> <!-- EN: Bouncing Balls -->
+                <Enumeration Text="1D/2D · Glühwürmchen" Value="37" Id="%ENID%" op:headerName="Fireflies"/> <!-- EN: Fireflies -->
+                <Enumeration Text="1D/2D · Sonnenaufgang" Value="38" Id="%ENID%" op:headerName="Sunrise"/> <!-- EN: Sunrise -->
+                <Enumeration Text="1D/2D · Lavalampe" Value="39" Id="%ENID%" op:headerName="LavaLamp"/> <!-- EN: Lava Lamp -->
+                <Enumeration Text="1D/2D · Schneefall" Value="40" Id="%ENID%" op:headerName="Snowfall"/> <!-- EN: Snowfall -->
+                <Enumeration Text="1D/2D · Sternenhimmel" Value="41" Id="%ENID%" op:headerName="StarrySky"/> <!-- EN: Starry Sky -->
                 <Enumeration Text="2D · Laufschrift" Value="19" Id="%ENID%" op:headerName="ScrollText"/> <!-- EN: Scroll Text -->
                 <Enumeration Text="2D · Uhr" Value="20" Id="%ENID%" op:headerName="Clock2D"/> <!-- EN: Clock 2D -->
                 <Enumeration Text="2D · Snake" Value="21" Id="%ENID%" op:headerName="Snake2D"/>
@@ -229,6 +234,11 @@
                 <Enumeration Text="1D/2D · Feuerwerk" Value="34" Id="%AID%_PT-NEOSceneEffectType_EN-34"/>
                 <Enumeration Text="1D/2D · Pacifica" Value="35" Id="%AID%_PT-NEOSceneEffectType_EN-35"/>
                 <Enumeration Text="1D/2D · Hüpfende Bälle" Value="36" Id="%AID%_PT-NEOSceneEffectType_EN-36"/>
+                <Enumeration Text="1D/2D · Glühwürmchen" Value="37" Id="%AID%_PT-NEOSceneEffectType_EN-37"/>
+                <Enumeration Text="1D/2D · Sonnenaufgang" Value="38" Id="%AID%_PT-NEOSceneEffectType_EN-38"/>
+                <Enumeration Text="1D/2D · Lavalampe" Value="39" Id="%AID%_PT-NEOSceneEffectType_EN-39"/>
+                <Enumeration Text="1D/2D · Schneefall" Value="40" Id="%AID%_PT-NEOSceneEffectType_EN-40"/>
+                <Enumeration Text="1D/2D · Sternenhimmel" Value="41" Id="%AID%_PT-NEOSceneEffectType_EN-41"/>
                 <Enumeration Text="2D · Laufschrift" Value="19" Id="%AID%_PT-NEOSceneEffectType_EN-19"/>
                 <Enumeration Text="2D · Uhr" Value="20" Id="%AID%_PT-NEOSceneEffectType_EN-20"/>
                 <Enumeration Text="2D · Snake" Value="21" Id="%AID%_PT-NEOSceneEffectType_EN-21"/>
@@ -1018,6 +1028,25 @@
                 </TypeRestriction>
               </ParameterType>
 
+              <!-- Glühwürmchen Effect Parameters -->
+              <ParameterType Id="%AID%_PT-GluehwuermchenSpeed" Name="Speed (Glühwürmchen)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-GluehwuermchenCount" Name="Count (Glühwürmchen)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="64"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-GluehwuermchenGlowSize" Name="GlowSize (Glühwürmchen)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="8"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-GluehwuermchenColorMode" Name="ColorMode (Glühwürmchen)">
+                <TypeRestriction Base="Value" SizeInBit="8">
+                  <Enumeration Text="Gelbgrün" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Primärfarbe" Value="1" Id="%ENID%"/>
+                  <Enumeration Text="Warmweiß" Value="2" Id="%ENID%"/>
+                  <Enumeration Text="Bunt" Value="3" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+
               <!-- Feuerwerk Effect Parameters -->
               <ParameterType Id="%AID%_PT-FeuerwerkSpeed" Name="Speed (Feuerwerk)">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
@@ -1087,6 +1116,25 @@
               </ParameterType>
               <ParameterType Id="%AID%_PT-JuggleHueOffset" Name="HueOffset (Juggle)">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="0" maxInclusive="255"/>
+              </ParameterType>
+
+              <!-- Lavalampe Effect Parameters -->
+              <ParameterType Id="%AID%_PT-LavalampeSpeed" Name="Speed (Lavalampe)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-LavalampeBlobCount" Name="BlobCount (Lavalampe)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="6"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-LavalampeBlobSize" Name="BlobSize (Lavalampe)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-LavalampeColorMode" Name="ColorMode (Lavalampe)">
+                <TypeRestriction Base="Value" SizeInBit="8">
+                  <Enumeration Text="Lava" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Primärfarbe" Value="1" Id="%ENID%"/>
+                  <Enumeration Text="Ozean" Value="2" Id="%ENID%"/>
+                  <Enumeration Text="Bunt" Value="3" Id="%ENID%"/>
+                </TypeRestriction>
               </ParameterType>
 
               <!-- Blitz Effect Parameters -->
@@ -1307,6 +1355,36 @@
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="0" maxInclusive="255"/>
               </ParameterType>
 
+              <!-- Schneefall Effect Parameters -->
+              <ParameterType Id="%AID%_PT-SchneefallSpeed" Name="Speed (Schneefall)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SchneefallDensity" Name="Density (Schneefall)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="32"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SchneefallColorMode" Name="ColorMode (Schneefall)">
+                <TypeRestriction Base="Value" SizeInBit="8">
+                  <Enumeration Text="Weiß" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Eisblau" Value="1" Id="%ENID%"/>
+                  <Enumeration Text="Primärfarbe" Value="2" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SchneefallSnowCover" Name="SnowCover (Schneefall)">
+                <TypeRestriction Base="Value" SizeInBit="1">
+                  <Enumeration Text="Aus" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Ein" Value="1" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SchneefallBackground" Name="Background (Schneefall)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="0" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SchneefallReverseDirection" Name="ReverseDirection (Schneefall)">
+                <TypeRestriction Base="Value" SizeInBit="1">
+                  <Enumeration Text="Aus" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Ein" Value="1" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+
               <!-- Sparkle Effect Parameters -->
               <ParameterType Id="%AID%_PT-SparkleSpeed" Name="Speed (Sparkle)">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
@@ -1361,6 +1439,27 @@
                 </TypeRestriction>
               </ParameterType>
 
+              <!-- Sternenhimmel Effect Parameters -->
+              <ParameterType Id="%AID%_PT-SternenhimmelSpeed" Name="Speed (Sternenhimmel)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SternenhimmelDensity" Name="Density (Sternenhimmel)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="30"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SternenhimmelShootingStars" Name="ShootingStars (Sternenhimmel)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="0" maxInclusive="20"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SternenhimmelColorMode" Name="ColorMode (Sternenhimmel)">
+                <TypeRestriction Base="Value" SizeInBit="8">
+                  <Enumeration Text="Natürlich" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Primärfarbe" Value="1" Id="%ENID%"/>
+                  <Enumeration Text="Bunt" Value="2" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SternenhimmelBackground" Name="Background (Sternenhimmel)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="0" maxInclusive="255"/>
+              </ParameterType>
+
               <!-- Strobe Effect Parameters -->
               <ParameterType Id="%AID%_PT-StrobeSpeed" Name="Speed (Strobe)">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255"/>
@@ -1378,6 +1477,30 @@
                 </TypeRestriction>
               </ParameterType>
               <ParameterType Id="%AID%_PT-StrobeRainbowStrobe" Name="RainbowStrobe (Strobe)">
+                <TypeRestriction Base="Value" SizeInBit="1">
+                  <Enumeration Text="Aus" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Ein" Value="1" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+
+              <!-- Sonnenaufgang Effect Parameters -->
+              <ParameterType Id="%AID%_PT-SonnenaufgangDuration" Name="Duration (Sonnenaufgang)">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="120"/>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SonnenaufgangMode" Name="Mode (Sonnenaufgang)">
+                <TypeRestriction Base="Value" SizeInBit="8">
+                  <Enumeration Text="Sonnenaufgang" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Sonnenuntergang" Value="1" Id="%ENID%"/>
+                  <Enumeration Text="Endlos" Value="2" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SonnenaufgangShowSun" Name="ShowSun (Sonnenaufgang)">
+                <TypeRestriction Base="Value" SizeInBit="1">
+                  <Enumeration Text="Aus" Value="0" Id="%ENID%"/>
+                  <Enumeration Text="Ein" Value="1" Id="%ENID%"/>
+                </TypeRestriction>
+              </ParameterType>
+              <ParameterType Id="%AID%_PT-SonnenaufgangReverseDirection" Name="ReverseDirection (Sonnenaufgang)">
                 <TypeRestriction Base="Value" SizeInBit="1">
                   <Enumeration Text="Aus" Value="0" Id="%ENID%"/>
                   <Enumeration Text="Ein" Value="1" Id="%ENID%"/>
