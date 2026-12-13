@@ -76,6 +76,6 @@ Ein Effektmanager wird einem **virtuellen Segment** zugewiesen. Das Segment legt
 
 ## Hinweis zur Effektkette
 
-Auf einem **Master** der Effektkette läuft der Effektmanager über das ganze Band: der Master sendet den aktiven Cue, und jeder Slave zeigt seinen eigenen Cue mit derselben Effektmanager- und Cue-Nummer (ohne diesen Cue: Effekt und Farbe des Masters). Die Effektmanager deshalb auf allen Geräten der Kette gleich einstellen. Überblendung und Pause laufen nur auf dem Master.
+Auf einem **Master** der Effektkette läuft der Effektmanager über das ganze Band: der Master sendet den aktiven Cue, und jeder Slave zeigt seinen eigenen Cue mit derselben Effektmanager- und Cue-Nummer (ohne diesen Cue: Effekt und Farbe des Masters). Die Effektmanager deshalb auf allen Geräten der Kette gleich einstellen. Die Überblendung läuft nur auf dem Master; eine Pause hält auch die Slaves an.
 
 Auf einem **Slave** pausiert ein eigener Effektmanager die Effektkette: er läuft nur auf den LEDs dieses Geräts, die Telegramme des Masters werden ignoriert (laufend oder pausiert). Nach dem Stop des Effektmanagers wird die Effektkette wieder aufgenommen.
