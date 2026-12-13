@@ -5126,16 +5126,9 @@ NeoPixelBusModule::SegmentConfig NeoPixelBusModule::createSegmentConfig(uint8_t 
     config.virtualOffset = 0;
 #endif
 
+    // Set from the segment once its band is applied (Segment::isDistributed2D)
     config.distributedMatrixWidth = 0;
     config.distributedMatrixHeight = 0;
-    if (config.matrixWidth > 1 && config.matrixHeight > 1 &&
-        config.virtualTotalLength > 0 &&
-        config.virtualTotalLength > ((uint32_t)config.matrixWidth * config.matrixHeight) &&
-        (config.virtualTotalLength % config.matrixHeight) == 0)
-    {
-        config.distributedMatrixWidth = config.virtualTotalLength / config.matrixHeight;
-        config.distributedMatrixHeight = config.matrixHeight;
-    }
 
     logDebugP("Segment %d: Read ETS params - Start=%d, End=%d, Offset=%d, Group=%d, Spacing=%d (ETS Start=%d, End=%d)",
               segmentIndex, config.startLed, config.endLed, config.offset, config.grouping, config.spacing,
@@ -5297,6 +5290,11 @@ void NeoPixelBusModule::applySegmentConfiguration()
             logInfoP("Segment %zu: Effektkette mode=%d totalLen=%d offset=%d",
                      i, config.syncMode, config.virtualTotalLength, config.virtualOffset);
 
+            if (config.segment->is2D() && config.segment->isDistributed2D())
+            {
+                config.distributedMatrixWidth = config.segment->getRenderWidth();
+                config.distributedMatrixHeight = config.segment->getRenderHeight();
+            }
             if (config.distributedMatrixWidth > 0)
             {
                 logInfoP("Segment %zu: Distributed2D global=%dx%d local=%dx%d",
