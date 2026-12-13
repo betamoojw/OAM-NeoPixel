@@ -159,6 +159,7 @@ Jedes Rezept: **Ziel → KO(s) → Verknüpfung → Ergebnis.**
 
 ### R17 · Mehrere Geräte synchron (Effektkette)
 - Effektkette im Segment aktivieren; die **Effektkette Sync**-KOs der Geräte über eine GA verbinden → ein Effekt läuft über mehrere Geräte/Streifen.
+- Für ein gemeinsames Bild auf allen Geräten denselben Segment-Effekt mit denselben Einstellungen (z. B. Dichte, Dauer und Ablauf beim Sonnenaufgang) setzen: die Kette überträgt Ein/Aus, Effekt, Farben, Geschwindigkeit, Helligkeit, Effektmanager und Effektzeit, nicht diese Einstellungen; ein anderer als der Segment-Effekt läuft mit seinen Vorgaben.
 
 ### R18 · Netzteil/Lüfter schalten (Relais)
 - Relais-KO (1.1) mit der Last verknüpfen; in ETS Ein-/Aus-Verzögerung und Mindest-Aus-Zeit setzen.
