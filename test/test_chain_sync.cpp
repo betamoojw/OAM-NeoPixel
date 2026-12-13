@@ -18,6 +18,12 @@ Effect* EffectPool::getEffectOrSolid(uint8_t index)
     return index == 0 ? &solidA : &solidB;
 }
 
+// Segment::update() falls back to Solid for an effect without 1D support
+Effect* EffectPool::getSolid()
+{
+    return EffectPool::getEffectOrSolid(0);
+}
+
 static void setupEms(EffektManagerData* data)
 {
     for (uint8_t i = 0; i < EM_COUNT; ++i) data[i] = EffektManagerData{};
@@ -242,7 +248,10 @@ static void testReadPayload()
     // 10 bytes: byte 9 taken, 10-11 padded
     CHECK(readPayload(ko, 10, out));
     CHECK(out[kEmByte] == 0xA9 && out[kCueByte] == 0 && out[kCueBriByte] == 0);
-    // Full 14-byte KO: the first 12 bytes, nothing past the buffer
+    // 12 bytes of a master without the effect time: bytes 12-13 are 0
+    CHECK(readPayload(ko, 12, out));
+    CHECK(out[11] == 0xAB && out[kTimeByte] == 0 && out[kTimeByte + 1] == 0);
+    // Full 14-byte KO: all bytes, nothing past the buffer
     CHECK(readPayload(ko, 14, out));
     for (uint8_t i = 0; i < kPayloadLen; ++i) CHECK(out[i] == 0xA0 + i);
     CHECK(readPayload(ko, 255, out)); // length beyond the KO is clamped to the buffer
@@ -477,6 +486,296 @@ static void testMasterCommandChanged()
     e2[kEmByte] = 0;
     CHECK(masterCommandChanged(e1, e2)); // EM ends
     CHECK(masterCommandChanged(a, e1));  // EM starts
+    // The effect time (flags bits 1-2, bytes 12-13) is no command
+    memcpy(b, a, sizeof(a));
+    writeEffectTime(123456, false, b);
+    CHECK(!masterCommandChanged(a, b));
+}
+
+// Effect time in the telegram: master words, slave follow; expected values worked out by hand
+static void testEffectTimeWords()
+{
+    using namespace EffektketteSync;
+    uint8_t a[kPayloadLen] = {0x01, 3, 50, 10, 20, 30, 40, 200, 0, 0, 0, 0, 0, 0};
+    uint8_t b[kPayloadLen];
+    // The time is no state change; power and bytes 1-11 are
+    memcpy(b, a, sizeof(a));
+    writeEffectTime(0x00012345, false, b);
+    CHECK(b[0] == (kFlagPower | kFlagTime) && b[kTimeByte] == 0x23 && b[kTimeByte + 1] == 0x45);
+    CHECK(!stateChanged(a, b));
+    // High word 0x0001; bits 14-15 of 0x1E345 (= 123717, 123717 / 16384 = 7, 7 & 3 = 3) in byte 0 bits 3-4
+    writeEffectTime(0x0001E345, true, b);
+    CHECK(b[0] == 0x1F && b[kTimeByte] == 0x00 && b[kTimeByte + 1] == 0x01);
+    CHECK(!stateChanged(a, b));
+    CHECK(!masterCommandChanged(a, b));
+    b[0] = 0x1E; // power off, time flags set
+    CHECK(stateChanged(a, b));
+    for (uint8_t i = 1; i < kStateLen; ++i)
+    {
+        memcpy(b, a, sizeof(a));
+        b[i] ^= 0x01;
+        CHECK(stateChanged(a, b));
+    }
+    // Pause bit (EM pause of the master): a state change, no command; the time words keep it
+    memcpy(b, a, sizeof(a));
+    b[0] |= kFlagPaused;
+    CHECK(stateChanged(a, b) && !masterCommandChanged(a, b)); // sent at once, no command for "Lokal hat Vorrang"
+    writeEffectTime(0x0001E345, true, b);
+    CHECK(b[0] == (0x1F | kFlagPaused));
+    writeEffectTime(0x0001E345, false, b);
+    CHECK(b[0] == (kFlagPower | kFlagTime | kFlagPaused));
+    // Slave pause: follows the master on a shown segment, resumes only what the chain paused
+    CHECK(chainPauseAction(true, true, false, false) == ChainPause::Pause);
+    CHECK(chainPauseAction(true, true, true, true) == ChainPause::Keep);   // paused already
+    CHECK(chainPauseAction(true, false, true, false) == ChainPause::Keep); // off: stays off
+    CHECK(chainPauseAction(false, true, true, true) == ChainPause::Resume);
+    CHECK(chainPauseAction(false, true, true, false) == ChainPause::Keep); // paused otherwise: not the chain's
+    CHECK(chainPauseAction(false, false, true, true) == ChainPause::Keep); // off meanwhile
+    CHECK(chainPauseAction(false, true, false, true) == ChainPause::Keep); // resumed meanwhile
+    // Flags and overlap bits of an earlier high word are cleared
+    memcpy(b, a, sizeof(a));
+    writeEffectTime(0x0005E000, true, b);
+    writeEffectTime(0x0005E000, false, b);
+    CHECK(b[0] == (kFlagPower | kFlagTime) && b[kTimeByte] == 0xE0 && b[kTimeByte + 1] == 0x00);
+
+    // Slave: no time (older master) leaves the own time
+    CHECK(followEffectTime(a, 777) == 777);
+    // Low word within the deadband (79 ms) keeps the own time, 80 ms shifts it
+    writeEffectTime(10000 + 79, false, b);
+    CHECK(followEffectTime(b, 10000) == 10000);
+    writeEffectTime(10000 - 79, false, b);
+    CHECK(followEffectTime(b, 10000) == 10000);
+    writeEffectTime(10000 + 80, false, b);
+    CHECK(followEffectTime(b, 10000) == 10080);
+    writeEffectTime(10000 - 80, false, b);
+    CHECK(followEffectTime(b, 10000) == 9920);
+    // Across the wrap of the low word: 0x0001FF00 to the master's 0x00020100 is +512 ms
+    writeEffectTime(0x00020100, false, b);
+    CHECK(followEffectTime(b, 0x0001FF00) == 0x00020100);
+    // ... and back: -512 ms
+    writeEffectTime(0x0001FF00, false, b);
+    CHECK(followEffectTime(b, 0x00020100) == 0x0001FF00);
+    // High word: bits 14-31 of the master, bits 0-15 the own ones
+    writeEffectTime(0x0036E000, true, b); // base 0x0036C000
+    CHECK(followEffectTime(b, 0x0000E010) == 0x0036E010); // slave 16 ms ahead: +0x2010
+    CHECK(followEffectTime(b, 0x0036E010) == 0x0036E010); // aligned: unchanged
+    writeEffectTime(0x0036C010, true, b);                // base 0x0036C000
+    CHECK(followEffectTime(b, 0x0000BFF0) == 0x0036BFF0); // slave 32 ms behind, below bit 14 of the master: -16
+    writeEffectTime(0x00370010, true, b);                // base 0x00370000, bits 14-15 = 0
+    CHECK(followEffectTime(b, 0x0000FFF0) == 0x0036FFF0); // slave 32 ms behind across the 16-bit wrap: -16
+    writeEffectTime(0x0036FFF0, true, b);                // base 0x0036C000
+    CHECK(followEffectTime(b, 0x00000010) == 0x00370010); // slave 32 ms ahead across the wrap: +0x4010
+    writeEffectTime(0xFFFFC000, true, b);                // base 0xFFFFC000
+    CHECK(followEffectTime(b, 0x00000010) == 0x00000010); // 32-bit wrap: 0x10 - 0xC000 = +0x4010
+}
+
+/** @brief Solid at the effect time rate 255 (speed-scaled effects) */
+class FastSolid : public EffectSolid
+{
+  public:
+    uint8_t timeScale(const Segment*) const override { return 255; }
+};
+
+// Segment effect time: rate, stall clamp, pause, reset with the effect
+static void testSegmentEffectTime()
+{
+    static EffectSolid solid;
+    static EffectSolid other;
+    static FastSolid fast;
+    VirtualStrip strip(10, ColorOrder::GRB);
+    Segment seg(&strip, 0, 9);
+    seg.setEffect(&solid, true);
+    CHECK(seg.getEffectTime() == 0);
+    for (int i = 0; i < 50; ++i) seg.update(20);
+    CHECK(seg.getEffectTime() == 1000); // rate 128 = real time
+    seg.update(5000);
+    CHECK(seg.getEffectTime() == 2000); // a stall advances at most 1000 ms
+    seg.stop();
+    seg.update(20);
+    CHECK(seg.getEffectTime() == 2000); // paused: the time stands
+    seg.resume();
+    seg.setEffect(&solid, false);
+    CHECK(seg.getEffectTime() == 2000); // the same effect again keeps its time
+    seg.setEffect(&other, false);
+    CHECK(seg.getEffectTime() == 0); // another effect starts at 0
+    seg.setEffectTime(500);
+    seg.setEffect(&other, true);
+    CHECK(seg.getEffectTime() == 0); // defaults reset the state and the time
+    seg.setEffect(&fast, true);
+    for (int i = 0; i < 128; ++i) seg.update(1);
+    CHECK(seg.getEffectTime() == 255); // 128 ms at rate 255: 128 x 255 / 128
+    seg.update(1);
+    CHECK(seg.getEffectTime() == 256); // no remainder before; 1 ms at rate 255 = 1 + 127/128 ms
+}
+
+/** @brief Solid at a settable effect time rate */
+class RateSolid : public EffectSolid
+{
+  public:
+    uint8_t rate = 128;
+    uint8_t timeScale(const Segment*) const override { return rate; }
+};
+
+/**
+ * @brief Master and slave segment with the telegram in between: heartbeat 3 s (60 frames of 50 ms), arrival with the
+ *        next frame, the slave at slaveStart.
+ * @return frame from which the gap stays within the bound up to the end of the 60 s, -1 = never
+ */
+static int chainAlignedFrom(uint32_t masterStart, uint32_t slaveStart, uint8_t rate, bool highFirst)
+{
+    using namespace EffektketteSync;
+    static RateSolid me, se;
+    me.rate = rate;
+    se.rate = rate;
+    VirtualStrip ms(10, ColorOrder::GRB), ss(10, ColorOrder::GRB);
+    Segment master(&ms, 0, 9), slave(&ss, 0, 9);
+    master.setEffect(&me, true);
+    slave.setEffect(&se, true);
+    master.setEffectTime(masterStart);
+    slave.setEffectTime(slaveStart);
+    bool high = highFirst;
+    uint8_t pending[kPayloadLen] = {};
+    int pendingAt = -1, alignedFrom = -1;
+    // Gap after a shift: one frame of master time (50 x rate / 128, rounded up) + 1 for the remainder setEffectTime
+    // drops; without a shift the deadband keeps up to 79 ms either way
+    const int32_t latency = (50 * rate + 127) / 128 + 1;
+    const int32_t upper = latency > kTimeDeadbandMs - 1 ? latency : kTimeDeadbandMs - 1;
+    for (int frame = 0; frame < 20 * 60; ++frame)
+    {
+        master.update(50);
+        slave.update(50);
+        if (frame % 60 == 0)
+        {
+            uint8_t p[kPayloadLen] = {0x01};
+            writeMasterTime(master.getEffectTime(), true, 0, high, p);
+            memcpy(pending, p, sizeof(p));
+            pendingAt = frame + 1;
+        }
+        if (frame == pendingAt)
+        {
+            const uint32_t t = followEffectTime(pending, slave.getEffectTime());
+            if (t != slave.getEffectTime()) slave.setEffectTime(t);
+        }
+        const int32_t gap = static_cast<int32_t>(master.getEffectTime() - slave.getEffectTime());
+        const bool within = gap > -kTimeDeadbandMs && gap <= upper;
+        if (!within) alignedFrom = -1;
+        else if (alignedFrom < 0) alignedFrom = frame;
+    }
+    return alignedFrom;
+}
+
+/**
+ * @brief Master without time for pauseFrames (off while the slave runs on), slave aligned; heartbeat every
+ *        60 frames of 50 ms, phase = frame of the first heartbeat, pause from frame pauseAt.
+ * @return time jumps of the slave after the resume, -1 = not aligned at the end
+ */
+static int chainJumpsAfterPause(uint8_t rate, int pauseFrames, int phase, uint32_t masterStart = 0x00365000,
+                                int pauseAt = 600)
+{
+    using namespace EffektketteSync;
+    static RateSolid me, se;
+    me.rate = rate;
+    se.rate = rate;
+    VirtualStrip ms(10, ColorOrder::GRB), ss(10, ColorOrder::GRB);
+    Segment master(&ms, 0, 9), slave(&ss, 0, 9);
+    master.setEffect(&me, true);
+    slave.setEffect(&se, true);
+    master.setEffectTime(masterStart);
+    slave.setEffectTime(masterStart);
+    bool high = false;
+    uint8_t pending[kPayloadLen] = {};
+    int pendingAt = -1, jumps = 0;
+    const int resumeAt = pauseAt + pauseFrames, end = resumeAt + 600;
+    for (int frame = 0; frame < end; ++frame)
+    {
+        if (frame == pauseAt) master.stop();
+        if (frame == resumeAt) master.resume();
+        master.update(50);
+        slave.update(50);
+        if (frame % 60 == phase)
+        {
+            uint8_t p[kPayloadLen] = {0x01};
+            writeMasterTime(master.getEffectTime(), !master.isPaused(), 0, high, p);
+            memcpy(pending, p, sizeof(p));
+            pendingAt = frame + 1;
+        }
+        if (frame == pendingAt)
+        {
+            const uint32_t t = followEffectTime(pending, slave.getEffectTime());
+            if (t != slave.getEffectTime())
+            {
+                slave.setEffectTime(t);
+                if (frame > resumeAt) ++jumps;
+            }
+        }
+    }
+    const int32_t gap = static_cast<int32_t>(master.getEffectTime() - slave.getEffectTime());
+    const int32_t latency = (50 * rate + 127) / 128 + 1;
+    return (gap > -kTimeDeadbandMs && gap <= (latency > kTimeDeadbandMs - 1 ? latency : kTimeDeadbandMs - 1)) ? jumps : -1;
+}
+
+// Convergence over the rate (speed 1, 128, 255), the master and slave time and the word that goes first
+static void testChainEffectTime()
+{
+    using namespace EffektketteSync;
+    // Master one hour in at rate 128: 3600050 = 0x36EEB2 at frame 0; low word first, shift -4530 at frame 1;
+    // high word of 0x36FA6A at frame 61 sets bits 16-31: aligned with the second telegram
+    CHECK(chainAlignedFrom(3600000, 0, 128, false) == 61);
+    // Worst case: high word first with bits 0-15 of the slave far off (wrong carry), low word, high word again
+    static const uint8_t rates[3] = {1, 128, 255};
+    static const uint32_t slaves[5] = {0, 0x00004000, 0x00008000, 0x0000C000, 0x12345678};
+    for (uint8_t r = 0; r < 3; ++r)
+        for (int i = 0; i < 72; ++i)
+            for (uint8_t sl = 0; sl < 5; ++sl)
+                for (int first = 0; first < 2; ++first)
+                {
+                    const uint32_t start = (i < 70) ? 0x00360000u + static_cast<uint32_t>(i) * 937u : 0xFFFFF000u + (i - 70) * 0x800u;
+                    const int from = chainAlignedFrom(start, slaves[sl], rates[r], first != 0);
+                    CHECK(from >= 0 && from <= 121);
+                }
+    // A replaced telegram that never reached the bus: its word goes again
+    uint8_t p[kPayloadLen] = {0x01};
+    bool high = false;
+    writeMasterTime(0x00365000, true, 0, high, p);                          // low word, high next
+    CHECK(high && !(p[0] & kFlagTimeHigh));
+    writeMasterTime(0x00365000, true, kFlagPower | kFlagTime, high, p);     // the low word was not sent: low again
+    CHECK(high && (p[0] & kFlagTime) && !(p[0] & kFlagTimeHigh));
+    writeMasterTime(0x00365000, true, 0, high, p);                          // high word, low next
+    CHECK(!high && (p[0] & kFlagTimeHigh));
+    writeMasterTime(0x00365000, true, kFlagPower | kFlagTime | kFlagTimeHigh, high, p); // high again
+    CHECK(!high && (p[0] & kFlagTimeHigh));
+    uint8_t q[kPayloadLen] = {0x01};
+    high = true;
+    writeMasterTime(0x00365000, false, 0, high, q);                         // paused: no time, low word next
+    CHECK(!high && q[0] == 0x01 && q[kTimeByte] == 0 && q[kTimeByte + 1] == 0);
+    // After a pause the slave is ahead by its length plus its gap before (deadband up to 79 ms, latency one frame):
+    // one jump while that stays <= 32767 ms effect time, else two, never more.
+    // Rate 128: 650 frames = 32500 + 79 + 50 = 32629; 660 frames = 33000 - 79 + 50 = 32971.
+    // Rate 255 (99.6 ms per frame, gap up to 101): 325 frames = 32373 + 79 + 100 = 32552; 335 = 33367 - 101 + 99 = 33365.
+    for (int phase = 0; phase < 60; phase += 7)
+    {
+        for (int pause = 2; pause <= 650; pause += 13) CHECK(chainJumpsAfterPause(128, pause, phase) == 1);
+        CHECK(chainJumpsAfterPause(128, 650, phase) == 1);
+        CHECK(chainJumpsAfterPause(128, 660, phase) == 2);
+        for (int pause = 660; pause <= 6000; pause += 97)
+        {
+            const int jumps = chainJumpsAfterPause(128, pause, phase);
+            CHECK(jumps >= 1 && jumps <= 2);
+        }
+        CHECK(chainJumpsAfterPause(255, 325, phase) == 1);
+        CHECK(chainJumpsAfterPause(255, 335, phase) == 2);
+        CHECK(chainJumpsAfterPause(1, 6000, phase) == 1); // 300 s at rate 1 = 2343 ms effect time
+        // Master paused at 0x0036F3F4 (bits 0-13 = 13300); up to 3000 ms run after the resume before its first
+        // telegram keep bits 0-13 <= 16300. A high word first would carry wrong once 13300 + x + 50 (latency) + P
+        // > 32767; x >= 50 (one update), so for every phase from 388 frames (19.4 s) on; the low word goes first.
+        // Pause at frame 600 (start 0x0036F3F4 - 30000 = 0x00367EC4) follows 10 telegrams, at frame 660
+        // (start - 33000 = 0x0036730C) 11: both word parities
+        for (int pause = 340; pause <= 650; pause += 3)
+        {
+            CHECK(chainJumpsAfterPause(128, pause, phase, 0x00367EC4, 600) == 1);
+            CHECK(chainJumpsAfterPause(128, pause, phase, 0x0036730C, 660) == 1);
+        }
+    }
 }
 
 // Column slots of the virtual strip; expected values worked out by hand
@@ -531,8 +830,11 @@ int main()
     testFollowState();
     testOwnState();
     testMasterCommandChanged();
+    testEffectTimeWords();
+    testSegmentEffectTime();
+    testChainEffectTime();
     testColumnSlots();
     if (failures) { std::fprintf(stderr, "%d check(s) failed\n", failures); return 1; }
-    std::printf("PASS: Effektkette EM bytes, band during an EM, payload padding, slave cue follow, brightness, own state, master command, column slots\n");
+    std::printf("PASS: Effektkette EM bytes, band during an EM, payload padding, slave cue follow, brightness, own state, master command, effect time, column slots\n");
     return 0;
 }
