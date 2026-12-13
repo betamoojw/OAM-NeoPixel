@@ -1105,11 +1105,12 @@ var NeoGen = (function () {
     if (chain.length) {
       if (chain.filter(function (c) { return c.mode === 1; }).length !== 1) fail('Effektkette: genau ein Master erforderlich.');
       chain.sort(function (a, b) { return a.off - b.off; });
-      var pos = 0, T0 = chain[0].total;
+      var pos = 0, T0 = chain[0].total, chain2D = chain.filter(function (c) { return c.topo; });
       chain.forEach(function (c) {
         if (c.total !== T0) fail('Effektkette: Gesamtlänge unterschiedlich.');
         if (c.off !== pos) fail('Effektkette: Offset ' + c.off + ' erwartet ' + pos + ' (Lücke oder Überlappung).');
         if (c.topo && (c.total % c.H || c.off % c.H)) fail('Effektkette 2D: Gesamtlänge und Offsets müssen Vielfache der Höhe sein.');
+        if (c.topo && c.H !== chain2D[0].H) fail('Effektkette 2D: alle Geräte brauchen dieselbe Matrixhöhe.');
         pos += c.len;
       });
       if (pos !== T0) fail('Effektkette: Geräte decken ' + pos + ' von ' + T0 + ' LEDs ab.');
