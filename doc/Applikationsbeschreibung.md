@@ -17,7 +17,7 @@ Je nach eingesetzter Hardware stehen zusätzlich Netzwerkfunktionen, OTA-Update,
 * Steuerung von bis zu 8 physischen LED-Streifen
 * Bildung eines virtuellen LED-Streifens zur freien Anordnung der physischen Streifen
 * Bis zu 16 unabhängige Segmente
-* 37 Effekte (Nummern 0–36) für statische und dynamische Lichtbilder, davon 14 reine **2D-Matrix-Effekte** (Laufschrift 19 und 20–32, z. B. Uhr, Matrix, Tetris, Plasma Nebula, Starfield Warp; in der Auswahl „2D ·“) und 6, die auf Streifen und Matrix laufen (Cylon, Fire, Noise, Feuerwerk, Pacifica, Hüpfende Bälle; „1D/2D ·“); welche davon eine Firmware enthält, hängt von der Hardware ab (siehe „Effekte je Hardware“)
+* 42 Effekte (Nummern 0–41) für statische und dynamische Lichtbilder, davon 14 reine **2D-Matrix-Effekte** (Laufschrift 19 und 20–32, z. B. Uhr, Matrix, Tetris, Plasma Nebula, Starfield Warp; in der Auswahl „2D ·“) und 11, die auf Streifen und Matrix laufen (Cylon, Fire, Noise, Feuerwerk, Pacifica, Hüpfende Bälle, Glühwürmchen, Sonnenaufgang, Lavalampe, Schneefall, Sternenhimmel; „1D/2D ·“); welche davon eine Firmware enthält, hängt von der Hardware ab (siehe „Effekte je Hardware“)
 * Konfiguration von Segmenten als 2D-Matrix (Breite × Höhe, Topologie) für matrixfähige Effekte
 * **Effektmanager**: Cue-basierte Lichtsequenzen mit Überblendung, Loop und Verkettung mehrerer Effektmanager
 * **Effektkette**: ein Effekt nahtlos über mehrere KNX-Geräte (ein Master, mehrere Slaves)

@@ -59,7 +59,7 @@ Segment n beginnt bei KO 600 + 70 × (n − 1). Alle Plätze mit Nummer und DPT:
 | …dimmen (Rot/Grün/Blau/Weiß/Warmweiß/Kaltweiß/Farbtemperatur/Farbton/Sättigung/RGB-Helligkeit) | 3.7 | Eingang | Einzelwert relativ |
 | Sekundärfarbe RGB / Sekundärfarbe Weiß / Warmweiß / Sekundärfarbe Kaltweiß | 232.600 / 5.10 / 5.10 | Eingang | zweite Effektfarbe |
 | Szenensteuerung | 18.1 | Eingang | Szene abrufen / speichern (Lern-Bit) |
-| Effekt | 5.10 | Eingang | Effekt wählen (Effektnummer 0–36); eine Nummer, die die Firmware nicht enthält, läuft als „Solid" |
+| Effekt | 5.10 | Eingang | Effekt wählen (Effektnummer 0–41); eine Nummer, die die Firmware nicht enthält, läuft als „Solid" |
 | Effekt schalten | 3.7 | Eingang | nächster/vorheriger Effekt (DPT 3.7: hoch=nächster, runter=vorheriger), überspringt nicht gebaute Effekte |
 | Cue +/- | 3.7 | Eingang | nächste/vorherige Cue des laufenden EM (ohne Auto-Timer-Sprung) |
 | …Status (Ein/Aus, Segmenthelligkeit, RGB, RGBW, Farbtemperatur, Farbtemperatur (%), RGB-Farbton, RGB-Sättigung, RGB-Helligkeit (HSV Value), Sekundärfarben, Effekt, Szene) | je DPT | Ausgang | Rückmeldung für Visu |
