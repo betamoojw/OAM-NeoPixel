@@ -3135,6 +3135,31 @@ bool NeoPixelBusModule::processCommand(const std::string command, bool diagnose)
         return true;
     }
 
+    // The effect type follows a console effect, so an Effektkette master sends the shown effect with its time at once,
+    // like the effect object; a running EM keeps it (byte 1 is the shown effect then). A failed set keeps the type.
+    // The same effect set again restarts it at time 0: the master sends then too, so the slaves follow the new time.
+    if (command.compare(0, 15, "neo effect set ") == 0)
+    {
+        NeoPixelManager* manager = _neoPixel.getManager();
+        int segId = -1;
+        Segment* seg = nullptr;
+        if (manager && sscanf(command.c_str() + 15, "%d", &segId) == 1 && segId >= 0)
+            seg = manager->getSegment(static_cast<uint32_t>(segId));
+        const Effect* before = seg ? seg->getEffect() : nullptr;
+        const bool handled = _neoPixel.processCommand(command, diagnose);
+        if (seg && seg->getEffect())
+        {
+            for (size_t i = 0; i < _segments.size(); i++)
+            {
+                auto& cfg = _segments[i];
+                if (cfg.segment != seg || cfg.emController.isRunning()) continue;
+                if (seg->getEffect() != before) seg->getConfig().effectType = getTypeFromEffect(seg->getEffect());
+                if (cfg.syncMode == 1) sendSyncTelegram(i);
+            }
+        }
+        return handled;
+    }
+
     return _neoPixel.processCommand(command, diagnose);
 }
 
