@@ -155,17 +155,15 @@ hat. Sobald es eine gibt, die Steuerung daran koppeln. Später: Editor für Effe
 ### 7 — Effektkette: gemeinsame Zeit und verteiltes 2D (Stufe 2 in v1.1)
 
 Stufe 1 (Effektmanager über die Kette, Slave-Neustart) ist mit 1.0 umgesetzt: der Slave zeigt seinen eigenen Cue mit
-derselben EM- und Cue-Nummer; Überblendung und Pause des Masters laufen auf den Slaves nicht mit.
+derselben EM- und Cue-Nummer; die Überblendung des Masters läuft auf den Slaves nicht mit (die Pause seit v1.1 schon).
 
-**Entscheidung 2026-12-10:** Stufe 2 kommt mit v1.1 (Anlass: Wintergarten, drei KNeoPix als Kette). Bedingung: nur
-Firmware, keine neue knxprod - die Effektzeit passt in Byte 12-13 des 14-Byte-KO „Effektkette Sync“
-(`EffektketteSync.h`: `kPayloadLen` 12), die KO-Länge bleibt. Stufe 3 und 4 bauen darauf auf; mit in v1.1, soweit sie
-ohne ETS-Änderung gehen. Offen bis dahin (Entscheidung 2026-12-04):
+**Entscheidung 2026-12-10:** Stufe 2 bis 4 kommen mit v1.1, soweit sie ohne ETS-Änderung gehen (Anlass: Wintergarten,
+drei KNeoPix als Kette). Die Effektzeit läuft schon mit (Segment-Uhr, Byte 12-13 des KO „Effektkette Sync“); offen:
 
-- **Stufe 2, gemeinsame Effektzeit:** die Effekte zählen ihre Zeit selbst ab ihrem Start (`update(segment, deltaTime)`, Zustand
-  je Segment), Slaves und mehrere Ketten-Segmente auf einem Gerät laufen deshalb auseinander (sichtbar bei Blink/Strobe/Theater Chase). Der Master
-  schickt seine Effektzeit im Sync-Telegramm (Byte 12-13 des KO sind frei; 3 Byte brauchen eine größere KO-Länge); die
-  Effekte lesen eine Segment-Uhr statt eigener Zähler. Damit laufen auch Pause und Cue-Überblendung des Masters mit.
+- **Stufe 2, Rest:** Effekte mit eigenem Zähler oder `millis()` auf die Effektzeit umstellen (`Segment::getEffectTime()`),
+  sichtbar bei Strobe, Theater Chase und Comet, dazu UFO und Starfield; heute laufen dort Slaves und mehrere
+  Ketten-Segmente auf einem Gerät auseinander. Die Cue-Überblendung des Masters läuft nicht mit; die Pause seines
+  Effektmanagers läuft mit (Byte 0 Bit 5).
 - **Stufe 3, berechenbare 2D-Effekte global:** Uhr, Lauftext, Aurora, DNA, Lissajous, Metaballs zeichnen je Gerät eine
   Kopie; umstellen auf `setPixelGlobalXY` wie Cylon, Tron, UFO, Matrix, Plasma, Noise, Starfield. Braucht Stufe 2.
 - **Stufe 4, Zufalls-Simulationen** (Game of Life, Snake, Tetris, Fire 2D): synchron nur mit gemeinsamem Seed und Takt;
