@@ -3,6 +3,7 @@
 #include "EffektketteSync.h"
 #include "VirtualStripSlots.h"
 #include "effects/EffectSolid.h"
+#include "effects/EffectSimTime.h"
 #include <cstdio>
 #include <cstring>
 
@@ -16,6 +17,12 @@ Effect* EffectPool::getEffectOrSolid(uint8_t index)
 {
     static EffectSolid solidA, solidB;
     return index == 0 ? &solidA : &solidB;
+}
+
+// EffectColumns::begin() links the white check of VirtualStrip; the test strips have no physical strip, so it is never called
+LedProtocol PhysicalStrip::getProtocol() const
+{
+    return LedProtocol{};
 }
 
 // Segment::update() falls back to Solid for an effect without 1D support
@@ -918,6 +925,147 @@ static void testColumnSlots()
     CHECK(slotStart(2, 300, 280, AlignStart) == 600); // strip 3 behind the empty slot 2
 }
 
+// 2D over the band: global coordinates only when the band splits into panels of the segment's height.
+// Segment = LEDs 0-1639 of the strip, COLS_LINEAR: local (x, y) is strip LED x * 205 + y.
+static bool onlyLit(const VirtualStrip& strip, uint16_t x, uint16_t y)
+{
+    const uint8_t* buf = strip.getBuffer();
+    const uint8_t bpl = strip.getBytesPerLed();
+    const uint32_t want = static_cast<uint32_t>(x) * 205u + y;
+    uint32_t count = 0;
+    bool hit = false;
+    for (uint32_t i = 0; i < strip.getLedCount(); ++i)
+    {
+        if (buf[i * bpl] == 0) continue;
+        ++count;
+        hit = hit || i == want;
+    }
+    return count == 1 && hit;
+}
+
+static bool dark(const VirtualStrip& strip)
+{
+    for (size_t i = 0; i < strip.getBufferSize(); ++i)
+        if (strip.getBuffer()[i] != 0) return false;
+    return true;
+}
+
+static void testBand2D()
+{
+    VirtualStrip strip(1640, ColorOrder::RGB);
+    Segment seg(&strip, 0, 1639);
+    CHECK(seg.setGeometry(8, 205, LedTopology::COLS_LINEAR));
+    EffectColumns cols;
+
+    // Master of 4840 = 23 x 205 + 125 (1640 + 1600 + 1600): local 8 x 205 (before: every global pixel refused)
+    seg.setVirtualBand(4840, 0);
+    CHECK(!seg.isDistributed2D());
+    CHECK(seg.getRenderWidth() == 8 && seg.getRenderHeight() == 205);
+    CHECK(seg.setPixelGlobalXY(7, 204, 200, 0, 0) && onlyLit(strip, 7, 204));
+    CHECK(!seg.setPixelGlobalXY(8, 0, 200, 0, 0));
+    CHECK(cols.begin(&seg, false) && cols.xFrom == 0 && cols.xTo == 8);
+
+    // Offset 1640 in whole columns, band 4840 not: local
+    strip.clear();
+    seg.setVirtualBand(4840, 1640);
+    CHECK(!seg.isDistributed2D() && seg.getRenderWidth() == 8);
+    CHECK(seg.setPixelGlobalXY(0, 0, 200, 0, 0) && onlyLit(strip, 0, 0));
+    CHECK(cols.begin(&seg, false) && cols.xFrom == 0 && cols.xTo == 8);
+
+    // Band 4920 = 24 x 205: global matrix of 24 columns, this panel = columns 0-7
+    strip.clear();
+    seg.setVirtualBand(4920, 0);
+    CHECK(seg.isDistributed2D() && seg.getRenderWidth() == 24);
+    CHECK(seg.setPixelGlobalXY(7, 10, 200, 0, 0) && onlyLit(strip, 7, 10));
+    CHECK(!seg.setPixelGlobalXY(8, 10, 200, 0, 0) && onlyLit(strip, 7, 10));
+    CHECK(cols.begin(&seg, false) && cols.xFrom == 0 && cols.xTo == 8);
+
+    // Second panel (offset 1640 = 8 columns): global 8-15 -> local 0-7
+    strip.clear();
+    seg.setVirtualBand(4920, 1640);
+    CHECK(seg.isDistributed2D() && seg.getRenderWidth() == 24);
+    CHECK(!seg.setPixelGlobalXY(7, 0, 200, 0, 0) && dark(strip));
+    CHECK(seg.setPixelGlobalXY(8, 3, 200, 0, 0) && onlyLit(strip, 0, 3));
+    strip.clear();
+    CHECK(seg.setPixelGlobalXY(15, 3, 200, 0, 0) && onlyLit(strip, 7, 3));
+    CHECK(!seg.setPixelGlobalXY(16, 3, 200, 0, 0) && onlyLit(strip, 7, 3));
+    CHECK(cols.begin(&seg, false) && cols.xFrom == 8 && cols.xTo == 16);
+
+    // Offset not in whole columns: local (before: width 24 and nothing drawn)
+    strip.clear();
+    seg.setVirtualBand(4920, 100);
+    CHECK(!seg.isDistributed2D() && seg.getRenderWidth() == 8);
+    CHECK(seg.setPixelGlobalXY(2, 2, 200, 0, 0) && onlyLit(strip, 2, 2));
+    CHECK(cols.begin(&seg, false) && cols.xFrom == 0 && cols.xTo == 8);
+
+    // Panel past the band end (columns 16-23 of 16): local (before: nothing drawn)
+    strip.clear();
+    seg.setVirtualBand(3280, 3280);
+    CHECK(!seg.isDistributed2D() && seg.getRenderWidth() == 8);
+    CHECK(seg.setPixelGlobalXY(1, 1, 200, 0, 0) && onlyLit(strip, 1, 1));
+    CHECK(cols.begin(&seg, false) && cols.xFrom == 0 && cols.xTo == 8); // window 16-16 would leave 34-41 dark
+
+    // Panel partly past the band end (columns 16-23 of 20): local (before: columns 4-7 kept the last frame)
+    strip.clear();
+    seg.setVirtualBand(4100, 3280);
+    CHECK(!seg.isDistributed2D() && seg.getRenderWidth() == 8);
+    CHECK(seg.setPixelGlobalXY(6, 9, 200, 0, 0) && onlyLit(strip, 6, 9));
+    CHECK(cols.begin(&seg, false) && cols.xFrom == 0 && cols.xTo == 8);
+
+    // Band not longer than the segment, and no band: local
+    strip.clear();
+    seg.setVirtualBand(1640, 0);
+    CHECK(!seg.isDistributed2D() && seg.getRenderWidth() == 8);
+    CHECK(cols.begin(&seg, false) && cols.xFrom == 0 && cols.xTo == 8);
+    seg.clearVirtualBand();
+    CHECK(!seg.isDistributed2D() && seg.getRenderWidth() == 8);
+    CHECK(seg.setPixelGlobalXY(7, 204, 200, 0, 0) && onlyLit(strip, 7, 204));
+    CHECK(!seg.setPixelGlobalXY(0, 205, 200, 0, 0) && onlyLit(strip, 7, 204));
+
+    // Geometry of the whole chain (24 x 205) on every device of 1640 LEDs: each device keeps its 8 columns
+    VirtualStrip wideStrip(1640, ColorOrder::RGB);
+    Segment wide(&wideStrip, 0, 1639);
+    CHECK(wide.setGeometry(24, 205, LedTopology::COLS_LINEAR));
+    const uint16_t offsets[3] = {0, 1640, 3280};
+    for (uint8_t d = 0; d < 3; ++d)
+    {
+        wideStrip.clear();
+        wide.setVirtualBand(4920, offsets[d]);
+        CHECK(wide.isDistributed2D() && wide.getRenderWidth() == 24);
+        const uint16_t first = static_cast<uint16_t>(d * 8);
+        CHECK(wide.setPixelGlobalXY(first + 5, 4, 200, 0, 0) && onlyLit(wideStrip, 5, 4));
+        if (first > 0) CHECK(!wide.setPixelGlobalXY(first - 1, 4, 200, 0, 0) && onlyLit(wideStrip, 5, 4));
+        wide.setPixelGlobalXY(first + 8, 4, 200, 0, 0); // local column 8 = LED 1640: outside the segment
+        CHECK(onlyLit(wideStrip, 5, 4));
+        CHECK(wide.getPanelColumns() == 8);
+        CHECK(cols.begin(&wide, false) && cols.xFrom == first && cols.xTo == first + 8);
+    }
+
+    // The same with row wiring: the LEDs fill all 24 columns (rows 0-67), so the second panel does not fit: local
+    VirtualStrip rowStrip(1640, ColorOrder::RGB);
+    Segment rows(&rowStrip, 0, 1639);
+    CHECK(rows.setGeometry(24, 205, LedTopology::ROWS_LINEAR));
+    rows.setVirtualBand(4920, 1640);
+    CHECK(rows.getPanelColumns() == 24 && !rows.isDistributed2D() && rows.getRenderWidth() == 24);
+    CHECK(rows.setPixelGlobalXY(20, 3, 200, 0, 0)); // local (20, 3) = LED 3 * 24 + 20 = 92
+    CHECK(rowStrip.getBuffer()[92 * rowStrip.getBytesPerLed()] == 200);
+    rows.setVirtualBand(4920, 0); // master: columns 0-23 of 24 fit
+    CHECK(rows.isDistributed2D());
+
+    // Tiled with depth 0 = tile height 205: column wiring, LEDs in columns 0-7, the slave shows global columns 8-15
+    VirtualStrip tileStrip(1640, ColorOrder::RGB);
+    Segment tiled(&tileStrip, 0, 1639);
+    CHECK(tiled.setGeometry(24, 205, LedTopology::COLS_LINEAR_TILED));
+    tiled.setVirtualBand(4920, 1640);
+    CHECK(tiled.getPanelColumns() == 8 && tiled.isDistributed2D());
+    CHECK(tiled.setPixelGlobalXY(13, 4, 200, 0, 0)); // local (5, 4) = LED 5 * 205 + 4
+    CHECK(onlyLit(tileStrip, 5, 4));
+    CHECK(cols.begin(&tiled, false) && cols.xFrom == 8 && cols.xTo == 16);
+    // Tile height 50: the first block (24 x 50 = 1200 LEDs) fills all 24 columns, so the slave does not fit: local
+    CHECK(tiled.setGeometry(24, 205, 50, LedTopology::COLS_LINEAR_TILED));
+    CHECK(tiled.getPanelColumns() == 24 && !tiled.isDistributed2D());
+}
+
 int main()
 {
     static EffektManagerData data[EM_COUNT];
@@ -937,7 +1085,8 @@ int main()
     testChainEffectTime();
     testChainEffectRestart();
     testColumnSlots();
+    testBand2D();
     if (failures) { std::fprintf(stderr, "%d check(s) failed\n", failures); return 1; }
-    std::printf("PASS: Effektkette EM bytes, band during an EM, payload padding, slave cue follow, brightness, own state, master command, effect time, column slots\n");
+    std::printf("PASS: Effektkette EM bytes, band during an EM, payload padding, slave cue follow, brightness, own state, master command, effect time, column slots, 2D over the band\n");
     return 0;
 }
